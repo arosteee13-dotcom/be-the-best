@@ -7882,6 +7882,7 @@ function lgAdvance(plan,name){
 }
 /* ---------- pantallas de la otra division ---------- */
 const lgZB=i=>i<2?'#3fbf6f':i<8?'#4ea8de':i>=15&&i<17?'#f59e0b':i>=17?'#ef4444':'transparent';
+const lgLegend=div=>{const dot=(c,t)=>`<span style="display:inline-flex;align-items:center;gap:5px;margin:2px 10px 2px 0"><i style="width:8px;height:8px;border-radius:2px;background:${c}"></i>${t}</span>`;return `<div class="mut" style="padding:10px 12px;font-size:11px;line-height:1.5">${div==='A'?dot('#4ea8de','Champions League')+dot('#f59e0b','Europa League')+dot('#3fbf6f','Conference League')+dot('#ef4444','Descenso a Serie B'):dot('#3fbf6f','Ascenso directo')+dot('#4ea8de','Playoff')+dot('#f59e0b','Playout')+dot('#ef4444','Descenso a Serie C')}</div>`};
 function saZones(order,coppa){const eu=saEurope(order,coppa),z={};eu.ucl.forEach(n=>z[n]='#4ea8de');eu.uel.forEach(n=>z[n]='#f59e0b');if(eu.uecl)z[eu.uecl]='#3fbf6f';order.slice(17,20).forEach(n=>z[n]='#ef4444');return z}
 const lgZA=i=>{const z=saZones(ZORD,saCoppaKnown(S.season||0));return z[ZORD[i]]||'transparent'};
 function renderOther(div){
@@ -7892,7 +7893,7 @@ function renderOther(div){
  const head=`<div class="cmp-row cmp-th"><b class="rk">#</b><span class="ctm"><strong>Equipo</strong></span>${['J','G','E','P','GF','GC','+/-'].map(x=>`<i>${x}</i>`).join('')}<b class="pt">PTS</b></div>`;
  let h=head+rows.map((r,i)=>{const nums=[r.pj,r.w,r.d,r.l,r.gf,r.gc,(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)],z=div==='A'?(zA[r.n]||'transparent'):lgZB(i);return `<div class="cmp-row" style="--z:${z}"><b class="rk">${i+1}</b><span class="ctm">${logo(r.id,17,18,fb)}<strong>${esc(tn(r.n))}</strong></span>${nums.map(v=>`<i>${v}</i>`).join('')}<b class="pt">${r.pts}</b></div>`}).join('');
  const dot=(c,t)=>`<span style="display:inline-flex;align-items:center;gap:5px;margin:2px 10px 2px 0"><i style="width:8px;height:8px;border-radius:2px;background:${c}"></i>${t}</span>`;
- h+=`<div class="mut" style="padding:10px 12px;font-size:11px;line-height:1.5">${div==='A'?dot('#4ea8de','Champions League')+dot('#f59e0b','Europa League')+dot('#3fbf6f','Conference League')+dot('#ef4444','Descenso a Serie B'):dot('#3fbf6f','Ascenso directo')+dot('#4ea8de','Playoff')+dot('#f59e0b','Playout')+dot('#ef4444','Descenso a Serie C')}</div>`;
+ h+=lgLegend(div);
  if(done&&div==='A'){
   const sp=fin.spareggi,m1=x=>`${esc(tn(x.h))} ${x.gh}-${x.ga} ${esc(tn(x.a))}${x.ph!=null?` (${x.ph}-${x.pa} pen.)`:''}`;
   let t=`<p><b>Campeón:</b> ${esc(tn(fin.champion))}</p>`;
@@ -8346,7 +8347,7 @@ function compRender(){
  if(compTab==='league'){
   const fb='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>';
   const head=`<div class="cmp-row cmp-th"><b class="rk">#</b><span class="ctm"><strong>Equipo</strong></span>${['J','G','E','P','GF','GC','+/-'].map(x=>`<i>${x}</i>`).join('')}<b class="pt">PTS</b></div>`;
-  $('compTable').innerHTML=head+rows.map((r,i)=>{const nums=[r.pj,r.w,r.d,r.l,r.gf,r.gc,(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)];return `<div class="cmp-row${r.n===mine?' me':''}" style="--z:${ZONE(i)}"><b class="rk">${i+1}</b><span class="ctm">${logo(r.id,17,18,fb)}<strong>${tn(r.n)}</strong></span>${nums.map(v=>`<i>${v}</i>`).join('')}<b class="pt">${r.pts}</b></div>`}).join('');
+  $('compTable').innerHTML=head+rows.map((r,i)=>{const nums=[r.pj,r.w,r.d,r.l,r.gf,r.gc,(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)];return `<div class="cmp-row${r.n===mine?' me':''}" style="--z:${ZONE(i)}"><b class="rk">${i+1}</b><span class="ctm">${logo(r.id,17,18,fb)}<strong>${tn(r.n)}</strong></span>${nums.map(v=>`<i>${v}</i>`).join('')}<b class="pt">${r.pts}</b></div>`}).join('')+lgLegend(S.div);
  }else if(compTab==='other'){
   $('compTable').innerHTML=renderOther(oth);
  }else if(compTab==='coppa'){
