@@ -2366,17 +2366,25 @@ function ferrarisDerby(C){return !!(C&&C.home&&C.away&&((ferrarisIsG(C.home.n)&&
 function ferrarisShort(n){return ferrarisIsS(n)?'SAMPDORIA':ferrarisIsG(n)?'GENOA':'LOCAL';}
 function ferrarisHomePal(C){return ferrarisIsS(C&&C.home&&C.home.n)?FERR_S:FERR_G;}
 function ferrarisAwayPal(C){return ferrarisIsS(C&&C.away&&C.away.n)?FERR_S:(ferrarisIsG(C&&C.away&&C.away.n)?FERR_G:ferrarisHomePal(C));}
+const SANS_I=['#0a66b2','#111114','#f4f4f4'],SANS_M=['#c8102e','#111114','#f4f4f4'];
+const sansiroIsI=n=>/(^|\s)INTER(\s|$)/i.test(String(n||'')),sansiroIsM=n=>/(^|\s)MILAN(\s|$)/i.test(String(n||''));
+function sansiroDerby(C){return !!(C&&C.home&&C.away&&((sansiroIsI(C.home.n)&&sansiroIsM(C.away.n))||(sansiroIsM(C.home.n)&&sansiroIsI(C.away.n))));}
+function sansiroShort(n){return sansiroIsI(n)?'INTER':sansiroIsM(n)?'MILAN':'LOCAL';}
+function sansiroName(n){return sansiroIsI(n)?'GIUSEPPE MEAZZA':sansiroIsM(n)?'SAN SIRO':'STADIO';}
+function sansiroHomePal(C){return sansiroIsI(C&&C.home&&C.home.n)?SANS_I:SANS_M;}
+function sansiroAwayPal(C){return sansiroIsI(C&&C.away&&C.away.n)?SANS_I:(sansiroIsM(C&&C.away&&C.away.n)?SANS_M:sansiroHomePal(C));}
 function buildCrowd(C){
  crowd=[];const r=rng(99),Wt=S.weather,night=S.time==='noche';
  const snow=Wt==='nieve',rain=Wt==='lluvia',cold=snow?1:(rain||night)?0.8:Wt==='nublado'?0.4:0;
  const ferrDerby=C.stadiumId==='sampdoria'&&ferrarisDerby(C);
+ const sansDerby=C.stadiumId==='sansiro'&&sansiroDerby(C);
  const coats=['#2a2f3a','#3a4a5a','#5a3a2a','#4a5a3a','#6a2a3a','#8a8f98'],tees=['#dddddd','#f2c230','#4a8a5a','#e08a2a','#5aa0d8','#a8a8b0','#c8202f'];
  const ULX=450;
  for(let k=0;k<3;k++){
   const y=43+k*8,p=clamp(att*1.25-(2-k)*0.12,0,1);
   for(let wx=-TOFF+4;wx<WORLD+TOFF;wx+=7){
-   const x=wx+((r()*3)|0),away=ferrDerby?x>=WORLD/2:(x>=1250&&x<1450),ult=!away&&x>=ULX-38&&x<=ULX+38&&att>0.2;
-   if((C.stadiumId==='entella'||C.stadiumId==='vicenza'||C.stadiumId==='empoli'||C.stadiumId==='catanzaro'||C.stadiumId==='padova'||C.stadiumId==='juvestabia'||C.stadiumId==='arezzo'||C.stadiumId==='cremonese'||C.stadiumId==='verona'||C.stadiumId==='cesena'||C.stadiumId==='sampdoria'||C.stadiumId==='benevento'||C.stadiumId==='pisa'||C.stadiumId==='suedtirol'||C.stadiumId==='carrarese'||C.stadiumId==='avellino'||C.stadiumId==='ascoli'||C.stadiumId==='mantova'||C.stadiumId==='modena'||C.stadiumId==='palermo')&&x>=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria')?658:694)&&x<=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria')?934:882))continue;
+   const x=wx+((r()*3)|0),away=(ferrDerby||sansDerby)?x>=WORLD/2:(x>=1250&&x<1450),ult=!away&&x>=ULX-38&&x<=ULX+38&&att>0.2;
+   if((C.stadiumId==='entella'||C.stadiumId==='vicenza'||C.stadiumId==='empoli'||C.stadiumId==='catanzaro'||C.stadiumId==='padova'||C.stadiumId==='juvestabia'||C.stadiumId==='arezzo'||C.stadiumId==='cremonese'||C.stadiumId==='verona'||C.stadiumId==='cesena'||C.stadiumId==='sampdoria'||C.stadiumId==='sansiro'||C.stadiumId==='benevento'||C.stadiumId==='pisa'||C.stadiumId==='suedtirol'||C.stadiumId==='carrarese'||C.stadiumId==='avellino'||C.stadiumId==='ascoli'||C.stadiumId==='mantova'||C.stadiumId==='modena'||C.stadiumId==='palermo')&&x>=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria'||C.stadiumId==='sansiro')?658:694)&&x<=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria'||C.stadiumId==='sansiro')?934:882))continue;
    if(!ult&&r()>p)continue;
    const rr=r(),T=away?C.away:C.home;
    let col,st=null,fan=false;
@@ -4121,6 +4129,212 @@ function buildAerialSampdoria(C){
  aerC=c;
 }
 
+/* Inter / Milan · San Siro / Giuseppe Meazza (compartido) */
+function buildStandSanSiro(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const derby=C.stadiumId==='sansiro'&&sansiroDerby(C);
+ const hpal=sansiroHomePal(C),apal=sansiroAwayPal(C),home=sansiroShort(C.home&&C.home.n),away=sansiroShort(C.away&&C.away.n),mid=SW/2;
+ // cubierta blanca y celosía roja
+ R(x,0,0,SW,15,'#e7ebee');
+ for(let X=0;X<SW;X+=18){R(x,X,0,1,15,'#c4ced8');R(x,X+9,0,1,15,'rgba(255,255,255,.45)');}
+ R(x,0,0,SW,1,'#f9fbfc');R(x,0,14,SW,1,'#b2bdc8');
+ R(x,0,14,SW,2,'#c8423c');R(x,0,24,SW,2,'#8f2e29');
+ for(let X=0;X<SW;X+=32){line(x,X,16,X+16,24,'#cf4d46');line(x,X+16,24,X+32,16,'#b73530');line(x,X+16,16,X+16,24,'#e06159');}
+ // rótulo del estadio
+ {
+  const labels=derby?[sansiroName(C.home&&C.home.n),sansiroName(C.away&&C.away.n)]:[sansiroName(C.home&&C.home.n)];
+  const gap=14,pad=10,sc=2,ws=labels.map(s=>tw(s,sc)),tot=ws.reduce((a,b)=>a+b,0)+gap*(labels.length-1)+pad*2;
+  const sx=Math.round((SW-tot)/2),sy=18;
+  R(x,sx-1,sy-1,tot+2,13,'#7f2824');R(x,sx,sy,tot,11,'#151c27');
+  if(derby){const gx=sx+pad+ws[0]+Math.floor(gap/2);R(x,gx-1,sy+1,2,9,'#b53832');}
+  let cur=sx+pad;
+  labels.forEach((s,i)=>{txt(x,s,cur,sy+2,'#ffffff',sc,'#000000');R(x,cur,sy+11,Math.max(2,ws[i]),1,i?apal[0]:hpal[0]);cur+=ws[i]+gap;});
+ }
+ // focos bajo la cubierta
+ for(let X=40;X<SW;X+=88){R(x,X,14,3,2,'#fff7cc');ell(x,X+1,13,3,2,'rgba(255,247,204,.16)');}
+ // segundo anillo naranja
+ R(x,0,30,SW,13,'#d37931');R(x,0,30,SW,3,'rgba(30,20,20,.35)');
+ for(let yy=31;yy<42;yy+=3){
+  R(x,0,yy,SW,1,'#e58b3d');
+  for(let X=(yy%6?0:2);X<SW;X+=5)R(x,X,yy+1,3,2,yy%6?'#c76d2e':'#e99a50');
+ }
+ for(let X=40;X<SW;X+=92){R(x,X,31,3,11,'#a54e22');R(x,X-1,31,1,11,'#eda05a');R(x,X+3,31,1,11,'#7e3a19');}
+ R(x,0,43,SW,1,'#f1e6d7');
+ // anillos bajos con la afición del local (divididos en el derbi)
+ for(let k=0;k<3;k++){
+  const y=44+k*7,base=k===0?'#262b33':k===1?'#2f3540':'#363d49';
+  R(x,0,y,SW,7,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+6,SW,1,'#d8d6cf');
+  for(let X=0;X<SW;X+=5){
+   const pal=(derby&&X>=mid)?apal:hpal,arr=[pal[0],mix(pal[0],'#000000',.28),pal[2],pal[1]],sc=arr[((X/70|0)+k)%4];
+   R(x,X,y+3,4,3,sc);R(x,X,y+3,4,1,mix(sc,'#ffffff',.22));
+  }
+  for(let X=30;X<SW;X+=62){R(x,X,y,3,7,'#6b7480');for(let q=0;q<7;q+=3)R(x,X,y+q,3,1,'#343b46');R(x,X-1,y,1,7,'#e0e4e7');R(x,X+3,y,1,7,'#adb6c0');}
+ }
+ if(derby)R(x,mid-1,44,2,21,'#f2f4f5');
+ // rótulo secundario, visible sobre la grada desde la cámara de juego
+ {
+  const labels=derby?[sansiroName(C.home&&C.home.n),sansiroName(C.away&&C.away.n)]:[sansiroName(C.home&&C.home.n)];
+  const gap=10,pad=8,sc=1,ws=labels.map(s=>tw(s,sc)),tot=ws.reduce((a,b)=>a+b,0)+gap*(labels.length-1)+pad*2;
+  const sx=Math.round((SW-tot)/2),sy=31;
+  R(x,sx-1,sy-1,tot+2,8,'#7f2824');R(x,sx,sy,tot,6,'#151c27');
+  if(derby){const gx=sx+pad+ws[0]+Math.floor(gap/2);R(x,gx-1,sy,2,6,'#b53832');}
+  let cur=sx+pad;
+  labels.forEach((s,i)=>{txt(x,s,cur,sy+1,'#ffffff',sc,'#000000');R(x,cur,sy+6,Math.max(2,ws[i]),1,i?apal[0]:hpal[0]);cur+=ws[i]+gap;});
+ }
+ // pancarta
+ {
+  const b0=lx(662),b1=lx(928),bw=b1-b0;
+  if(derby){
+   const mm=(b0+b1)/2;
+   [[b0,mm-2,hpal,home],[mm+2,b1,apal,away]].forEach(([a,b,pal,nm])=>{
+    R(x,a,37,b-a,14,pal[0]);R(x,a,37,b-a,1,pal[2]);R(x,a,50,b-a,1,pal[1]);
+    R(x,a+2,39,b-a-4,10,mix(pal[0],'#000000',.2));
+    txt(x,nm,a+Math.round((b-a-tw(nm,2))/2),38,'#ffffff',2,mix(pal[0],'#000000',.45));
+   });
+  }else{
+   R(x,b0,37,bw,14,hpal[0]);R(x,b0,37,bw,1,hpal[2]);R(x,b0,50,bw,1,hpal[1]);
+   R(x,b0+3,39,bw-6,10,mix(hpal[0],'#000000',.2));
+   txt(x,home,b0+Math.round((bw-tw(home,2))/2),38,'#ffffff',2,mix(hpal[0],'#000000',.45));
+  }
+ }
+ // frente, túnel y banquillos
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#8b8f95');
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#e5e8eb');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#bcc3cb');
+ R(x,t0-1,52,t1+2,2,hpal[0]);
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#d7dbe0');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#9da8b5');R(x,d0-2,54,dw+4,1,'#e3e9ef');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialSanSiro(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=145;
+ const derby=C.stadiumId==='sansiro'&&sansiroDerby(C);
+ const hpal=sansiroHomePal(C),apal=sansiroAwayPal(C),home=sansiroName(C.home&&C.home.n),away=sansiroName(C.away&&C.away.n);
+ // Milán alrededor: manzanas, calles y jardines
+ R(x,0,0,AW,AH,'#696c66');
+ const roofs=['#b56852','#c47a5e','#d1936b','#a95749','#d6b38d','#b5a588','#9d6a57','#c7875c'];
+ for(let by=-8;by<AH+8;by+=33){
+  for(let bx=-12;bx<AW+10;bx+=45){
+   const w=34+(r()*5|0),h=25+(r()*6|0),col=roofs[r()*roofs.length|0];
+   R(x,bx+2,by+3,w,h,'rgba(0,0,0,.22)');R(x,bx,by,w,h,col);
+   R(x,bx,by,w,2,'rgba(255,255,255,.08)');R(x,bx,by+h-2,w,2,'rgba(0,0,0,.10)');
+   R(x,bx+Math.floor(w/2),by,1,h,'rgba(80,35,25,.22)');
+   for(let yy=by+5;yy<by+h-2;yy+=5)R(x,bx+2,yy,w-4,1,'rgba(80,35,25,.12)');
+   if(r()<.32){R(x,bx+7,by+6,w-14,Math.max(4,h-12),'#7c9872');R(x,bx+9,by+8,Math.max(2,w-18),Math.max(2,h-16),'#98b086');}
+   if(r()<.4)R(x,bx+4,by+7,2,3,'#8c867a');
+   if(night)for(let k=0;k<5;k++)if(r()<.3)R(x,bx+3+(r()*Math.max(1,w-6)|0),by+3+(r()*Math.max(1,h-6)|0),1,1,'#ffd67a');
+  }
+ }
+ for(let by=-8;by<AH;by+=33)for(let X=0;X<AW;X+=12)R(x,X,by-5,6,1,'#c8c5b9');
+ for(let bx=-12;bx<AW;bx+=45)for(let Y=0;Y<AH;Y+=12)R(x,bx-5,Y,1,6,'#c8c5b9');
+ // ronda perimetral y aparcamientos
+ R(x,cx-185,cy-105,370,215,'#4e504c');R(x,cx-175,cy-97,350,199,'#6d6e68');
+ R(x,4,66,134,160,'#676861');R(x,422,66,134,160,'#676861');
+ R(x,0,230,AW,70,'#676861');
+ const carCols=['#e8e5dd','#c9493b','#3d5b88','#cfcfcf','#857c69','#d7d2c4'];
+ const carLot=(x0,y0,w,h)=>{
+  R(x,x0,y0,w,h,'#676861');
+  for(let py=y0+6;py<y0+h-7;py+=12)for(let px=x0+6;px<x0+w-7;px+=9){
+   if(r()<.9){R(x,px,py,5,7,'rgba(0,0,0,.18)');R(x,px,py-1,5,6,carCols[r()*carCols.length|0]);R(x,px+1,py,1,4,'rgba(255,255,255,.18)');}
+  }
+  for(let py=y0+4;py<y0+h-3;py+=12)R(x,x0+3,py,w-6,1,'rgba(235,232,220,.25)');
+ };
+ carLot(6,70,130,152);carLot(424,70,130,152);carLot(0,238,AW,64);
+ for(let k=0;k<80;k++){
+  const tx=r()*AW,ty=r()*AH;
+  if(tx>cx-152&&tx<cx+152&&ty>cy-102&&ty<cy+102)continue;
+  if((tx<140||tx>420)&&ty>62&&ty<232)continue;
+  if(ty>228&&ty<302)continue;
+  ell(x,tx,ty,2+r()*2,1.6+r()*1.4,r()<.5?'#4f7548':'#5b8352');ell(x,tx-1,ty-1,1.5,1.3,'#709b64');
+ }
+ // marquesinas circulares del aparcamiento
+ for(let i=0;i<8;i++){
+  const tx=40+i*68,ty=281+(i%2?3:0);
+  R(x,tx-2,ty+2,4,6,'#55534d');ell(x,tx,ty,18,7,'rgba(0,0,0,.25)');
+  ell(x,tx,ty-2,18,7,'#d9d5c7');ell(x,tx,ty-3,15,5,'#eeeade');ering(x,tx,ty-3,18,7,'#cfc9b9');
+ }
+ // cuerpo exterior de hormigón
+ R(x,cx-139+4,cy-81+7,278,163,'rgba(0,0,0,.28)');
+ R(x,cx-139,cy-81,278,163,'#d9d3c3');R(x,cx-139,cy-81,278,2,'#f4f0e3');R(x,cx-139,cy+80,278,2,'#8d8879');
+ for(let X=cx-135;X<cx+136;X+=9)R(x,X,cy-80,1,160,'rgba(80,75,65,.12)');
+ for(let X=cx-124;X<=cx+124;X+=24){
+  R(x,X-4,cy+78,8,12,'#c5beb0');R(x,X-3,cy+78,2,12,'#ebe6d9');R(x,X+2,cy+78,1,12,'#8b8577');
+  for(let yy=cy+81;yy<cy+89;yy+=3)R(x,X-4,yy,8,1,'rgba(60,55,45,.28)');
+  ell(x,X,cy+91,7,3,'rgba(0,0,0,.18)');
+ }
+ // graderío: anillo naranja y afición
+ R(x,cx-90,cy-53,180,106,'#282c33');
+ const drawFans=(x0,y0,w,h)=>{
+  R(x,x0,y0,w,h,'#252a33');
+  for(let yy=y0+2;yy<y0+h-1;yy+=3)for(let xx=x0+2;xx<x0+w-1;xx+=3){
+   const pal=(derby&&xx>=cx)?apal:hpal,k=(xx*3+yy*5+(xx>>2))%7,col=k===0?pal[2]:k<3?pal[0]:k<5?pal[1]:mix(pal[0],'#000000',.28);
+   R(x,xx,yy,2,2,col);
+  }
+ };
+ drawFans(cx-80,cy-42,160,84);
+ const orange='#df8439';
+ R(x,cx-89,cy-52,178,11,orange);R(x,cx-89,cy+41,178,11,orange);R(x,cx-89,cy-41,11,82,orange);R(x,cx+78,cy-41,11,82,orange);
+ for(let X=cx-86;X<cx+87;X+=6){R(x,X,cy-51,3,9,'#bf6328');R(x,X,cy-51,3,1,'#f0a35b');R(x,X,cy+42,3,9,'#bf6328');R(x,X,cy+42,3,1,'#f0a35b');}
+ for(let Y=cy-39;Y<cy+37;Y+=6){R(x,cx-88,Y,9,3,'#bf6328');R(x,cx-88,Y,1,3,'#f0a35b');R(x,cx+79,Y,9,3,'#bf6328');R(x,cx+79,Y,1,3,'#f0a35b');}
+ // césped
+ const fx=cx-57,fy=cy-30,fw=114,fh=60,L='#eef4e6';
+ R(x,fx,fy,fw,fh,'#2e8d38');
+ for(let i=0;i<8;i++)if(i%2)R(x,fx+i*14.25,fy,14.25,fh,'#349d40');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+fw/2,fy,1,fh,L);ering(x,fx+fw/2,fy+fh/2,9,9,L);R(x,fx+fw/2-1,fy+fh/2-1,2,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*18),b=Math.max(gx,gx+d*18);
+  R(x,a,fy+17,18,1,L);R(x,a,fy+fh-18,18,1,L);R(x,gx+d*18,fy+17,1,fh-34,L);
+ }
+ // cubierta blanca con cerchas rojas
+ const roof='#eef0ed';
+ R(x,cx-132,cy-76,264,25,roof);R(x,cx-132,cy+51,264,25,roof);
+ R(x,cx-132,cy-51,44,102,roof);R(x,cx+88,cy-51,44,102,roof);
+ for(let X=cx-130;X<cx+131;X+=14){R(x,X,cy-75,1,24,'#d4dadd');R(x,X,cy+52,1,24,'#d4dadd');}
+ for(let Y=cy-50;Y<cy+52;Y+=14){R(x,cx-131,Y,43,1,'#d4dadd');R(x,cx+89,Y,43,1,'#d4dadd');}
+ R(x,cx-132,cy-76,264,2,'#b73833');R(x,cx-132,cy+74,264,2,'#b73833');R(x,cx-132,cy-76,2,152,'#b73833');R(x,cx+130,cy-76,2,152,'#b73833');
+ R(x,cx-89,cy-52,178,2,'#c9433d');R(x,cx-89,cy+50,178,2,'#c9433d');R(x,cx-89,cy-52,2,104,'#c9433d');R(x,cx+87,cy-52,2,104,'#c9433d');
+ for(let X=cx-130;X<cx+130;X+=16){
+  line(x,X,cy-74,X+8,cy-51,'#c9433d');line(x,X+8,cy-74,X,cy-51,'#c9433d');
+  line(x,X,cy+51,X+8,cy+74,'#c9433d');line(x,X+8,cy+51,X,cy+74,'#c9433d');
+ }
+ for(let Y=cy-50;Y<cy+50;Y+=16){
+  line(x,cx-130,Y,cx-88,Y+8,'#c9433d');line(x,cx-130,Y+8,cx-88,Y,'#c9433d');
+  line(x,cx+88,Y,cx+130,Y+8,'#c9433d');line(x,cx+88,Y+8,cx+130,Y,'#c9433d');
+ }
+ // brazos rojos que sobresalen
+ for(const [sx,sy,ex,ey] of [[-132,-76,-153,-93],[132,-76,153,-93],[-132,76,-153,93],[132,76,153,93]]){
+  line(x,cx+sx,cy+sy,cx+ex,cy+ey,'#b73833');line(x,cx+sx,cy+sy+2,cx+ex,cy+ey+2,'#8d2d29');
+  line(x,cx+sx,cy+sy,cx+sx+(ex-sx)*0.55,cy+sy,'#c9433d');line(x,cx+ex,cy+ey,cx+ex,cy+ey+(sy<0?12:-12),'#8d2d29');
+ }
+ // rótulo del estadio
+ {
+  const labels=derby?[home,away]:[home];
+  const gap=12,pad=10,sc=2,ws=labels.map(s=>tw(s,sc)),tot=ws.reduce((a,b)=>a+b,0)+gap*(labels.length-1)+pad*2;
+  const sx=Math.round(cx-tot/2),sy=cy-73;
+  R(x,sx-2,sy-2,tot+4,14,'#7f2824');R(x,sx,sy,tot,10,'#141b26');
+  if(derby){const gx=sx+pad+ws[0]+Math.floor(gap/2);R(x,gx-1,sy+1,2,8,'#b53832');}
+  let cur=sx+pad;
+  labels.forEach((s,i)=>{txt(x,s,cur,sy+1,'#ffffff',sc,'#000000');R(x,cur,sy+9,Math.max(2,ws[i]),1,i?apal[0]:hpal[0]);cur+=ws[i]+gap;});
+  R(x,cx-27,cy+62,54,10,'#141b26');txt(x,'MILANO',Math.round(cx-tw('MILANO',2)/2),cy+63,'#ffffff',2,'#000000');
+ }
+ // torres helicoidales de las esquinas
+ for(const [tx,ty] of [[cx-128,cy-73],[cx+128,cy-73],[cx-128,cy+73],[cx+128,cy+73]]){
+  ell(x,tx+4,ty+5,13,10,'rgba(0,0,0,.28)');
+  ell(x,tx,ty,12,9,'#e7e2d5');ell(x,tx,ty,10,7,'#f2eee2');ell(x,tx,ty,7,5,'#c5bdac');ell(x,tx,ty,5,4,'#ede8dc');ell(x,tx,ty,2,2,'#8e887a');
+  ering(x,tx,ty,12,9,'#cdc5b4');ering(x,tx,ty,8,6,'#a9a191');
+  if(night)ell(x,tx,ty,8,6,'rgba(255,240,170,.18)');
+ }
+ if(night){
+  for(let X=cx-120;X<=cx+120;X+=40){R(x,X,cy-73,2,2,'#fff7cc');R(x,X,cy+68,2,2,'#fff7cc');}
+ }
+ aerC=c;
+}
+
 /* Benevento · Stadio Ciro Vigorito */
 function buildStandBenevento(C){
  const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
@@ -5316,10 +5530,10 @@ function buildAll(){
   let a=mk(660,100);farC=a[0];farLondon(a[1],rng(C.seed),pLit);
   a=mk(900,100);nearC=a[0];nearLondon(a[1],rng(C.seed+1),pLit);
  }
- if(C.stadiumId==='entella')buildStandEntella(C);else if(C.stadiumId==='vicenza')buildStandVicenza(C);else if(C.stadiumId==='empoli')buildStandEmpoli(C);else if(C.stadiumId==='catanzaro')buildStandCatanzaro(C);else if(C.stadiumId==='padova')buildStandPadova(C);else if(C.stadiumId==='juvestabia')buildStandJuveStabia(C);else if(C.stadiumId==='arezzo')buildStandArezzo(C);else if(C.stadiumId==='cremonese')buildStandCremonese(C);else if(C.stadiumId==='verona')buildStandVerona(C);else if(C.stadiumId==='cesena')buildStandCesena(C);else if(C.stadiumId==='sampdoria')buildStandSampdoria(C);else if(C.stadiumId==='benevento')buildStandBenevento(C);else if(C.stadiumId==='pisa')buildStandPisa(C);else if(C.stadiumId==='suedtirol')buildStandSuedtirol(C);else if(C.stadiumId==='carrarese')buildStandCarrarese(C);else if(C.stadiumId==='avellino')buildStandAvellino(C);else if(C.stadiumId==='ascoli')buildStandAscoli(C);else if(C.stadiumId==='mantova')buildStandMantova(C);else if(C.stadiumId==='modena')buildStandModena(C);else if(C.stadiumId==='palermo')buildStandPalermo(C);else buildStand(C);
+ if(C.stadiumId==='entella')buildStandEntella(C);else if(C.stadiumId==='vicenza')buildStandVicenza(C);else if(C.stadiumId==='empoli')buildStandEmpoli(C);else if(C.stadiumId==='catanzaro')buildStandCatanzaro(C);else if(C.stadiumId==='padova')buildStandPadova(C);else if(C.stadiumId==='juvestabia')buildStandJuveStabia(C);else if(C.stadiumId==='arezzo')buildStandArezzo(C);else if(C.stadiumId==='cremonese')buildStandCremonese(C);else if(C.stadiumId==='verona')buildStandVerona(C);else if(C.stadiumId==='cesena')buildStandCesena(C);else if(C.stadiumId==='sansiro')buildStandSanSiro(C);else if(C.stadiumId==='sampdoria')buildStandSampdoria(C);else if(C.stadiumId==='benevento')buildStandBenevento(C);else if(C.stadiumId==='pisa')buildStandPisa(C);else if(C.stadiumId==='suedtirol')buildStandSuedtirol(C);else if(C.stadiumId==='carrarese')buildStandCarrarese(C);else if(C.stadiumId==='avellino')buildStandAvellino(C);else if(C.stadiumId==='ascoli')buildStandAscoli(C);else if(C.stadiumId==='mantova')buildStandMantova(C);else if(C.stadiumId==='modena')buildStandModena(C);else if(C.stadiumId==='palermo')buildStandPalermo(C);else buildStand(C);
  solidStandBack(C);
  buildPit(C);buildCrowd(C);buildSubs(C);
- if(C.stadiumId==='entella')buildAerialEntella(C);else if(C.stadiumId==='vicenza')buildAerialVicenza(C);else if(C.stadiumId==='empoli')buildAerialEmpoli(C);else if(C.stadiumId==='catanzaro')buildAerialCatanzaro(C);else if(C.stadiumId==='padova')buildAerialPadova(C);else if(C.stadiumId==='juvestabia')buildAerialJuveStabia(C);else if(C.stadiumId==='arezzo')buildAerialArezzo(C);else if(C.stadiumId==='cremonese')buildAerialCremonese(C);else if(C.stadiumId==='verona')buildAerialVerona(C);else if(C.stadiumId==='cesena')buildAerialCesena(C);else if(C.stadiumId==='sampdoria')buildAerialSampdoria(C);else if(C.stadiumId==='benevento')buildAerialBenevento(C);else if(C.stadiumId==='pisa')buildAerialPisa(C);else if(C.stadiumId==='suedtirol')buildAerialSuedtirol(C);else if(C.stadiumId==='carrarese')buildAerialCarrarese(C);else if(C.stadiumId==='avellino')buildAerialAvellino(C);else if(C.stadiumId==='ascoli')buildAerialAscoli(C);else if(C.stadiumId==='mantova')buildAerialMantova(C);else if(C.stadiumId==='modena')buildAerialModena(C);else if(C.stadiumId==='palermo')buildAerialPalermo(C);else buildAerial(C);
+ if(C.stadiumId==='entella')buildAerialEntella(C);else if(C.stadiumId==='vicenza')buildAerialVicenza(C);else if(C.stadiumId==='empoli')buildAerialEmpoli(C);else if(C.stadiumId==='catanzaro')buildAerialCatanzaro(C);else if(C.stadiumId==='padova')buildAerialPadova(C);else if(C.stadiumId==='juvestabia')buildAerialJuveStabia(C);else if(C.stadiumId==='arezzo')buildAerialArezzo(C);else if(C.stadiumId==='cremonese')buildAerialCremonese(C);else if(C.stadiumId==='verona')buildAerialVerona(C);else if(C.stadiumId==='cesena')buildAerialCesena(C);else if(C.stadiumId==='sansiro')buildAerialSanSiro(C);else if(C.stadiumId==='sampdoria')buildAerialSampdoria(C);else if(C.stadiumId==='benevento')buildAerialBenevento(C);else if(C.stadiumId==='pisa')buildAerialPisa(C);else if(C.stadiumId==='suedtirol')buildAerialSuedtirol(C);else if(C.stadiumId==='carrarese')buildAerialCarrarese(C);else if(C.stadiumId==='avellino')buildAerialAvellino(C);else if(C.stadiumId==='ascoli')buildAerialAscoli(C);else if(C.stadiumId==='mantova')buildAerialMantova(C);else if(C.stadiumId==='modena')buildAerialModena(C);else if(C.stadiumId==='palermo')buildAerialPalermo(C);else buildAerial(C);
 }
 /* ---------- calentamiento de la previa ---------- */
 let WU=null;
@@ -7809,7 +8023,7 @@ function restoreSnapBall(sb){
 const API={
  setup(cfg){setupMatch(cfg);},
  frame(n,draw){for(let i=0;i<n&&S.state!=='end';i++){step();}if(draw!==false)render();},
- stadiumArt(c){const old=S.time;S.time='dia';try{if(c.stadiumId==='entella')buildAerialEntella(c);else if(c.stadiumId==='vicenza')buildAerialVicenza(c);else if(c.stadiumId==='empoli')buildAerialEmpoli(c);else if(c.stadiumId==='catanzaro')buildAerialCatanzaro(c);else if(c.stadiumId==='padova')buildAerialPadova(c);else if(c.stadiumId==='juvestabia')buildAerialJuveStabia(c);else if(c.stadiumId==='arezzo')buildAerialArezzo(c);else if(c.stadiumId==='cremonese')buildAerialCremonese(c);else if(c.stadiumId==='verona')buildAerialVerona(c);else if(c.stadiumId==='cesena')buildAerialCesena(c);else if(c.stadiumId==='sampdoria')buildAerialSampdoria(c);else if(c.stadiumId==='benevento')buildAerialBenevento(c);else if(c.stadiumId==='pisa')buildAerialPisa(c);else if(c.stadiumId==='suedtirol')buildAerialSuedtirol(c);else if(c.stadiumId==='carrarese')buildAerialCarrarese(c);else if(c.stadiumId==='avellino')buildAerialAvellino(c);else if(c.stadiumId==='ascoli')buildAerialAscoli(c);else if(c.stadiumId==='mantova')buildAerialMantova(c);else if(c.stadiumId==='modena')buildAerialModena(c);else if(c.stadiumId==='palermo')buildAerialPalermo(c);else buildAerial(c);return aerC.toDataURL()}finally{S.time=old}},
+ stadiumArt(c){const old=S.time;S.time='dia';try{if(c.stadiumId==='entella')buildAerialEntella(c);else if(c.stadiumId==='vicenza')buildAerialVicenza(c);else if(c.stadiumId==='empoli')buildAerialEmpoli(c);else if(c.stadiumId==='catanzaro')buildAerialCatanzaro(c);else if(c.stadiumId==='padova')buildAerialPadova(c);else if(c.stadiumId==='juvestabia')buildAerialJuveStabia(c);else if(c.stadiumId==='arezzo')buildAerialArezzo(c);else if(c.stadiumId==='cremonese')buildAerialCremonese(c);else if(c.stadiumId==='verona')buildAerialVerona(c);else if(c.stadiumId==='cesena')buildAerialCesena(c);else if(c.stadiumId==='sansiro')buildAerialSanSiro(c);else if(c.stadiumId==='sampdoria')buildAerialSampdoria(c);else if(c.stadiumId==='benevento')buildAerialBenevento(c);else if(c.stadiumId==='pisa')buildAerialPisa(c);else if(c.stadiumId==='suedtirol')buildAerialSuedtirol(c);else if(c.stadiumId==='carrarese')buildAerialCarrarese(c);else if(c.stadiumId==='avellino')buildAerialAvellino(c);else if(c.stadiumId==='ascoli')buildAerialAscoli(c);else if(c.stadiumId==='mantova')buildAerialMantova(c);else if(c.stadiumId==='modena')buildAerialModena(c);else if(c.stadiumId==='palermo')buildAerialPalermo(c);else buildAerial(c);return aerC.toDataURL()}finally{S.time=old}},
  warmup(){startWarm();},
  skipAll(){let guard=0;while(S.state!=='end'&&guard++<60000){if(S.state==='half'&&S.halfWait)S.halfWait=false;step();}},
  halfContinue(){if(S.state!=='half'||!S.halfWait)return;if(!S.subHold&&S.subQ.length){while(S.subQ.length)instantSub(S.subQ.shift());}S.halfWait=false;S.halfT=0;S.lockerT=0;S.subBn=null;S.halfPhase=null;S.endHold=false;S.endHoldT=0;half=2;clockT=45*TPM;S.addedBoard=0;startKick(1-S.firstKO);},
@@ -8294,7 +8508,7 @@ function lgPlan(){
  return{season,A,B,upC,A2,B2,C2};
 }
 /* ---------- club del jugador ---------- */
-const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Stadio Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Antonio Conte',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'},Roma:{city:'Roma',reg:'Lazio',coach:'Gian Piero Gasperini',stad:'Stadio Olimpico'},Milan:{city:'Milán',reg:'Lombardía',coach:'Massimiliano Allegri',stad:'San Siro'},Atalanta:{city:'Bérgamo',reg:'Lombardía',coach:'Ivan Jurić',stad:'New Balance Arena'},Como:{city:'Como',reg:'Lombardía',coach:'Cesc Fàbregas',stad:'Stadio Giuseppe Sinigaglia'},Lazio:{city:'Roma',reg:'Lazio',coach:'Maurizio Sarri',stad:'Stadio Olimpico'},Fiorentina:{city:'Florencia',reg:'Toscana',coach:'Stefano Pioli',stad:'Stadio Artemio Franchi'},Bologna:{city:'Bolonia',reg:'Emilia-Romaña',coach:'Vincenzo Italiano',stad:"Stadio Renato Dall'Ara"},Torino:{city:'Turín',reg:'Piamonte',coach:'Marco Baroni',stad:'Stadio Olimpico Grande Torino'},Udinese:{city:'Údine',reg:'Friuli-Venecia Julia',coach:'Kosta Runjaić',stad:'Bluenergy Stadium'},Sassuolo:{city:'Sassuolo',reg:'Emilia-Romaña',coach:'Fabio Grosso',stad:'Mapei Stadium – Città del Tricolore'},Cagliari:{city:'Cagliari',reg:'Cerdeña',coach:'Fabio Pisacane',stad:'Unipol Domus'},Parma:{city:'Parma',reg:'Emilia-Romaña',coach:'Carlos Cuesta',stad:'Stadio Ennio Tardini'},Monza:{city:'Monza',reg:'Lombardía',coach:'Matteo Bianco',stad:'Stadio Brianteo (U-Power Stadium)'},Genoa:{city:'Génova',reg:'Liguria',coach:'Daniele De Rossi',stad:'Stadio Luigi Ferraris'},Sampdoria:{city:'Génova',reg:'Liguria',coach:"Luca D'Angelo",stad:'Stadio Luigi Ferraris'},Venezia:{city:'Venecia',reg:'Véneto',coach:'Eusebio Di Francesco',stad:'Stadio Pier Luigi Penzo'},Lecce:{city:'Lecce',reg:'Puglia',coach:'Marco Giampaolo',stad:'Stadio Via del Mare'},Frosinone:{city:'Frosinone',reg:'Lazio',coach:'Massimo Donati',stad:'Stadio Benito Stirpe'}};
+const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Antonio Conte',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'},Roma:{city:'Roma',reg:'Lazio',coach:'Gian Piero Gasperini',stad:'Stadio Olimpico'},Milan:{city:'Milán',reg:'Lombardía',coach:'Massimiliano Allegri',stad:'San Siro'},Atalanta:{city:'Bérgamo',reg:'Lombardía',coach:'Ivan Jurić',stad:'New Balance Arena'},Como:{city:'Como',reg:'Lombardía',coach:'Cesc Fàbregas',stad:'Stadio Giuseppe Sinigaglia'},Lazio:{city:'Roma',reg:'Lazio',coach:'Maurizio Sarri',stad:'Stadio Olimpico'},Fiorentina:{city:'Florencia',reg:'Toscana',coach:'Stefano Pioli',stad:'Stadio Artemio Franchi'},Bologna:{city:'Bolonia',reg:'Emilia-Romaña',coach:'Vincenzo Italiano',stad:"Stadio Renato Dall'Ara"},Torino:{city:'Turín',reg:'Piamonte',coach:'Marco Baroni',stad:'Stadio Olimpico Grande Torino'},Udinese:{city:'Údine',reg:'Friuli-Venecia Julia',coach:'Kosta Runjaić',stad:'Bluenergy Stadium'},Sassuolo:{city:'Sassuolo',reg:'Emilia-Romaña',coach:'Fabio Grosso',stad:'Mapei Stadium – Città del Tricolore'},Cagliari:{city:'Cagliari',reg:'Cerdeña',coach:'Fabio Pisacane',stad:'Unipol Domus'},Parma:{city:'Parma',reg:'Emilia-Romaña',coach:'Carlos Cuesta',stad:'Stadio Ennio Tardini'},Monza:{city:'Monza',reg:'Lombardía',coach:'Matteo Bianco',stad:'Stadio Brianteo (U-Power Stadium)'},Genoa:{city:'Génova',reg:'Liguria',coach:'Daniele De Rossi',stad:'Stadio Luigi Ferraris'},Sampdoria:{city:'Génova',reg:'Liguria',coach:"Luca D'Angelo",stad:'Stadio Luigi Ferraris'},Venezia:{city:'Venecia',reg:'Véneto',coach:'Eusebio Di Francesco',stad:'Stadio Pier Luigi Penzo'},Lecce:{city:'Lecce',reg:'Puglia',coach:'Marco Giampaolo',stad:'Stadio Via del Mare'},Frosinone:{city:'Frosinone',reg:'Lazio',coach:'Massimo Donati',stad:'Stadio Benito Stirpe'}};
 function ensureClubEntry(name){
  let i=CLUB.indexOf(name);if(i>=0)return i;
  const g=LGREG[name]||{},k=KITS[name],sd=STAD_DATA[name]||{},col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name),meta=A_CLUB_META[name]||{};
@@ -9149,7 +9363,7 @@ function applyEvo(sq){const ev=S&&S.evo;if(!ev)return sq;
  return sq}
 const KITS={Inter:['#0066b3','#111114'],Napoli:['#1b8fd6','#ffffff'],Juventus:['#f2f2f2','#111114'],Roma:['#8e1f2f','#ffffff'],Milan:['#c8102e','#111114'],Atalanta:['#1e64b4','#111114'],Como:['#1e5aa8','#ffffff'],Lazio:['#8ecae6','#ffffff'],Fiorentina:['#5b2a86','#ffffff'],Bologna:['#8e1f2f','#1b2a55'],Torino:['#7a1c1c','#ffffff'],Udinese:['#111111','#ffffff'],Sassuolo:['#1e7a3c','#111111'],Cagliari:['#0d2240','#8e1f2f'],Parma:['#f2c200','#17408b'],Monza:['#c8102e','#ffffff'],Genoa:['#8e1f2f','#0d2240'],Venezia:['#111114','#f28c28'],Lecce:['#f2c200','#c8102e'],Frosinone:['#f2c200','#17408b'],Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],'Hellas Verona':['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f']};
 const STAD_DATA={
- Inter:{name:'Stadio Giuseppe Meazza',city:'Milán',cap:75710,pressure:5},
+ Inter:{name:'Giuseppe Meazza',city:'Milán',cap:75710,pressure:5},
  Milan:{name:'San Siro',city:'Milán',cap:75710,pressure:5},
  Roma:{name:'Stadio Olimpico',city:'Roma',cap:70634,pressure:5},
  Lazio:{name:'Stadio Olimpico',city:'Roma',cap:70634,pressure:4},
@@ -9192,8 +9406,8 @@ const STAD_DATA={
 };
 STAD_DATA['Virtus Entella']=STAD_DATA['V. Entella'];
 const STADS=Object.fromEntries(Object.entries(STAD_DATA).map(([k,v])=>[k,v.name]));
-const STAD_IDS={'V. Entella':'entella','Virtus Entella':'entella','Vicenza':'vicenza','Empoli':'empoli','Catanzaro':'catanzaro','Padova':'padova','Juve Stabia':'juvestabia','Arezzo':'arezzo','Cremonese':'cremonese','Hellas Verona':'verona','Cesena':'cesena','Genoa':'sampdoria','Sampdoria':'sampdoria','Benevento':'benevento','Pisa':'pisa','Südtirol':'suedtirol','Carrarese':'carrarese','Avellino':'avellino','Ascoli':'ascoli','Mantova':'mantova','Modena':'modena','Palermo':'palermo'};
-const DERBIS=[['Genoa','Sampdoria'],['Empoli','Pisa'],['Hellas Verona','Vicenza'],['Sampdoria','V. Entella'],['Avellino','Benevento']];
+const STAD_IDS={'V. Entella':'entella','Virtus Entella':'entella','Vicenza':'vicenza','Empoli':'empoli','Catanzaro':'catanzaro','Padova':'padova','Juve Stabia':'juvestabia','Arezzo':'arezzo','Cremonese':'cremonese','Hellas Verona':'verona','Cesena':'cesena','Genoa':'sampdoria','Sampdoria':'sampdoria','Inter':'sansiro','Milan':'sansiro','Benevento':'benevento','Pisa':'pisa','Südtirol':'suedtirol','Carrarese':'carrarese','Avellino':'avellino','Ascoli':'ascoli','Mantova':'mantova','Modena':'modena','Palermo':'palermo'};
+const DERBIS=[['Inter','Milan'],['Genoa','Sampdoria'],['Empoli','Pisa'],['Hellas Verona','Vicenza'],['Sampdoria','V. Entella'],['Avellino','Benevento']];
 const GRANDES=['Palermo','Sampdoria','Hellas Verona'];
 function esDerbiRegional(a,b){return DERBIS.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));}
 function sinGanar(team,n=4){
@@ -9456,7 +9670,7 @@ const tmh=DB[M.h]||{},sid=tmh.sid!=null?tmh.sid:(STAD_IDS[M.h]||'');
 const info=Object.assign({},STAD_DATA[M.h]||{name:stad,cap:12000,pressure:1});if(tmh.cap!=null)info.cap=tmh.cap;
 const fx=M.friendly?null:fix(),wx=fx?climaDe(fx[2],fx[4],fx[1]):null,hr=fx?parseInt(fx[1]):0;
 const amb=matchAmbience(M.h,M.a,M.friendly?null:(S.round||0),wx,!!M.home);
-const C={name:M.sp?'SPAREGGIO':M.friendly?'AMISTOSO':lgName().toUpperCase(),champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli'||sid==='catanzaro'||sid==='padova'||sid==='juvestabia'||sid==='arezzo'||sid==='cremonese'||sid==='verona'||sid==='cesena'||sid==='sampdoria'||sid==='benevento'||sid==='pisa'||sid==='suedtirol'||sid==='carrarese'||sid==='avellino'||sid==='ascoli'||sid==='mantova'||sid==='modena'||sid==='palermo')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
+const C={name:M.sp?'SPAREGGIO':M.friendly?'AMISTOSO':lgName().toUpperCase(),champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli'||sid==='catanzaro'||sid==='padova'||sid==='juvestabia'||sid==='arezzo'||sid==='cremonese'||sid==='verona'||sid==='cesena'||sid==='sampdoria'||sid==='sansiro'||sid==='benevento'||sid==='pisa'||sid==='suedtirol'||sid==='carrarese'||sid==='avellino'||sid==='ascoli'||sid==='mantova'||sid==='modena'||sid==='palermo')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
 const ksk=M.h+'|'+M.a+'|'+(M.friendly?'f'+M.rd:S.round||0),ks=M.ks||(KSEL.key===ksk?KSEL.s:[null,null]);M.ks=ks.slice();
 const KR=kitResolve(nm,ks);
 [C.home,C.away].forEach((T,i)=>{const kt=KR.kt[i];T.c1=kt.c1;T.c2=kt.c2;if(KR.KO[i].ok){T.kit=kt;T.gk=KIT3[nm[i]].gk}});
@@ -10188,7 +10402,7 @@ function form(reset){
   if(eT==='kit'){kitsTab(box,eK);box.scrollTop=top;return}
   if(eT==='eq')f('Nombre','name');if(eT==='est')f('Estadio','stad');
   if(eT==='est')field(grid,'Aforo del estadio',t.cap!=null?t.cap:(STAD_DATA[eK]||{cap:12000}).cap,'number',null,v=>{edit().cap=v},99999);
-  if(eT==='est')field(grid,'Diseño del estadio',t.sid!=null?t.sid:(STAD_IDS[eK]||''),'text',[['','Genérico'],['entella','Entella (Sannazzari)'],['vicenza','Vicenza (Menti)'],['empoli','Empoli (Castellani)'],['catanzaro','Catanzaro (Ceravolo)'],['padova','Padova (Euganeo)'],['juvestabia','Juve Stabia (Menti)'],['arezzo','Arezzo (Città di Arezzo)'],['cremonese','Cremonese (Zini)'],['verona','Hellas Verona (Bentegodi)'],['cesena','Cesena (Manuzzi)'],['sampdoria','Genoa / Sampdoria (Ferraris)'],['benevento','Benevento (Vigorito)'],['pisa','Pisa (Arena Garibaldi)'],['suedtirol','Südtirol (Druso)'],['carrarese','Carrarese (dei Marmi)'],['avellino','Avellino (Partenio)'],['ascoli','Ascoli (Del Duca)'],['mantova','Mantova (Martelli)'],['modena','Modena (Braglia)'],['palermo','Palermo (Barbera)']],v=>{edit().sid=v;if(window.__stadGo)window.__stadGo()});
+  if(eT==='est')field(grid,'Diseño del estadio',t.sid!=null?t.sid:(STAD_IDS[eK]||''),'text',[['','Genérico'],['entella','Entella (Sannazzari)'],['vicenza','Vicenza (Menti)'],['empoli','Empoli (Castellani)'],['catanzaro','Catanzaro (Ceravolo)'],['padova','Padova (Euganeo)'],['juvestabia','Juve Stabia (Menti)'],['arezzo','Arezzo (Città di Arezzo)'],['cremonese','Cremonese (Zini)'],['verona','Hellas Verona (Bentegodi)'],['cesena','Cesena (Manuzzi)'],['sampdoria','Genoa / Sampdoria (Ferraris)'],['sansiro','Inter / Milan (San Siro · Meazza)'],['benevento','Benevento (Vigorito)'],['pisa','Pisa (Arena Garibaldi)'],['suedtirol','Südtirol (Druso)'],['carrarese','Carrarese (dei Marmi)'],['avellino','Avellino (Partenio)'],['ascoli','Ascoli (Del Duca)'],['mantova','Mantova (Martelli)'],['modena','Modena (Braglia)'],['palermo','Palermo (Barbera)']],v=>{edit().sid=v;if(window.__stadGo)window.__stadGo()});
   if(eT==='est'){stadPrev(box);box.scrollTop=top;return}
   f('Entrenador','coach');f('Ciudad','city');f('Color principal','c','color');f('Color secundario','c2','color');
   if(CLUB.includes(eK)){f('Región','reg');f('Tu rol','role');f('Sueldo que te ofrecen','pay');f('Objetivo','ch')}
