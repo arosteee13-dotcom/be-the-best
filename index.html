@@ -415,7 +415,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .mav .opts button{border-radius:0;background:#1b2232;border:1px solid #2c3550;color:#fff;font-weight:800;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .mav .opts button.on{background:#2a2410;border-color:#ffd21f;color:#ffd21f}
 .mav .mpfoot{justify-content:flex-end}
-#ovbox.sqm{width:760px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+#ovbox.sqm{width:760px;max-height:370px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
 #ovbox.sqm .sqm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px 8px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
 #ovbox.sqm .sqm-h .sqm-id{display:flex;align-items:center;gap:8px;min-width:0}
 #ovbox.sqm .sqm-h .sqsh{width:34px;height:38px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
@@ -435,11 +435,11 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.sqm .sqm-tabs button{height:28px;padding:0 14px;border:0;border-radius:0;background:#1b2232;color:#fff;font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer}
 #ovbox.sqm .sqm-tabs button.on{background:#ffd21f;color:#14100a}
 #ovbox.sqm .sqm-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-#ovbox.sqm .sqm-top3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:380px;margin:0 auto 8px}
+#ovbox.sqm .sqm-top3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:0 auto 8px}
 #ovbox.sqm .sqm-top3>div{background:#141a28;border:1px solid #282f42;padding:5px 8px;text-align:center}
 #ovbox.sqm .sqm-top3 span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
 #ovbox.sqm .sqm-top3 b{display:block;font:italic 900 12px system-ui;color:#ffd21f;text-transform:uppercase}
-#ovbox.sqm .sqpitch{position:relative;width:100%;max-width:380px;aspect-ratio:375/220;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin:0 auto 8px}
+#ovbox.sqm .sqpitch{position:relative;width:100%;max-width:330px;aspect-ratio:375/220;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin:0 auto 8px}
 #ovbox.sqm .sqpitchbg{position:absolute;inset:0;width:100%;height:100%}
 #ovbox.sqm .sqn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:60px;text-align:center}
 #ovbox.sqm .sqn .sqf{position:relative;width:30px;height:30px}#ovbox.sqm .sqn .sqf img{width:30px;height:30px;image-rendering:pixelated;border-radius:50%;background:#141a28;border:1px solid #ffffff80;box-shadow:0 2px 5px #0008}
@@ -7903,7 +7903,7 @@ const TEAM_FULL={'Inter':'Inter de Milán','Milan':'AC Milan','Juventus':'Juvent
 const fname=n=>TEAM_FULL[n]||n;
 const logo=(id,w,h,fb)=>`<span class="lg" style="width:${w}px;height:${h}px">${fb}<img alt="" referrerpolicy="no-referrer" src="https://img.sofascore.com/api/v1/team/${id}/image" onload="if(this.previousElementSibling)this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()"></span>`;
 const own=(c,w)=>`<svg width="${w}" height="${w*1.1}" viewBox="0 0 40 44"><path d="M3 4H37V24Q35 37 20 42Q5 37 3 24Z" fill="${c.c}" stroke="#fff" stroke-width="2"/><path d="M3 15H37V25H3Z" fill="${c.c2}"/><text x="20" y="23.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#111">${c.s}</text></svg>`;
-const crest=(c,w)=>logo(c.s=='ENT'?43680:c.s=='LRV'?2722:2705,w,Math.round(w*1.1),own(c,w));
+const crest=(c,w)=>logo(c.s=='ENT'?43680:c.s=='LRV'?2722:c.n==='Inter'?2697:2705,w,Math.round(w*1.1),own(c,w));
 const ENT_SQ={"Porteros": "Federico Del Frate;68;68;POR;30;800K€;1,2K€;it;22\nSimone Colombi;69;71;POR;35;350K€;800 €;it;91\nEdoardo Torrielli;56;66;POR;19;275K€;200 €;it;12", "Defensas": "Francesco Mezzoni;67;70;LD MD;26;1,2M€;1,5K€;it;94\nNicolas Previtali;65;73;LD DFC;21;1,5M€;750 €;it;3\nLuca Vignali;68;69;LD MC MD MCD;30;1,1M€;1,8K€;it;8\nDavide Bariti;67;67;LD MD;34;375K€;1,6K€;it;7\nAndrea Tiritiello;68;68;DFC;31;825K€;1,8K€;it;6\nIvan Marconi;68;68;DFC;36;220K€;1,3K€;it;15\nMattia Alborghetti;68;68;DFC;27;1,1M€;1,7K€;it;27\nMattia Motolese;66;69;DFC;22;1,1M€;1,1K€;it;39\nLuca Parodi;67;67;DFC;31;700K€;1,6K€;it;23\nStefano Di Mario;70;76;LI MI;21;2,4M€;1,6K€;it;26\nRiccardo Turicchia;65;74;LI MI;23;1,5M€;900 €;it;16\nMarwane Kritta;65;72;LI MI;24;1,4M€;900 €;it;70", "Centrocampistas": "Niccolò Squizzato;67;74;MCD MC;24;1,9M€;1,3K€;it;5\nAndrea Franzoni;70;70;MC MCO;29;1,6M€;2,4K€;it;24\nLeonardo Benedetti;67;70;MC MCO;26;1,3M€;1,6K€;it;80\nLucas Felippe;63;71;MC MCD;26;1M€;900 €;br;55\nTommaso Annoni;60;74;MC MCD;18;575K€;400 €;it;18\nGabriele Costa;60;71;MC MCO;21;550K€;450 €;it;40\nMattia Valori;56;65;MC MCD;21;325K€;450 €;it;28", "Delanteros": "Luigi Cuppone;68;68;DC;28;1,2M€;2K€;it;10\nBernat Guiu;68;72;DC MCO;25;1,7M€;1,9K€;es;11\nGiacomo Corona;66;76;DC;22;1,9M€;1,3K€;it;9\nMattia Tirelli;66;72;DC;24;1,4M€;1,3K€;it;17\nFrancesco Forte;67;71;DC;33;950K€;1,8K€;it;32"};
 const PC={Porteros:['#d99a1e','POR'],Defensas:['#c0393b','DF'],Centrocampistas:['#2e8b45','MC'],Delanteros:['#2f62c9','DC']};
 const FL={it:['90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%','Italia'],es:['#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%','España'],br:['#009c3b,#009c3b','Brasil']};
@@ -7943,7 +7943,7 @@ const star=(n,v,col)=>`<div class="ci-s"><b>${n}</b><strong style="color:${col}"
 const body=`<div class="ci-g">${box('Club',kv('Liga','Serie B')+kv('Edad media','26,2')+kv('Nación','Italia')+kv('Valor','15 M€')+kv('Rival','Sampdoria'))}
 ${box('Figuras',kv('Míster',coachAv(c.coach,18)+c.coach)+'<small>Mejor jugador · GRL</small>'+star(best.n,best.ovr,'#e8b72e')+'<small>Mejor sub-21 · potencial</small>'+star(kid.n,kid.pot,'#4caf50'))}</div>
 ${box('Historia','<p>Club de Chiavari, en Liguria. Pasó casi toda su historia en categorías regionales y en tercera, y en la última década se asentó en la Serie B, mucho para una ciudad de su tamaño. Juega en el Comunale y apuesta por una gestión sostenible y por los jóvenes.</p>')}`;
-const K=kitsDe(CLUB[D.CL.indexOf(c)]||c.n),kitCards=[['Local',K.l,0],['Visitante',K.v,0],['Portero',K.g,1]].map(([n,kt,gk])=>`<figure><img alt="" src="${kitShot(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('');
+const K=kitsDe(CLUB[D.CL.indexOf(c)]||c.n),kitCards=[['Local',K.l,0],['Visitante',K.v,0],...(K.t?[['Tercera',K.t,0]]:[]),['Portero',K.g,1]].map(([n,kt,gk])=>`<figure><img alt="" src="${kitShot(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('');
 const kits=`<div class="teameq">${kitCards}</div>${K.ok?'':'<p class="mut">El club usa una equipación genérica basada en sus colores.</p>'}`;
 return part==='kit'?`<div class="ci">${kits}</div>`:`<div class="ci">${body}</div>`};
 // zonas de la Serie B: ascenso directo, playoff, playout y descenso
@@ -7979,9 +7979,10 @@ function openTeam(c){
  const drawTac=()=>{
   const nodes=sq.xi.map((p,i)=>{const f=ft[i]||[1,.5],x=4+f[1]*92,y=12+(1-Math.min(68,f[0])/68)*76;
    return `<div class="sqn" style="left:${x}%;top:${y}%" title="${p.n}"><div class="sqf"><img alt="" src="${face(p)}"><i>${p.ovr}</i></div><b>${short(p.n)}</b></div>`}).join('');
-  return `<div class="sqpitch">${svg}${nodes}</div><div class="sqm-top3"><div><span>Formación</span><b>${form}</b></div><div><span>Profundidad defensiva</span><b>${tac.depth}%</b></div><div><span>Juego de construcción</span><b>${tac.style}</b></div></div>`};
+  const styleLbl=tac.style==='mixto'?'Equilibrado':tac.style;
+  return `<div class="sqpitch">${svg}${nodes}</div><div class="sqm-top3"><div><span>Formación</span><b>${form}</b></div><div><span>Profundidad defensiva</span><b>${tac.depth}%</b></div><div><span>Juego de construcción</span><b>${styleLbl}</b></div></div>`};
  const kitImg=kitShot;
- const drawKits=()=>{const K=kitsDe(tname),cards=[['Local',K.l,0],['Visitante',K.v,0],['Portero',K.g,1]];
+ const drawKits=()=>{const K=kitsDe(tname),cards=[['Local',K.l,0],['Visitante',K.v,0],...(K.t?[['Tercera',K.t,0]]:[]),['Portero',K.g,1]];
   return `<div class="sqm-kits">${cards.map(([n,kt,gk])=>`<figure><img alt="" src="${kitImg(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('')}</div>${K.ok?'':'<p class="mut">El club usa una equipación genérica basada en sus colores.</p>'}`};
  let stadURL='';
  const drawStadium=()=>{const sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0));
@@ -8242,10 +8243,11 @@ function lgPlan(){
  return{season,A,B,upC,A2,B2,C2};
 }
 /* ---------- club del jugador ---------- */
+const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Giuseppe Meazza'}};
 function ensureClubEntry(name){
  let i=CLUB.indexOf(name);if(i>=0)return i;
- const g=LGREG[name]||{},k=KITS[name],col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name);
- const c={n:name,s:name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase(),c:col,c2,city:name,reg:'Italia',coach:lgCoach(name),cnote:'',stad:'Estadio de '+name,pos:0,pts:0,role:'Rotación',pay:inA?'6.500 € / semana':'1.800 € / semana',ch:'',nx:[],sq:{}};
+ const g=LGREG[name]||{},k=KITS[name],col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name),meta=A_CLUB_META[name]||{};
+ const c={n:name,s:name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase(),c:col,c2,city:meta.city||name,reg:meta.reg||'Italia',coach:meta.coach||lgCoach(name),cnote:'',stad:meta.stad||('Estadio de '+name),pos:0,pts:0,role:'Rotación',pay:inA?'6.500 € / semana':'1.800 € / semana',ch:'',nx:[],sq:{}};
  D.CL.push(c);CLUB.push(name);ORIG.cl.push({n:c.n,c:col,c2,city:c.city,reg:c.reg,coach:c.coach,cnote:'',stad:c.stad,role:c.role,pay:c.pay,ch:c.ch});
  return D.CL.length-1;
 }
@@ -8372,7 +8374,7 @@ function lgScorers(div,season){
  all.sort((a,b)=>b.g-a.g||b.a-a.a||b.ovr-a.ovr||(a.n<b.n?-1:1));
  return SC_CACHE[key]=all;
 }
-function lgClubMeta(n){const c=clubOf(n),sd=STAD_DATA[n]||{};return{city:(c&&c.city)||sd.city||tn(n),stad:(c&&c.stad)||sd.name||('Estadio de '+tn(n)),coach:(c&&c.coach)||lgCoach(n)}}
+function lgClubMeta(n){const c=clubOf(n),sd=STAD_DATA[n]||{},meta=A_CLUB_META[n]||{};return{city:(c&&c.city)||sd.city||tn(n),stad:(c&&c.stad)||sd.name||('Estadio de '+tn(n)),coach:(c&&c.coach)||meta.coach||lgCoach(n)}}
 function lgOfferCompetition(n){
  const sq=team(n).players,exact=sq.filter(p=>p.pos===myPos()),line=sq.filter(p=>cat(p.pos)===cat(myPos())),grp=exact.length?exact:line;
  const sorted=grp.slice().sort((a,b)=>(+b.ovr||0)-(+a.ovr||0));
@@ -9094,8 +9096,9 @@ function applyEvo(sq){const ev=S&&S.evo;if(!ev)return sq;
  for(const x of sq)for(const q of x.xi.concat(x.bench)){const e=ev[q.n];if(!e)continue;const o=Math.round(e.o),v=Math.round(e.v),f=Math.round(e.f);if(!o&&!v&&!f)continue;
   q.ovr+=o;for(const a of ['ace','vel','res','fue','aer','reg','pas','cen','fin','pow','lej','def','vis','com'])if(q[a]!=null)q[a]=Math.max(30,Math.min(99,q[a]+o+((a==='ace'||a==='vel')?v:(a==='fue'||a==='res')?f:0)))}
  return sq}
-const KITS={Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],'Hellas Verona':['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f']};
+const KITS={Inter:['#0066b3','#111114'],Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],'Hellas Verona':['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f']};
 const STAD_DATA={
+ Inter:{name:'Giuseppe Meazza',city:'Milán',cap:75817,pressure:5},
  Palermo:{name:'Renzo Barbera',city:'Palermo',cap:36365,pressure:5},
  Sampdoria:{name:'Luigi Ferraris',city:'Génova',cap:33205,pressure:5},
  Padova:{name:'Comunale Euganeo',city:'Padua',cap:11700,pressure:3},
@@ -9193,7 +9196,8 @@ Object.assign(XI_REAL,{
 'Carrarese':[['S. Pizzignacco',67],['Jonas Rouhi',69],['Filippo Reale',66],['Fabio Andrea Ruggeri',66],['N. Belloni',68],['G. Parlanti',66],['Nicolás Adrián Schiappacasse',72],['M. Braunöder',69],['F. Oliana',68],['Fabio Abiuso',68],['T. Rubino',67]],
 'Juve Stabia':[['Ante Vuković',65],['J. Douglas',67],['D. Bettella',67],['Marco Bellich',70],['T. Maggioni',67],['C. Pierobon',69],['Nermin Karić',69],['Davide Buglio',66],['G. Sibilli',70],['Antonio Di Nardo',68],['Fabio Maistro',69]],
 'Arezzo':[['A. Nunziante',64],['S. Righetti',65],['M. Coppolaro',66],['J. Illanes',69],['A. Renzi',65],['Artur Ioniță',69],['Shaka Eklu Mawuli',65],['G. Iaccarino',66],['C. Tavernelli',69],['Pietro Cianci',67],['A. Arena',69]]});
-const TEAM_TAC={'Empoli':{form:'5-3-2',depth:30,build:'alto'},'Vicenza':{form:'5-3-2',depth:90,build:'normal'},'V. Entella':{form:'5-3-2',depth:50,build:'normal'},'Palermo':{form:'4-2-3-1',depth:50,build:'normal'},'Modena':{form:'5-3-2',depth:90,build:'normal'},'Mantova':{form:'3-4-2-1',depth:65,build:'normal'},'Hellas Verona':{form:'4-2-3-1',depth:90,build:'normal'},'Pisa':{form:'3-4-2-1',depth:50,build:'normal'},'Cremonese':{form:'4-4-1-1',depth:50,build:'alto'},'Catanzaro':{form:'5-3-2',depth:30,build:'normal'},'Cesena':{form:'4-3-3L',depth:50,build:'normal'},'Sampdoria':{form:'4-3-2-1',depth:30,build:'normal'},'Juve Stabia':{form:'4-3-3',depth:65,build:'normal'},'Benevento':{form:'4-3-3',depth:65,build:'normal'},'Padova':{form:'5-3-2',depth:30,build:'normal'},'Carrarese':{form:'5-3-2',depth:50,build:'normal'},'Ascoli':{form:'4-2-3-1',depth:65,build:'normal'},'Südtirol':{form:'3-4-2-1',depth:30,build:'normal'},'Avellino':{form:'5-3-2',depth:30,build:'normal'},'Arezzo':{form:'4-3-3',depth:30,build:'alto'}};
+XI_REAL['Inter']=[['Josep Martínez',76],['Federico Dimarco',86],['Carlos Augusto',80],['Yann Aurel Bisseck',79],['Djed Spence',80],['Petar Sučić',78],['Nicolò Barella',87],['Piotr Zieliński',82],['Alessandro Bastoni',86],['Marcus Thuram',85],['Francesco Pio Esposito',78]];
+const TEAM_TAC={'Inter':{form:'5-3-2',depth:90,build:'normal'},'Empoli':{form:'5-3-2',depth:30,build:'alto'},'Vicenza':{form:'5-3-2',depth:90,build:'normal'},'V. Entella':{form:'5-3-2',depth:50,build:'normal'},'Palermo':{form:'4-2-3-1',depth:50,build:'normal'},'Modena':{form:'5-3-2',depth:90,build:'normal'},'Mantova':{form:'3-4-2-1',depth:65,build:'normal'},'Hellas Verona':{form:'4-2-3-1',depth:90,build:'normal'},'Pisa':{form:'3-4-2-1',depth:50,build:'normal'},'Cremonese':{form:'4-4-1-1',depth:50,build:'alto'},'Catanzaro':{form:'5-3-2',depth:30,build:'normal'},'Cesena':{form:'4-3-3L',depth:50,build:'normal'},'Sampdoria':{form:'4-3-2-1',depth:30,build:'normal'},'Juve Stabia':{form:'4-3-3',depth:65,build:'normal'},'Benevento':{form:'4-3-3',depth:65,build:'normal'},'Padova':{form:'5-3-2',depth:30,build:'normal'},'Carrarese':{form:'5-3-2',depth:50,build:'normal'},'Ascoli':{form:'4-2-3-1',depth:65,build:'normal'},'Südtirol':{form:'3-4-2-1',depth:30,build:'normal'},'Avellino':{form:'5-3-2',depth:30,build:'normal'},'Arezzo':{form:'4-3-3',depth:30,build:'alto'}};
 function tacOfClub(name){const t=TEAM_TAC[name];if(!t)return{form:'4-5-1',men:0,pres:1};return{form:t.form,men:0,pres:1,depth:t.depth,line:t.depth<40?'baja':t.depth>70?'alta':'normal',style:t.build==='alto'?'directo':t.build==='bajo'?'corto':'mixto'}}
 const FORMPOS={'4-4-2':['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC'],'4-3-3':['POR','LI','DFC','DFC','LD','MC','MCD','MC','EI','DC','ED'],'4-5-1':POS451,'3-5-2':['POR','CAI','DFC','DFC','CAD','MC','MC','MCD','DFC','DC','DC'],'5-3-2':['POR','CAI','DFC','DFC','CAD','MC','MC','MCD','DFC','DC','DC'],'4-2-3-1':['POR','LI','DFC','DFC','LD','MCD','MCD','EI','MCO','ED','DC'],'4-4-1-1':['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','MCO'],'4-3-3L':['POR','LI','DFC','DFC','LD','MC','MC','MC','EI','DC','ED'],'4-3-2-1':['POR','LI','DFC','DFC','LD','MC','MCD','MC','MCO','MCO','DC'],'3-4-2-1':['POR','CAI','DFC','DFC','CAD','MC','MC','DFC','MCO','MCO','DC'],'4-3-1-2':['POR','LI','DFC','DFC','LD','MC','MCD','MC','MCO','DC','DC']};
 function slotIn(form){const P=FORMPOS[form]||POS451,m=myPos();let i=P.indexOf(m);if(i<0){const c=cat(m);for(let j=P.length-1;j>0;j--)if(cat(P[j])===c){i=j;break}}return i>=0?i:(SLOT[m]??10)}
@@ -9201,18 +9205,18 @@ const userSlot=()=>slotIn(tacOfClub(CLUB[M.friendly?M.club:S.club]).form);
 function squadOf(name,me){ensureAtt();return applyEvo([squadOf0(name,me)])[0]}
 function squadOf0(name,me){
 const tb=tbOf(name),base=(tb&&tb[6])||65,R=()=>Math.random(),pool=team(name).players.slice().sort((a,b)=>b.ovr-a.ovr);
-const RMAX=1+Math.floor(R()*3),NUM=[1,3,5,6,2,11,8,4,7,9,10],FP=FORMPOS[tacOfClub(name).form]||POS451;let k=0,rots=0;
+const RMAX=name==='Inter'?0:1+Math.floor(R()*3),NUM=[1,3,5,6,2,11,8,4,7,9,10],FP=FORMPOS[tacOfClub(name).form]||POS451;let k=0,rots=0;
 const take=(c,rot)=>{let i=pool.findIndex(p=>cat(p.pos)==c);if(rot&&i>=0){const j=pool.findIndex((p,x)=>x>i&&cat(p.pos)==c);if(j>=0){i=j;rots++}}if(i<0)i=pool.findIndex(p=>cat(p.pos)!='G');return i<0?(()=>{const nm=GEN[k++%GEN.length];return {n:'ABCDEFGLMNPRST'[hash(nm)%14]+'. '+nm,ovr:base};})():pool.splice(i,1)[0]};
 const pool0=pool.slice(),XR=XI_REAL[name];if(XR)for(let x=pool.length-1;x>=0;x--)if(XR.some(r=>r[0]===pool[x].n))pool.splice(x,1);
 const pick=(c,i)=>{const rot=i>0&&rots<RMAX&&R()<0.35;if(XR&&XR[i]){if(!rot){const tp=pool0.find(x=>x.n===XR[i][0]);return{n:XR[i][0],ovr:XR[i][1],num:tp&&tp.num,look:tp?tp.look:newLook(name+'x'+i,XR[i][0],'it')}};rots++;const out=pool0.find(x=>x.n===XR[i][0]),r=take(c,false);if(out)pool.push(out);return r}return take(c,rot)};
-const mi=slotIn(tacOfClub(name).form),xi=FP.map(cat).map((c,i)=>{const u=me&&i==mi,p=u?{n:pname(),ovr:Math.max(grlOf(ATT),40),num:myNum(),look:S&&ropaPartido(S.look)}:pick(c,i);const q={id:name+i,n:p.n,num:!u&&me&&p.num==myNum()?NUM[i]:p.num||NUM[i],pos:u?myPos():FP[i],ovr:Math.round(p.ovr+R()*4-2),cara:p.look};
+const mi=slotIn(tacOfClub(name).form),xi=FP.map(cat).map((c,i)=>{const u=me&&i==mi,p=u?{n:pname(),ovr:Math.max(grlOf(ATT),40),num:myNum(),look:S&&ropaPartido(S.look)}:pick(c,i);const q={id:name+i,n:p.n,num:!u&&me&&p.num==myNum()?NUM[i]:p.num||NUM[i],pos:u?myPos():FP[i],ovr:name==='Inter'?Math.round(p.ovr):Math.round(p.ovr+R()*4-2),cara:p.look};
 if(u)Object.assign(q,{vel:ATT.ritmo,ace:ATT.ritmo+3,fin:ATT.tiro,pow:ATT.tiro+4,pas:ATT.pase,vis:ATT.pase,reg:ATT.regate,def:ATT.defensa,fue:ATT.fisico,res:72});
 else for(const a of ['ace','vel','res','fue','aer','reg','pas','cen','fin','pow','lej','def','vis','com','agr','por'])q[a]=Math.round(q.ovr+R()*10-5);
 return q});
 const bench=['G','D','D','M','M','F','F'].map((c,i)=>{const p=take(c);return{id:name+'b'+i,n:p.n,num:me&&p.num==myNum()?12+i:p.num||12+i,pos:['POR','DFC','LD','MC','MD','DC','ED'][i],ovr:p.ovr,cara:p.look}});
 return{xi,bench}}
 // equipaciones completas; base = color del equipo al que sustituyen (si se cambia en el editor, manda el editor)
-const KIT3={Vicenza:{base:'#c02433',
+const KIT3={Inter:{base:'#0066b3',home:{c1:'#0066b3',c2:'#111114',short:'#111114',sock:'#111114',d:2,ma:'#0066b3',m2:'#0066b3',cu:'#111114'},away:{c1:'#f4f4f4',c2:'#aeb9d6',short:'#f4f4f4',sock:'#f4f4f4',d:2,cu:'#1b2a5e'},third:{c1:'#7a7e85',c2:'#111114',short:'#111114',sock:'#111114',d:3,cu:'#1f6fb5'},gk:{c1:'#f2d21f',c2:'#e6a624',short:'#f2d21f',sock:'#f2d21f',d:6,cu:'#111114',long:1}},Vicenza:{base:'#c02433',
  home:{c1:'#c8202c',c2:'#ffffff',short:'#ffffff',sock:'#ffffff',d:2,ma:'#ffffff',cu:'#c8202c'},
  away:{c1:'#15191e',c2:'#e0262f',short:'#15191e',sock:'#15191e'},
  gk:{c1:'#f26a21',c2:'#ffffff',short:'#f26a21',sock:'#f26a21',long:1}},
@@ -9242,7 +9246,7 @@ add('Arezzo',f('#7a1f2b',W),f('#f1ead8','#7a1f2b'),f('#e0262f','#3b9ad9')),add('
 const conCara=q=>MPLOOK(Object.assign({nac:'ITA'},q));
 let KSEL={key:'',s:[null,null]};
 const kitDist=(x,y)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=h(x),B=h(y);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])};
-function kitResolve(nm,ks){const KO=nm.map(kitsDe),hs=ks[0]?[ks[0]]:['l','v'],as=ks[1]?[ks[1]]:['l','v'];let best=null,mx=null;
+function kitResolve(nm,ks){const KO=nm.map(kitsDe),hs=ks[0]?[ks[0]]:['l','v'].concat(KO[0].t?['t']:[]),as=ks[1]?[ks[1]]:['l','v'].concat(KO[1].t?['t']:[]);let best=null,mx=null;
  for(const h of hs)for(const a of as){const d=kitDist(KO[0][h].c1,KO[1][a].c1);if(d>=110&&!best)best=[h,a];if(!mx||d>mx[2])mx=[h,a,d]}
  const s=(best||mx).slice(0,2),kt=[KO[0][s[0]],KO[1][s[1]]];
  if(!best&&!ks[1]&&!KO[1].ok){s[1]='t';kt[1]={c1:kitDist(kt[0].c1,'#f4f4f4')>150?'#f4f4f4':'#16161c',c2:KO[1].l.c1,short:KO[1].l.c1,sock:KO[1].l.c1}}
@@ -9253,8 +9257,8 @@ function kitPick(back){const c=D.CL[S.club],n=fix(),nm=[n[2],n[3]],key=n[2]+'|'+
  const done=()=>{$('ov').onclick=null;back()};
  const draw=()=>{const R=kitResolve(nm,KSEL.s),kb=$('kb');kb.innerHTML='';
   [[mi,'Tu equipo'],[1-mi,'Rival']].forEach(([i,title])=>{const d=document.createElement('div');d.className='kc';
-   d.innerHTML=`<h3>${title} · ${tn(nm[i])}</h3><div class="kd"></div><small>${KSEL.s[i]?'Elegida por ti (toca otra vez para automática)':R.s[i]==='t'?'Automática: alternativa por colores parecidos':'Automática: la que más contrasta'}</small>`;
-   ['l','v'].forEach(o=>{const b=document.createElement('button'),cv=document.createElement('canvas'),t=document.createElement('b');cv.width=32;cv.height=66;t.textContent=o=='l'?'Local':'Visitante';b.append(cv,t);if(R.s[i]===o)b.className='on';
+   d.innerHTML=`<h3>${title} · ${tn(nm[i])}</h3><div class="kd"></div><small>${KSEL.s[i]?'Elegida por ti (toca otra vez para automática)':R.s[i]==='t'&&!R.KO[i].t?'Automática: alternativa por colores parecidos':'Automática: la que más contrasta'}</small>`;
+   ['l','v'].concat(R.KO[i].t?['t']:[]).forEach(o=>{const b=document.createElement('button'),cv=document.createElement('canvas'),t=document.createElement('b');cv.width=32;cv.height=66;t.textContent=o=='l'?'Local':o=='v'?'Visitante':'Tercera';b.append(cv,t);if(R.s[i]===o)b.className='on';
     const kt=R.KO[i][o],g=cv.getContext('2d');g.translate(0,5);PJ.draw(g,PJ.look(i===mi?ropaPartido(S.look):{s:1,h:4,st:0,b:0,f:0},{kit:kt,boots:'#111111',num:i===mi?myNum():10,numColor:ink(kt.c1)}),{a:[0,0]});
     b.onclick=()=>{KSEL.s[i]=KSEL.s[i]===o?null:o;draw()};d.firstChild.nextSibling.append(b)});kb.append(d)})};
  draw();
@@ -9541,7 +9545,7 @@ const ENT_LOOK={'Riccardo Gagno':[1,1,2,6],'Fabrizio Bagheria':[1,1,0,6],'Lorenz
  'Francesco Mezzoni':[2,2,0,2],'Davide Bariti':[1,14,2,0],'Luca Parodi':[1,5,1,8],'Mattia Motolese':[1,0,0,0],'Riccardo Turicchia':[1,1,0,0],'Nicolas Previtali':[1,7,1,5],
  'Andrea Franzoni':[1,6,2,6],'Niccolò Squizzato':[1,1,0,0],'Leonardo Benedetti':[1,3,2,6],'Tommaso Annoni':[1,11,1,0],'Gabriele Costa':[1,7,2,0],
  'Bernat Guiu':[1,1,2,0],'Luigi Cuppone':[1,2,0,6],'Francesco Forte':[1,2,1,6],'Giacomo Corona':[1,14,1,0],'Mattia Tirelli':[1,2,2,0]};
-const REAL_SQ={'Palermo':{"Porteros": "Mattia Perin;76;84;POR;33;10,5M€;3,5K€;it;1\nMattia Fortin;68;76;POR;22;2,3M€;1,2K€;it;22\nJesse Joronen;74;75;POR;33;1,7M€;3,1K€;fi;12\nManfredi Nespola;60;72;POR;21;525K€;300 €;it;31", "Defensas": "Tommaso Cassandro;69;69;LD DFC;26;1,4M€;2,6K€;it;2\nNiccolò Pierozzi;72;75;LD MD DFC;24;3M€;3,2K€;it;3\nPatryk Peda;71;76;DFC;24;2,6M€;2,9K€;pl;4\nPietro Ceccaroni;72;72;DFC;30;1,9M€;3,9K€;it;5\nGiangiacomo Magnani;71;75;DFC;30;2,1M€;3,5K€;it;6\nFederico Barba;69;73;DFC LI;32;1,3M€;2,7K€;it;13\nMattia Bani;74;74;DFC;32;2,7M€;4,7K€;it;15\nTommaso Augello;74;74;LI MI;31;3,1M€;4,7K€;it;17\nAndrea Bozzolan;65;72;LI MI;22;1,4M€;1,3K€;it;27", "Centrocampistas": "Hernani;74;76;MCD MC MCO;32;3,4M€;4,7K€;br;8\nEmmanuel Gyasi;70;75;MD LD;32;1,8M€;3,2K€;gh;19\nGabriel Strefezza;76;78;MD DC ED MCO;29;8,5M€;5,6K€;br;7\nFilippo Ranocchia;73;78;MC MCD;25;4,4M€;4K€;it;14\nJacopo Segre;72;72;MC MCO MCD;29;2,3M€;4K€;it;28\nLuca Mazzitelli;72;73;MC MCD;30;2,4M€;4K€;it;16\nNahuel Estévez;71;72;MC MCD;30;2M€;3,6K€;ar;21\nClaudio Gomes;71;75;MC MCD;25;2,6M€;3,3K€;fr;25\nAntonio Palumbo;75;75;MCO MC;29;5,5M€;5,4K€;it;10", "Delanteros": "Dominic Vavassori;68;78;DC MD MCO ED;20;2,7M€;2K€;it;24\nDennis Johnsen;72;73;DC MI MCO EI;28;2,6M€;4,4K€;no;11\nJoel Pohjanpalo;76;76;DC;31;6,5M€;6K€;fi;20\nAlessandro Gabrielloni;68;69;DC;31;1,1M€;2,8K€;it;99\nPietro Bertolino;58;74;DC MI EI;17;500K€;500 €;it;45"}};
+const REAL_SQ={'Inter':{"Porteros": "Josep Martínez;76;76;POR;28;5,5M€;25,5K€;es;13\nIvan Provedel;83;83;POR;32;18M€;53,5K€;it;1\nRaffaele Di Gennaro;68;70;POR;32;775K€;12K€;it;12", "Defensas": "Luis Henrique;77;82;LD MD;24;15M€;35K€;br;2\nYann Aurel Bisseck;79;80;DFC;25;18,5M€;45K€;de;31\nAlessandro Bastoni;86;87;DFC;27;68,5M€;196K€;it;95\nManuel Akanji;83;84;DFC;30;33M€;133,5K€;ch;25\nBenjamin Pavard;80;84;DFC;30;23M€;53K€;fr;28\nJohn Stones;82;85;DFC;32;26,5M€;142,5K€;en;5\nDjed Spence;80;83;LI LD;25;25,5M€;48K€;en;15\nCarlos Augusto;80;81;LI DFC MI;27;22M€;50K€;br;30\nFederico Dimarco;86;86;LI MI;28;61,5M€;142,5K€;it;32", "Centrocampistas": "Hakan Çalhanoğlu;85;86;MCD MC;32;40,5M€;213,7K€;tr;20\nAleksandar Stanković;76;85;MCD MC;20;15,5M€;39,2K€;rs;17\nPiotr Zieliński;82;83;MC MCD MCO;32;26,5M€;160,2K€;pl;7\nNicolò Barella;87;88;MC MCD;29;84,5M€;231,5K€;it;23\nPetar Sučić;78;83;MC MCD;22;21,5M€;39K€;hr;8\nHenrikh Mkhitaryan;81;86;MC MCO;37;17,5M€;49,2K€;am;22\nAndy Diouf;76;81;MC LD LI MCO;23;11,5M€;34,5K€;fr;16\nCurtis Jones;80;83;MC MCD MCO;25;27,5M€;50K€;en;18", "Delanteros": "Francesco Pio Esposito;78;84;DC;21;23M€;37K€;it;94\nMarcus Thuram;85;85;DC;28;55M€;147,9K€;fr;9\nYoan Bonny;78;86;DC;22;32M€;71,2K€;ci;14\nLautaro Martínez;87;89;DC;28;93M€;320,6K€;ar;10\nMatteo Lavelli;66;79;DC;19;2M€;10,5K€;it;49"},'Palermo':{"Porteros": "Mattia Perin;76;84;POR;33;10,5M€;3,5K€;it;1\nMattia Fortin;68;76;POR;22;2,3M€;1,2K€;it;22\nJesse Joronen;74;75;POR;33;1,7M€;3,1K€;fi;12\nManfredi Nespola;60;72;POR;21;525K€;300 €;it;31", "Defensas": "Tommaso Cassandro;69;69;LD DFC;26;1,4M€;2,6K€;it;2\nNiccolò Pierozzi;72;75;LD MD DFC;24;3M€;3,2K€;it;3\nPatryk Peda;71;76;DFC;24;2,6M€;2,9K€;pl;4\nPietro Ceccaroni;72;72;DFC;30;1,9M€;3,9K€;it;5\nGiangiacomo Magnani;71;75;DFC;30;2,1M€;3,5K€;it;6\nFederico Barba;69;73;DFC LI;32;1,3M€;2,7K€;it;13\nMattia Bani;74;74;DFC;32;2,7M€;4,7K€;it;15\nTommaso Augello;74;74;LI MI;31;3,1M€;4,7K€;it;17\nAndrea Bozzolan;65;72;LI MI;22;1,4M€;1,3K€;it;27", "Centrocampistas": "Hernani;74;76;MCD MC MCO;32;3,4M€;4,7K€;br;8\nEmmanuel Gyasi;70;75;MD LD;32;1,8M€;3,2K€;gh;19\nGabriel Strefezza;76;78;MD DC ED MCO;29;8,5M€;5,6K€;br;7\nFilippo Ranocchia;73;78;MC MCD;25;4,4M€;4K€;it;14\nJacopo Segre;72;72;MC MCO MCD;29;2,3M€;4K€;it;28\nLuca Mazzitelli;72;73;MC MCD;30;2,4M€;4K€;it;16\nNahuel Estévez;71;72;MC MCD;30;2M€;3,6K€;ar;21\nClaudio Gomes;71;75;MC MCD;25;2,6M€;3,3K€;fr;25\nAntonio Palumbo;75;75;MCO MC;29;5,5M€;5,4K€;it;10", "Delanteros": "Dominic Vavassori;68;78;DC MD MCO ED;20;2,7M€;2K€;it;24\nDennis Johnsen;72;73;DC MI MCO EI;28;2,6M€;4,4K€;no;11\nJoel Pohjanpalo;76;76;DC;31;6,5M€;6K€;fi;20\nAlessandro Gabrielloni;68;69;DC;31;1,1M€;2,8K€;it;99\nPietro Bertolino;58;74;DC MI EI;17;500K€;500 €;it;45"}};
 const SIN_FOTO=['Elia Tantalocchi','Emiliano Filippis','Dawid Bembnista','Roberto Berizzi','Andrea Orlandi','Florijan Mežnar','Marwane Kritta','Lucas Felippe','Mattia Valori'];
 Object.assign(ENT_LOOK,{'Mattia Perin':[1,0,0,6],'Mattia Fortin':[1,0,1,0],'Jesse Joronen':[0,0,1,7],'Manfredi Nespola':[1,0,0,0],'Tommaso Cassandro':[1,0,1,0],'Niccolò Pierozzi':[1,0,1,0],'Patryk Peda':[1,7,1,0],'Pietro Ceccaroni':[1,0,0,6],'Giangiacomo Magnani':[1,0,1,0],'Federico Barba':[1,0,0,0],'Mattia Bani':[1,0,0,7],'Tommaso Augello':[1,0,0,6],'Andrea Bozzolan':[1,7,1,0],
 'Hernani':[3,0,0,7],'Emmanuel Gyasi':[4,8,0,0],'Gabriel Strefezza':[1,0,0,0],'Filippo Ranocchia':[1,0,0,0],'Jacopo Segre':[0,0,2,0],'Luca Mazzitelli':[1,0,0,0],'Nahuel Estévez':[0,0,1,0],'Claudio Gomes':[4,8,0,0],'Antonio Palumbo':[0,0,5,7],
@@ -9690,9 +9694,9 @@ let eK=null,eP=-1,eTab='d',eT='eq',ePr=0;
 function stopPrev(){cancelAnimationFrame(ePr);ePr=0;window.EDPREV=0}
 function kitsDe(k){const K=KIT3[k],b=kitOfN(k),ok=!!K&&b[0]===K.base;
  const full=T=>{const o={c1:T.c1,c2:T.c2,short:T.short||T.c2,sock:T.sock||T.c2};if(T.long)o.long=1;if(T.d!=null){o.d=T.d;o.cu=T.cu||T.c2;o.ma=T.ma||T.c1;o.m2=T.m2||o.ma;o.sr=T.sr||o.sock}return o};
- return{ok,l:full(ok?K.home:{c1:b[0],c2:b[1]}),v:full(ok?K.away:{c1:b[1],c2:b[0]}),g:full(ok&&K.gk?K.gk:{c1:'#b6e23a',c2:'#222222',short:'#222222'})}}
+ return{ok,l:full(ok?K.home:{c1:b[0],c2:b[1]}),v:full(ok?K.away:{c1:b[1],c2:b[0]}),g:full(ok&&K.gk?K.gk:{c1:'#b6e23a',c2:'#222222',short:'#222222'}),t:ok&&K.third?full(K.third):null}}
 function kitsTab(box,k){const o=kitsDe(k),w=document.createElement('div');w.className='ekits';box.append(w);
- [['Local',o.l,0],['Visitante',o.v,0],['Portero',o.g,1]].forEach(([nm,kt,gk])=>{const d=document.createElement('div'),c=document.createElement('canvas');c.width=32;c.height=66;
+ [['Local',o.l,0],['Visitante',o.v,0],...(o.t?[['Tercera',o.t,0]]:[]),['Portero',o.g,1]].forEach(([nm,kt,gk])=>{const d=document.createElement('div'),c=document.createElement('canvas');c.width=32;c.height=66;
   const g=c.getContext('2d');g.translate(0,5);PJ.draw(g,PJ.look({s:1,h:4,st:0,b:0,f:0},{kit:kt,boots:'#111111',num:gk?1:10,numColor:ink(kt.c1),gk:!!gk}),{a:[0,0]});
   const t=document.createElement('b');t.textContent=nm;d.append(c,t);w.append(d)});
  if(!o.ok){const n=document.createElement('p');n.className='mut';n.textContent='Este club usa la equipación genérica (colores del equipo).';box.append(n)}}
