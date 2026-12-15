@@ -350,11 +350,11 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.adv{width:300px;max-height:280px;padding:14px 16px;gap:6px;background:#101218;border:1px solid #343b4d}
 #ovbox.adv h1{margin:0;font:900 italic 18px system-ui;letter-spacing:1px;text-transform:uppercase}
 #ovbox.adv .advsub{margin:0;font-size:11px;color:#969aa6}
-#ovbox.adv .advlist{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow-y:auto;overscroll-behavior:contain;margin-top:2px}
-#ovbox.adv .advday{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 8px;background:#171b26;border-left:2px solid var(--ac);font-size:11px;color:#dfe4ee;animation:viewIn .15s ease-out}
-#ovbox.adv .advday b{font-size:9px;color:#ffd21f;font-weight:900;font-style:italic}
+#ovbox.adv .advlist{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin-top:2px}
+#ovbox.adv .advday{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding:3px 8px;background:#171b26;border-left:2px solid var(--ac);font-size:11px;color:#dfe4ee;animation:advDay .32s cubic-bezier(.2,.75,.25,1) both}
 #ovbox.adv .advbar{height:5px;background:#2a2c33;overflow:hidden;margin-top:4px;flex:none}
 #ovbox.adv .advbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .08s linear}
+@keyframes advDay{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
 .mprev .mph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 7px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
 .mprev .mph small{display:block;font:800 8.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
 .mprev .mph h2{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.05}
@@ -7149,6 +7149,8 @@ const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 // día 1 = 1 de diciembre de 2026
 const fecha=d=>new Date(Date.UTC(2026,6,31+d));
 const corta=d=>{const x=fecha(d);return `${SEM[x.getUTCDay()]} ${x.getUTCDate()} ${MES[x.getUTCMonth()]}`};
+const DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechaLarga=d=>{const x=fecha(d);return `${DIAL[x.getUTCDay()]} ${x.getUTCDate()} de ${MESL[x.getUTCMonth()]}`};
 const diaJ=j=>{const[d,m]=CAL.fechas[j-1].replace('*','').split('/').map(Number);return Math.round((Date.UTC(m>7?2026:2027,m-1,d)-Date.UTC(2026,6,31))/864e5)};
 const nom=k=>CAL.equipos[k];
 // próximos partidos de cada club, de la J1 a la J38
@@ -7460,9 +7462,9 @@ function advanceDays(nx){
    return;
   }
   i++;const d=from+i,list=$('advlist'),fill=$('advfill');
-  if(list){list.insertAdjacentHTML('beforeend',`<div class="advday"><span>${corta(d)}</span><b>Día ${i}/${days}</b></div>`);list.scrollTop=list.scrollHeight}
+  if(list){list.insertAdjacentHTML('beforeend',`<div class="advday"><span>${fechaLarga(d)}</span></div>`);list.scrollTop=list.scrollHeight}
   if(fill)fill.style.width=(i/days*100)+'%';
-  setTimeout(tick,90);
+  setTimeout(tick,110);
  };
  tick();
 }
