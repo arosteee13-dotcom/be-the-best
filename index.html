@@ -344,6 +344,14 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .mav .opts button.on{background:#2a2410;border-color:#ffd21f;color:#ffd21f}
 .mav .mpfoot{justify-content:flex-end}
 #ovbox.mprev{width:700px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+#ovbox.adv{width:300px;max-height:280px;padding:14px 16px;gap:6px;background:#101218;border:1px solid #343b4d}
+#ovbox.adv h1{margin:0;font:900 italic 18px system-ui;letter-spacing:1px;text-transform:uppercase}
+#ovbox.adv .advsub{margin:0;font-size:11px;color:#969aa6}
+#ovbox.adv .advlist{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow-y:auto;overscroll-behavior:contain;margin-top:2px}
+#ovbox.adv .advday{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 8px;background:#171b26;border-left:2px solid var(--ac);font-size:11px;color:#dfe4ee;animation:viewIn .15s ease-out}
+#ovbox.adv .advday b{font-size:9px;color:#ffd21f;font-weight:900;font-style:italic}
+#ovbox.adv .advbar{height:5px;background:#2a2c33;overflow:hidden;margin-top:4px;flex:none}
+#ovbox.adv .advbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .08s linear}
 .mprev .mph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 7px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
 .mprev .mph small{display:block;font:800 8.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
 .mprev .mph h2{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.05}
@@ -7399,7 +7407,28 @@ paintDay();paintProfile();tab(0);requestAnimationFrame(()=>{const m=$('tb').quer
 function tab(i){$('adv').style.display=i?'none':'';q('.view').forEach((v,k)=>v.classList.toggle('on',k==i));q('#home [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==i));if(i===1)paintProfile()}
 q('#home [data-t]').forEach(b=>b.onclick=()=>tab(+b.dataset.t));
 $('cr').onclick=()=>tab(0);
-$('adv').onclick=()=>{tab(0);const nx=fix();if(!nx){toast('Temporada terminada');return}if(S.day>=mday(nx)){if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){suspended(true);return}preMatch();return}S.day++;S.news++;S.fans+=85;save();paintDay()};
+let advancing=false;
+function advanceDays(nx){
+ if(advancing)return;
+ const from=S.day,matchDay=mday(nx),to=Math.min(matchDay,from+7),days=to-from;if(days<=0)return;
+ const c=D.CL[S.club],mine=CLUB[S.club],opp=nx[2]===mine?nx[3]:nx[2];
+ advancing=true;
+ open_(`<h1>Avanzando...</h1><p class="advsub">${to>=matchDay?`Jornada ${1+(S.round||0)} · ${opp} · ${corta(to)}`:`Próximo partido: ${opp} · ${corta(matchDay)}`}</p><div class="advlist" id="advlist"></div><div class="advbar"><i id="advfill"></i></div>`,c,'adv');
+ let i=0;
+ const tick=()=>{
+  if(i>=days){
+   S.day=to;S.fans=(S.fans||0)+85*days;S.news=(S.news||0)+1;save();
+   setTimeout(()=>{$('ov').classList.remove('on');advancing=false;tab(0);paintDay()},220);
+   return;
+  }
+  i++;const d=from+i,list=$('advlist'),fill=$('advfill');
+  if(list){list.insertAdjacentHTML('beforeend',`<div class="advday"><span>${corta(d)}</span><b>Día ${i}/${days}</b></div>`);list.scrollTop=list.scrollHeight}
+  if(fill)fill.style.width=(i/days*100)+'%';
+  setTimeout(tick,90);
+ };
+ tick();
+}
+$('adv').onclick=()=>{if(advancing)return;tab(0);const nx=fix();if(!nx){toast('Temporada terminada');return}if(S.day>=mday(nx)){if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){suspended(true);return}preMatch();return}advanceDays(nx)};
 
 function myCal(hist){const mine=CLUB[S.club],prox=1+(S.round||0),flag='<svg width="20" height="20" viewBox="0 0 20 20" style="border-radius:50%"><path fill="#1c8a4a" d="M0 0h7v20H0z"/><path fill="#fff" d="M7 0h6v20H7z"/><path fill="#d03a3a" d="M13 0h7v20h-7z"/></svg>';
 const rows=CAL.jornadas.map((ms,k)=>{const[h,a]=ms.map(m=>m.map(nom)).find(m=>m.includes(mine));return{j:k+1,h,a,r:((S.res||[])[k]||[]).find(x=>x[0]==h&&x[1]==a)}}).filter(m=>hist?m.r:m.j>=prox);
