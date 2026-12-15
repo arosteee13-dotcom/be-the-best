@@ -7199,19 +7199,36 @@ const SNAP_PK=['x','y','vx','vy','dir','ph','st','pickCD','tackCD','dribT','drib
 const SNAP_STATS=['st','entryT','exitT','mg','ma','msave','mtack','msh','msot','mpa','mdrib','yc','rc','cardT','cardK'];
 const snapId=p=>p&&p.sq?p.sq.id:null;
 function snapPlayers(){return players.map(p=>{const o={id:snapId(p)};for(const k of SNAP_PK)if(p[k]!==undefined)o[k]=p[k];return o;});}
+function snapStats(p){const o={id:snapId(p)};for(const k of SNAP_STATS)if(p[k]!==undefined)o[k]=p[k];return o;}
 function snapBall(){const b=ball;if(!b)return null;return {x:b.x,y:b.y,z:b.z,vx:b.vx,vy:b.vy,vz:b.vz,owner:snapId(b.owner),lastKick:snapId(b.lastKick),prevKick:snapId(b.prevKick),target:snapId(b.target),cornerTarget:snapId(b.cornerTarget),lastTouch:snapId(b.lastTouch),offs:(b.offs||[]).map(snapId).filter(Boolean),offT:b.offT,lastT:b.lastT,prevT:b.prevT,shotSpd:b.shotSpd,placed:b.placed,fk:b.fk,cva:b.cva,woodCD:b.woodCD,headCD:b.headCD};}
 function restoreSnapPlayers(pl,full){
  if(!pl||!pl.length)return false;
  const byId=new Map();for(const p of players)if(p.sq)byId.set(p.sq.id,p);
  if(full){
   if(pl.length!==players.length)return false;
-  const seen=new Set();
-  for(const s of pl){const p=byId.get(s.id);if(!p||seen.has(s.id))return false;seen.add(s.id);}
-  for(const s of pl){const p=byId.get(s.id);for(const k of SNAP_PK)if(k in s)p[k]=s[k];}
+  const seen=new Set();let need=false;
+  for(const s of pl){if(seen.has(s.id))return false;seen.add(s.id);if(!byId.has(s.id))need=true;}
+  if(need){
+   const bench=new Map();for(const b of subs)if(b.sq&&!bench.has(b.sq.id))bench.set(b.sq.id,b);
+   const used=new Set(),next=[];
+   for(const s of pl){let p=byId.get(s.id);if(!p){const b=bench.get(s.id);if(!b||used.has(s.id))return false;used.add(s.id);p=mkPlayer(s.team!=null?s.team:b.team,s.role,b.sq);for(const k of ['skin','hair','hstyle','beard','boots','cara','name','num'])if(b[k]!==undefined)p[k]=b[k];if(S.appeared&&!S.appeared.includes(p))S.appeared.push(p);}next.push(p);}
+   if(next.length!==players.length)return false;players=next;subs=subs.filter(b=>!(b.sq&&used.has(b.sq.id)));
+   if(S.matchday)S.matchday=[0,1].map(t=>({xi:players.filter(p=>p.team===t),bench:subs.filter(s=>s.team===t&&s.sq)}));
+  }
+  const seen2=new Set();
+  for(const s of pl){const p=players.find(p=>p.sq&&p.sq.id===s.id);if(!p||seen2.has(s.id))return false;seen2.add(s.id);}
+  for(const s of pl){const p=players.find(p=>p.sq&&p.sq.id===s.id);for(const k of SNAP_PK)if(k in s)p[k]=s[k];}
   recalcOvr();return true;
  }
  for(const s of pl){const p=byId.get(s.id);if(!p)continue;for(const k of SNAP_STATS)if(k in s)p[k]=s[k];}
  return false;
+}
+function restoreSnapAppeared(ap){
+ if(!ap)return;const all=new Map();
+ for(const p of (S.appeared||[]))if(p.sq)all.set(p.sq.id,p);
+ for(const p of players)if(p.sq)all.set(p.sq.id,p);
+ for(const b of subs)if(b.sq)all.set(b.sq.id,b);
+ for(const e of ap){const p=all.get(e.id);if(!p)continue;for(const k of SNAP_STATS)if(k in e)p[k]=e[k];}
 }
 function restoreSnapUser(v){
  if(!v.uid)return;
@@ -7278,7 +7295,7 @@ const API={
  audioInit(){try{auInit();}catch(e){}},
  resize(w){W=w;},
  PEN:pen,PENP:penp,PENK:penk,FPEN:fpen,favRole:favoriteRole,roleWeights:ROLE_WEIGHTS,FORMS:Object.keys(FORMTAB),FORMTAB,FORMPOS:Object.fromEntries(Object.keys(FORMTAB).map(k=>[k,FORMTAB[k].pos])),
- debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get clockT(){return clockT;},get TPM(){return TPM;},freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver}
+ debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get subs(){return subs;},get clockT(){return clockT;},get TPM(){return TPM;},freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver}
 };
 Object.assign(API,{
 bind(el){cv=el;g=cv.getContext('2d');g.imageSmoothingEnabled=false;},
@@ -7292,24 +7309,24 @@ skip(min){if(!this.anim()||(S.state==='goal'&&S.cele&&S.cele.t<(min||10)))return
  for(let i=0;i<6000&&this.anim()&&(st!=='goal'||S.state==='goal');i++)this.frame(1,false);},
 press(k,v){if(v&&S.state==='goal')this.skip(90);if(k==='pass'){if(v&&!keys.passHeld)keys.passEdge=true;keys.passHeld=v;}else if(k==='drib'){if(v)keys.dribEdge=true;}else if(k==='call'){if(v)keys.callEdge=true;}else keys[k]=v;},
 me(){return {has:!!ball&&ball.owner===U,stam,power:Math.max(charge,pcharge),g:U.mg||0,a:U.ma||0,passes:stats.passes||0,steals:stats.steals||0,shots:stats.shots||0,yc:U.yc||0,out:!!U.subOut&&!S.bench,x:U.x,y:U.y};},
-save(){return {v:2,score:score.slice(),clockT,half,g:U.mg||0,a:U.ma||0,yc:U.yc||0,stats:Object.assign({},stats),stam,bn:S.bench?1:0,uid:snapId(U),st:S.state,ts:JSON.parse(JSON.stringify(ts)),ev:EV.map(e=>({k:e.k,t:e.t,m:e.m,p:e.p,q:e.q,c:e.c,sp:e.sp,sp2:e.sp2})),pl:snapPlayers(),ball:snapBall(),firstKO:S.firstKO,added:S.added.slice(),addedDone:S.addedDone.slice(),cornerChain:S.cornerChain||0,wallT:S.wallT||0,wallX:S.fkX||0,wallY:S.fkY||0,subsUsed:S.subsUsed.slice(),autoDone:S.autoDone.slice(),autoPlan:S.autoPlan.map(a=>a.slice()),auto:S.auto.slice(),endHold:!!S.endHold,endHoldT:S.endHoldT||0,charge,pcharge,camX,camY,fk:S.fk?{taker:snapId(S.fk.taker),team:S.fk.team,goalX:S.fk.goalX,t:S.fk.t||0}:null,pen:(S.penPend||S.penLive)?{pend:S.penPend,live:S.penLive,taker:snapId(S.penTaker),team:S.penTeam,g:S.penG,spot:S.penSpot?Object.assign({},S.penSpot):null}:null,frz:S.frz?{t:S.frzT,p:S.frzP?S.frzP.slice():null}:null,halfWait:!!S.halfWait,halfPhase:S.halfPhase||null};},
+save(){return {v:2,score:score.slice(),clockT,half,g:U.mg||0,a:U.ma||0,yc:U.yc||0,stats:Object.assign({},stats),stam,bn:S.bench?1:0,uid:snapId(U),st:S.state,ts:JSON.parse(JSON.stringify(ts)),ev:EV.map(e=>({k:e.k,t:e.t,m:e.m,p:e.p,q:e.q,c:e.c,sp:e.sp,sp2:e.sp2})),pl:snapPlayers(),ap:(S.appeared||[]).map(snapStats),ball:snapBall(),firstKO:S.firstKO,added:S.added.slice(),addedDone:S.addedDone.slice(),cornerChain:S.cornerChain||0,wallT:S.wallT||0,wallX:S.fkX||0,wallY:S.fkY||0,subsUsed:S.subsUsed.slice(),autoDone:S.autoDone.slice(),autoPlan:S.autoPlan.map(a=>a.slice()),auto:S.auto.slice(),endHold:!!S.endHold,endHoldT:S.endHoldT||0,charge,pcharge,camX,camY,fk:S.fk?{taker:snapId(S.fk.taker),team:S.fk.team,goalX:S.fk.goalX,t:S.fk.t||0}:null,pen:(S.penPend||S.penLive)?{pend:S.penPend,live:S.penLive,taker:snapId(S.penTaker),team:S.penTeam,g:S.penG,spot:S.penSpot?Object.assign({},S.penSpot):null}:null,frz:S.frz?{t:S.frzT,p:S.frzP?S.frzP.slice():null}:null,halfWait:!!S.halfWait,halfPhase:S.halfPhase||null};},
 load(v){
  if(!v)return;
  score=v.score?v.score.slice():score;clockT=v.clockT||0;half=v.half||1;
  if(v.stats)Object.assign(stats,v.stats);stam=v.stam!=null?v.stam:stam;
  if(v.ts)ts=JSON.parse(JSON.stringify(v.ts));if(v.ev)EV=v.ev.map(e=>Object.assign({},e));
  if(v.firstKO!=null)S.firstKO=v.firstKO;
- const exact=v.st==='play'&&restoreSnapPlayers(v.pl,true);
+ const full=restoreSnapPlayers(v.pl,true);
  if(v.st==='half'){
-  restoreSnapPlayers(v.pl,false);restoreSnapUser(v);restoreSnapCommon(v);
+  if(!full)restoreSnapPlayers(v.pl,false);restoreSnapUser(v);restoreSnapCommon(v);restoreSnapAppeared(v.ap);
   if(U){U.mg=v.g||0;U.ma=v.a||0;U.yc=v.yc||0;}
   S.state='half';S.halfPhase='rest';S.halfT=0;S.halfWait=true;S.lockerT=0;S.addedBoard=0;S.endHold=false;S.endHoldT=0;S.subBn=null;S.frz=false;S.fk=null;S.penPend=false;S.penLive=false;S.penTaker=null;S.penTeam=null;S.penSpot=null;S.cele=null;S.cine=null;S.rs=null;S.setup=null;S.koRec=null;
   if(ball){ball.owner=null;ball.vx=ball.vy=ball.vz=0;ball.x=CX;ball.y=GYM;ball.z=0;}
   for(const p of players){p.vx=p.vy=0;p.btx=p.x;p.bty=p.y;}for(const r of refs){r.btx=r.x;r.bty=r.y;}
   return;
  }
- if(exact){
-  restoreSnapUser(v);restoreSnapCommon(v);restoreSnapBall(v.ball);
+ if(v.st==='play'&&full){
+  restoreSnapUser(v);restoreSnapCommon(v);restoreSnapBall(v.ball);restoreSnapAppeared(v.ap);
   S.state='play';S.halfWait=false;S.halfPhase=null;S.halfT=0;S.lockerT=0;S.subBn=null;S.endHold=!!v.endHold;S.endHoldT=v.endHoldT||0;S.timer=0;S.rs=null;S.cele=null;S.cine=null;S.setup=null;S.koRec=null;S.sub=null;
   S.fk=v.fk&&v.fk.taker?(()=>{const t=players.find(p=>p.sq&&p.sq.id===v.fk.taker);return t?{taker:t,team:v.fk.team,goalX:v.fk.goalX,t:v.fk.t||0}:null;})():null;
   if(v.pen){S.penPend=!!v.pen.pend;S.penLive=!!v.pen.live;S.penTaker=v.pen.taker?players.find(p=>p.sq&&p.sq.id===v.pen.taker)||null:null;S.penTeam=v.pen.team;S.penG=v.pen.g;S.penSpot=v.pen.spot?Object.assign({},v.pen.spot):null;}else{S.penPend=false;S.penLive=false;S.penTaker=null;S.penTeam=null;S.penSpot=null;}
@@ -7317,8 +7334,8 @@ load(v){
   if(U){U.mg=v.g||0;U.ma=v.a||0;U.yc=v.yc||0;}
   return;
  }
- restoreSnapPlayers(v.pl,false);restoreSnapUser(v);
- const kt=half===2?1-S.firstKO:S.firstKO;startKick(kt);restoreSnapCommon(v);
+ if(!full)restoreSnapPlayers(v.pl,false);restoreSnapUser(v);
+ const kt=half===2?1-S.firstKO:S.firstKO;startKick(kt);restoreSnapCommon(v);restoreSnapAppeared(v.ap);
  if(U){U.mg=v.g||0;U.ma=v.a||0;U.yc=v.yc||0;}
  S.halfWait=false;S.halfPhase=null;S.subBn=null;S.frz=false;S.rs=null;S.cele=null;S.cine=null;S.setup=null;
 },
