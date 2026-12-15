@@ -5371,7 +5371,7 @@ function steal(d,o,keep){if(!d||!o||o.gk)return;/* con el balón en las manos de
   ball.owner=null;ball.x=d.x;ball.y=d.y;ball.vx=(ux*3+(Math.random()-.5)*2)*MS;ball.vy=(uy*3+(Math.random()-.5)*2)*MS;ball.vz=1.2*MS;d.pickCD=4;}
  else{ball.owner=d;}
  d.mtack=(d.mtack||0)+1;ts[d.team].tackles=(ts[d.team].tackles||0)+1;
- if(d.isUser)stats.steals++;
+ if(d.isUser){stats.steals++;S.fk=null;}
 }
 function tackleAnim(p,dx,dy){p.pokeT=28;p.tdx=dx;p.tdy=dy;if(typeof auNoiseBurst==='function'&&AU.ctx&&!AU.muted)auNoiseBurst(0.09,'lowpass',420,0.22,1,0.004);}
 function nearestOpp(p,r){for(const o of players)if(o.team!==p.team&&Math.hypot(o.x-p.x,o.y-p.y)<r)return o;return null;}
@@ -5502,13 +5502,16 @@ function userPass(pw){
 }
 function userShoot(ch){
  if(S.fk&&S.fk.taker===U){freeKickShot(U,Math.max(0.25,ch),true);return;}
- const pw=Math.max(0.25,ch),fin=ANe(U,'fin'),pot=ANe(U,'pow'),gl=sideOf(U.team)?GLX:GRX,gx=sideOf(U.team)?GLX-1:GRX+1;
+ const quick=ch<0.25;// toque rápido: no convertir el disparo en un globo blando
+ const pw=quick?0.55:Math.max(0.25,ch),fin=ANe(U,'fin'),pot=ANe(U,'pow'),gl=sideOf(U.team)?GLX:GRX,gx=sideOf(U.team)?GLX-1:GRX+1;
  if(Math.hypot(gl-U.x,GYM-U.y)<16.5)ts[U.team].boxShots++;else ts[U.team].longShots++;
  const gk=players.find(p=>p.team!==U.team&&p.gk),side=Math.abs(ia.y)>0.25?Math.sign(ia.y):0;
  // arriba o abajo = al palo de ese lado; sin apuntar, al lado contrario del portero
  const aim=side?side*(3.6+0.5*Math.min(1,Math.abs(ia.y))):((gk&&gk.y>GYM)?-1:1)*2.2;
- const ty=GYM+aim+(Math.random()-.5)*(0.4+pw*1.4)*(1.25-0.6*fin),sp=(19+pw*9+pot*2)*MS;
- kick(U,gx,ty,sp,loft(Math.hypot(gx-U.x,ty-U.y),sp,0.15+pw*pw*(1.6+Math.random()*1.4)));ball.placed=!!side;
+ const ty=GYM+aim+(Math.random()-.5)*(0.4+pw*1.4)*(1.25-0.6*fin),sp=(19+pw*9+pot*2)*MS,dist=Math.hypot(gx-U.x,ty-U.y);
+ let vz=loft(dist,sp,0.15+pw*pw*(1.6+Math.random()*1.4));
+ vz=Math.min(vz,0.04+0.12*pw);// evita globos de despeje, sobre todo con poca carga
+ kick(U,gx,ty,sp,vz);ball.placed=!!side;
  stats.shots++;ts[U.team].shots++;U.msh=(U.msh||0)+1;
 }
 function tackle(){
@@ -5527,7 +5530,7 @@ function reaches(x,y,r){const bx=x-U.x,by=y-U.y,d=Math.hypot(bx,by);return d<r&&
 function cutBall(){
  if(ball.owner||S.state!=='play'||ball.z>0.8||Math.hypot(ball.vx,ball.vy)>28*MS||!reaches(ball.x,ball.y,1.6))return;
  U.tkT=0;if(ball.offs&&ball.offs.includes(U)&&U.team===ball.offT){startOffside(U);return;}
- ball.owner=U;ball.target=null;ball.offs=null;ball.vx=ball.vy=ball.vz=0;ball.z=0;U.pickCD=0;U.immune=Math.max(U.immune||0,40);stats.steals++;
+ ball.owner=U;ball.target=null;ball.offs=null;ball.vx=ball.vy=ball.vz=0;ball.z=0;U.pickCD=0;U.immune=Math.max(U.immune||0,40);S.fk=null;stats.steals++;
 }
 function startSlide(){
  if(U.slideT>0||U.tackCD>0||stam<4)return;
