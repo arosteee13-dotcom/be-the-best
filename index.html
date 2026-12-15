@@ -8333,7 +8333,7 @@ function renderSuper(){
 }
 function compRender(){
  ensureCups();
- const oth=S.div==='A'?'B':'A',tabs=[['league',lgName()],['other',lgNameOf(oth)],['coppa','Coppa Italia'],['super','Supercoppa']],rows=table(),mine=CLUB[S.club];
+ const oth=S.div==='A'?'B':'A',tabs=(S.div==='A'?[['league',lgName()],['other',lgNameOf(oth)]]:[['other',lgNameOf(oth)],['league',lgName()]]).concat([['coppa','Coppa Italia'],['super','Supercoppa']]),rows=table(),mine=CLUB[S.club];
  $('compLogo').innerHTML=compTab==='league'?lgLogoOf(S.div):compTab==='other'?lgLogoOf(oth):compTab==='coppa'?COPPA_LOGO:SUPER_LOGO;
  document.querySelector('#comp h1').textContent=compTab==='league'?lgName():compTab==='other'?lgNameOf(oth):compTab==='coppa'?'Coppa Italia':'Supercoppa Italiana';
  document.querySelector('#comp .mtop small').textContent=compTab==='league'||compTab==='other'?'Temporada '+seasonLbl():compTab==='coppa'?'44 equipos · Eliminatorias':'22 de diciembre · 21:00';
