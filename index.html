@@ -6981,7 +6981,7 @@ addEventListener('resize',fit);fit();
 let NM='Nico Ferrara',POSN='MCO',NAC='es';
 // posición, país y dorsal elegidos (las partidas antiguas usan MCO, España y 19)
 const myPos=()=>(S&&S.pos)||'MCO',myNat=()=>(S&&S.nat)||'es',myNum=()=>(S&&S.num)||19,MYVAL='750K€';
-const POSPICK=['DFC','LD','LI','MCD','MC','MCO','MD','MI','ED','EI','SD','DC'],SLOT={LI:1,DFC:2,LD:4,MI:5,EI:5,MCD:6,MC:6,MD:8,ED:8,SD:9,DC:9,MCO:10};
+const POSPICK=['DFC','LD','LI','MCD','MC','MCO','MD','MI','ED','EI','DC'],SLOT={LI:1,DFC:2,LD:4,MI:5,EI:5,MCD:6,MC:6,MD:8,ED:8,DC:9,MCO:10};
 const KEY='carrera_serieb_v1';let S=null;try{S=JSON.parse((localStorage.getItem(KEY)||'null').replace(/"Verona"/g,'"Hellas Verona"'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const IDS=[2715,2706,2770,2707,2730,2745,2760,2737,2759,2711,2742,2701,2761,2731,5324,2796,2741,43680,2722,2705];
@@ -7067,7 +7067,7 @@ function table(){const T={};D.TB.forEach(t=>{T[t[0]]={n:t[0],pj:0,pts:0,gf:0,gc:
 (S.res||[]).forEach(rd=>rd.forEach(([h,a,x,y])=>{[[h,x,y],[a,y,x]].forEach(([n,f,c])=>{const t=T[n];t.pj++;t.gf+=f;t.gc+=c;t.pts+=f>c?3:f==c?1:0})}));
 return Object.values(T).sort((a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf)}
 // partidas guardadas de la versión anterior
-function migrate(){if(S&&S.match&&!S.res){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
+function migrate(){if(S&&S.pos==='SD'){S.pos='DC';save()}if(S&&S.match&&!S.res){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
 // SALA DE PRENSA
 // letras 3x5 para patrocinadores y micros
 const LET={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',' ':'000000000000000','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001010010','8':'111101111101111','9':'111101111001111','-':'000000111000000',':':'000010000010000','.':'000000000000010'};
@@ -7365,14 +7365,22 @@ const ATTRS=[['Ritmo','ritmo'],['Tiro','tiro'],['Pase','pase'],['Regate','regate
 const AN={ritmo:'Ritmo',tiro:'Tiro',pase:'Pase',regate:'Regate',defensa:'Defensa',fisico:'Físico'};
 /* ---------- atributos iniciales (GRL ~62), XP y evolución de la liga ---------- */
 const ATT0=Object.assign({},ATT);
-const ARQS={vel:['Velocista',{ritmo:12,regate:8}],tec:['Técnico',{pase:12,regate:8}],rem:['Rematador',{tiro:12,fisico:6}],todo:['Todoterreno',{fisico:8,defensa:6,pase:4}]};
-const POSB={DC:{tiro:4,fisico:2,defensa:-6},EI:{ritmo:4,regate:3,defensa:-5},MCO:{pase:4,regate:3,defensa:-5},MC:{pase:3,defensa:1,fisico:2},DFC:{defensa:9,fisico:4,tiro:-5,regate:-3},LD:{ritmo:4,defensa:5,tiro:-4}};
-const POSMAP={DC:'DC',SD:'DC',EI:'EI',ED:'EI',MCO:'MCO',MC:'MC',MCD:'MC',MD:'EI',MI:'EI',DFC:'DFC',LD:'LD',LI:'LD'};
+const ARQS={vel:['Velocista',{ritmo:6,regate:4,pase:-4,defensa:-4,fisico:-2}],tec:['Técnico',{pase:6,regate:6,fisico:-6,defensa:-4,tiro:-2}],rem:['Rematador',{tiro:6,fisico:4,pase:-4,regate:-3,defensa:-3}],todo:['Todoterreno',{fisico:5,defensa:4,pase:2,ritmo:-4,tiro:-4,regate:-3}]};
+const POSB={
+ DC:{ritmo:70,tiro:74,pase:60,regate:68,defensa:30,fisico:70},
+ EI:{ritmo:80,tiro:66,pase:64,regate:80,defensa:28,fisico:54},
+ MCO:{ritmo:68,tiro:70,pase:78,regate:78,defensa:28,fisico:50},
+ MC:{ritmo:64,tiro:58,pase:74,regate:66,defensa:50,fisico:60},
+ MCD:{ritmo:58,tiro:44,pase:68,regate:56,defensa:72,fisico:74},
+ MD:{ritmo:74,tiro:60,pase:68,regate:70,defensa:44,fisico:56},
+ MI:{ritmo:74,tiro:60,pase:68,regate:70,defensa:44,fisico:56},
+ DFC:{ritmo:60,tiro:40,pase:64,regate:64,defensa:74,fisico:70},
+ LD:{ritmo:72,tiro:44,pase:66,regate:64,defensa:68,fisico:58},
+ POR:{ritmo:60,tiro:40,pase:60,regate:50,defensa:80,fisico:82}
+};
+const POSMAP={DC:'DC',EI:'EI',ED:'EI',MCO:'MCO',MC:'MC',MCD:'MCD',MD:'MD',MI:'MI',DFC:'DFC',LD:'LD',LI:'LD',POR:'POR'};
 let ARQ='tec',ADD={};
-function baseAtt(arq,pos){const A={},ks=ATTRS.map(a=>a[1]),pb=POSB[POSMAP[pos]||'MC'],ab=ARQS[arq][1];
- ks.forEach(k=>A[k]=Math.max(54,Math.min(70,58+(ab[k]||0)+(pb[k]||0))));
- for(let it=0;it<12;it++){let d=372-ks.reduce((t,k)=>t+A[k],0);if(!d)break;const free=ks.filter(k=>d>0?A[k]<70:A[k]>54);if(!free.length)break;for(const k of free){if(!d)break;A[k]+=d>0?1:-1;d+=d>0?-1:1}}
- return A}
+function baseAtt(arq,pos){const A=Object.assign({},POSB[POSMAP[pos]||'MC']),ab=ARQS[arq][1];for(const k in ab)A[k]=Math.max(20,Math.min(95,A[k]+ab[k]));return A}
 function finalAtt(){const b=baseAtt(ARQ,POSN);for(const k in b)b[k]+=ADD[k]||0;return b}
 const grlOf=A=>Math.round(ATTRS.reduce((t,[,k])=>t+A[k],0)/ATTRS.length);
 const ptsLeft=()=>3-Object.values(ADD).reduce((t,v)=>t+v,0);
@@ -7783,7 +7791,7 @@ const saveDB=()=>{try{localStorage.setItem(KBD,JSON.stringify(DB))}catch(e){toas
 const COACHES={'Arezzo':'Fabio Caserta','Ascoli':'Francesco Tomei','Avellino':'Alessandro Nesta','Benevento':'Antonio Floro Flores','Carrarese':'Guido Pagliuca','Catanzaro':'Michele Mignani','Cesena':'Alessandro Diamanti','Cremonese':'Fabio Pecchia','Empoli':'Lorenzo Tonelli','Hellas Verona':'Marco Baroni','Juve Stabia':'Fabrizio Castori','Vicenza':'Davide Dionigi','Mantova':'Francesco Modesto','Modena':'Daniele Galloppa','Padova':'Moreno Longo','Palermo':'Filippo Inzaghi','Pisa':'Miguel Veloso','Sampdoria':'Luca D\'Angelo','Südtirol':'Davide Possanzini','V. Entella':'Michele Marcolini','Virtus Entella':'Michele Marcolini'};
 D.CL.forEach(c=>{const k=COACHES[c.n];if(k)c.coach=k});
 const ORIG=JSON.parse(JSON.stringify({cl:D.CL.map(c=>({n:c.n,c:c.c,c2:c.c2,city:c.city,reg:c.reg,coach:c.coach,cnote:c.cnote,stad:c.stad,role:c.role,pay:c.pay,ch:c.ch})),kits:KITS,stads:STADS}));
-const POSS=['POR','DFC','LD','LI','MCD','MC','MCO','MD','MI','ED','EI','SD','DC'];
+const POSS=['POR','DFC','LD','LI','MCD','MC','MCO','MD','MI','ED','EI','DC'];
 const NATS={it:['Italia','ITA'],es:['España','ESP'],br:['Brasil','BRA'],ar:['Argentina','ARG'],fr:['Francia','FRA'],pt:['Portugal','POR'],de:['Alemania','GER'],en:['Inglaterra','ENG'],ng:['Nigeria','NGA'],gh:['Ghana','GHA'],dz:['Argelia','ALG'],ie:['Irlanda','IRL'],pl:['Polonia','POL'],gm:['Gambia','GAM'],ua:['Ucrania','UKR'],al:['Albania','ALB'],si:['Eslovenia','SVN'],fi:['Finlandia','FIN'],no:['Noruega','NOR'],bg:['Bulgaria','BUL'],dk:['Dinamarca','DEN'],ch:['Suiza','SUI'],nl:['Países Bajos','NED'],sc:['Escocia','SCO'],cg:['Congo','COD'],ro:['Rumanía','ROU'],lu:['Luxemburgo','LUX'],be:['Bélgica','BEL'],az:['Azerbaiyán','AZE'],lt:['Lituania','LTU'],ge:['Georgia','GEO'],ba:['Bosnia y Herzegovina','BIH'],tr:['Turquía','TUR'],cl:['Chile','CHI'],cz:['República Checa','CZE']};
 Object.assign(FL,{dz:['90deg,#006233 50%,#fff 50%','Argelia'],ie:['90deg,#169b62 33%,#fff 33% 66%,#ff883e 66%','Irlanda'],pl:['#fff 50%,#dc143c 50%','Polonia'],gm:['#ce1126 33%,#0c1c8c 33% 66%,#3a7728 66%','Gambia'],ua:['#0057b7 50%,#ffd700 50%','Ucrania'],al:['#e41e20,#e41e20','Albania'],si:['#fff 33%,#005da4 33% 66%,#ed1c24 66%','Eslovenia']});
 Object.assign(FL,{ar:['#74acdf,#74acdf','Argentina'],fr:['90deg,#002395 33%,#fff 33% 66%,#ed2939 66%','Francia'],pt:['90deg,#046a38 40%,#da291c 40%','Portugal'],de:['#000 33%,#d00 33% 66%,#ffce00 66%','Alemania'],en:['#fff,#fff','Inglaterra'],ng:['90deg,#008751 33%,#fff 33% 66%,#008751 66%','Nigeria'],gh:['#ce1126 33%,#fcd116 33% 66%,#006b3f 66%','Ghana']});
@@ -7792,7 +7800,7 @@ const BANDERAS={"eu":["EU","<rect width=\"30\" height=\"20\" fill=\"#003399\"/><
 BANDERAS.en=BANDERAS.eng;delete BANDERAS.eng;// en el juego Inglaterra es 'en'
 for(const [c,[n]] of Object.entries(BANDERAS)){if(!FL[c])FL[c]=['#888,#888',n];if(!NATS[c])NATS[c]=[n,'ITA'];}
 const flagImg=c=>BANDERAS[c]?`<img class="bnd" alt="" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="20" viewBox="0 0 30 20">'+BANDERAS[c][1]+'</svg>')}">`:'';
-function cat(pos){const p=String(pos||'').split(' ')[0];return p=='POR'?'G':/^(DFC|LD|LI|CAD|CAI)$/.test(p)?'D':/^(DC|ED|EI|SD)$/.test(p)?'F':'M'}
+function cat(pos){const p=String(pos||'').split(' ')[0];return p=='POR'?'G':/^(DFC|LD|LI|CAD|CAI)$/.test(p)?'D':/^(DC|ED|EI)$/.test(p)?'F':'M'}
 const seed=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return()=>(h=(h*1103515245+12345)>>>0)/4294967296};
 function newLook(id,n,nat){const c=MPLOOK({id,n,nac:(NATS[nat]||NATS.it)[1]}).lk.cara;return{s:c.s,h:c.h,st:c.st==13?3:c.st==15?1:c.st,b:c.b==4?2:c.b>8?0:c.b|0,bc:null,f:c.f|0}}
 const BASE=new Map();
@@ -7928,8 +7936,8 @@ function avatar(box,look,kit,num,change,soloRopa){
 }
 
 // ---------- tu jugador, al crear partida ----------
-const POSNOM={DFC:'Central',LD:'Lateral derecho',LI:'Lateral izquierdo',MCD:'Pivote',MC:'Centrocampista',MCO:'Mediapunta',MD:'Interior derecho',MI:'Interior izquierdo',ED:'Extremo derecho',EI:'Extremo izquierdo',SD:'Segundo delantero',DC:'Delantero centro'},
- POSGRP=[['Defensa',['LI','DFC','LD']],['Centro del campo',['MI','MCD','MC','MCO','MD']],['Ataque',['EI','SD','DC','ED']]];
+const POSNOM={DFC:'Central',LD:'Lateral derecho',LI:'Lateral izquierdo',MCD:'Pivote',MC:'Centrocampista',MCO:'Mediapunta',MD:'Interior derecho',MI:'Interior izquierdo',ED:'Extremo derecho',EI:'Extremo izquierdo',DC:'Delantero centro'},
+ POSGRP=[['Defensa',['LI','DFC','LD']],['Centro del campo',['MI','MCD','MC','MCO','MD']],['Ataque',['EI','DC','ED']]];
 function dsel(){$('dstat').innerHTML=`<i>Atributos</i><b>GRL ${grlOf(finalAtt())}</b><s></s>`;$('dposn').innerHTML=`<i>Posición</i><b>${POSN}</b><s></s>`;$('dnac').innerHTML=`<i>País</i>${flagImg(NAC)}<b>${FL[NAC][1]}</b><s></s>`}
 function pickOpen(title,body){$('ovbox').style.removeProperty('--ac');$('ovbox').innerHTML=`<div class="pk"><div class="pkh"><h1>${title}</h1><button id="x">Cerrar</button></div>${body}</div>`;$('ov').classList.add('on');$('x').onclick=()=>$('ov').classList.remove('on')}
 function pickPos(){pickOpen('Elige posición',POSGRP.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==POSN?' class="on"':''}><b>${v}</b><span>${POSNOM[v]}</span></button>`).join('')}</div>`).join(''));
@@ -7977,7 +7985,7 @@ function pickField(l,title,val,opts,on){
   if(nat){const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
    pickOpen('Elige país',`<input id="pkq" type="search" placeholder="Buscar país" autocomplete="off"><div class="scroll pkg pkn">${opts.slice().sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<button data-v="${k}" data-s="${plain(n)}"${k==val?' class="on"':''}>${flagImg(k)}<span>${n}</span></button>`).join('')}</div>`);
    $('pkq').oninput=e=>{const t=plain(e.target.value.trim());q('#ovbox .pkn button').forEach(x=>x.hidden=!x.dataset.s.includes(t))}}
-  else{const G=[['Portería',['POR']],['Defensa',['DFC','LD','LI']],['Centro del campo',['MCD','MC','MCO','MD','MI']],['Ataque',['ED','EI','SD','DC']]];
+  else{const G=[['Portería',['POR']],['Defensa',['DFC','LD','LI']],['Centro del campo',['MCD','MC','MCO','MD','MI']],['Ataque',['ED','EI','DC']]];
    pickOpen('Elige posición',G.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==val?' class="on"':''}><b>${v}</b><span>${v=='POR'?'Portero':POSNOM[v]}</span></button>`).join('')}</div>`).join(''))}
   q('#ovbox [data-v]').forEach(x=>x.onclick=()=>choose(x.dataset.v))}}
 function field(wrap,label,val,type,opts,on,max){
