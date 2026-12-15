@@ -336,6 +336,38 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .mpost .pmn.mvp{background:#ffd21f22;box-shadow:inset 3px 0 #ffd21f}
 .mpost .pmn.me b{color:#ffd21f}
 #ovbox.mprev.mpost .mpb{overflow-y:auto}
+.mpost .pmfinhead{flex:none;background:linear-gradient(105deg,#ffd21f 0 6px,#fff 6px 8px,#151b2a 8px);border-bottom:2px solid #ffd21f;padding:7px 14px 6px 16px;display:flex;flex-direction:column;gap:4px}
+.mpost .pmfrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.mpost .pmfteam{display:flex;align-items:center;gap:7px;min-width:0}
+.mpost .pmfteam.home{justify-content:flex-start}.mpost .pmfteam.away{justify-content:flex-end}
+.mpost .pmfteam b{font:900 italic 14px system-ui;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:1px 1px 0 #000}
+.mpost .pmfteam.home b{border-bottom:2px solid var(--hc);text-align:left}
+.mpost .pmfteam.away b{border-bottom:2px solid var(--ac);text-align:right}
+.mpost .pmfscore{display:flex;gap:2px}
+.mpost .pmfscore span{width:30px;height:31px;background:#fff;color:#141a28;font:900 italic 26px/31px system-ui;text-align:center;box-shadow:0 2px 0 #ffd21f}
+.mpost .pmfcomp{display:flex;align-items:center;justify-content:center;gap:7px;color:#ffd21f;font:900 italic 10.5px system-ui;text-transform:uppercase;letter-spacing:1px;line-height:1}
+.mpost .pmfcomp small{font:800 8px system-ui;color:#9aa3b8;letter-spacing:.5px}
+.mpost .pmfcomp svg{flex:none}
+.mpost .pmfinbody{display:flex;flex-direction:column;min-height:0}
+.mpost .pmgscroll{max-height:188px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.mpost .pmgcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.mpost .pmgcol{min-width:0}
+.mpost .pmgcol .pmg{border-left:2px solid var(--c);padding-left:6px}
+.mpost .pmgcol .pmg em{min-width:22px}
+.mpost .pmempty{text-align:center;padding:18px 0;font-style:italic}
+.mpost .pmstatsbody{display:flex;flex-direction:column;gap:7px}
+.mpost .pmstatshead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.mpost .pmstatshead h3{margin:0;flex:1}
+.mpost .pmstatcard .pmres{padding:3px 12px;font-size:9.5px}
+.mpost .pmstatrow{padding:4px 0;border-top:1px solid #ffffff0d}
+.mpost .pmstatrow:first-child{border-top:0}
+.mpost .pmstatvals{display:grid;grid-template-columns:38px 1fr 38px;gap:6px;align-items:center;font-size:10px}
+.mpost .pmstatvals b{font:900 italic 11px system-ui}.mpost .pmstatvals b:last-child{text-align:right}
+.mpost .pmstatvals span{text-align:center;font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#9aa3b8}
+.mpost .pmstatbar{display:flex;height:5px;background:#ffffff12;margin-top:2px}
+.mpost .pmstatbar i{background:#3fbf6f;display:block;height:100%}.mpost .pmstatbar u{background:#ef4444;display:block;height:100%;text-decoration:none}
+.mpost .pmstatsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7px}
+.mpost .pmstatsgrid .pmcons{grid-template-columns:1fr}
 #ovbox.mprev.mav{width:420px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
 #ovbox.mav .mpb{display:block;grid-template-columns:none;flex:1;min-height:0;padding:10px 14px;overflow-y:auto;overscroll-behavior:contain}
 .mav .scroll{overflow:visible;height:auto;max-height:none;padding:0 4px 0 0}
@@ -7984,38 +8016,52 @@ function preMatch(){
  $('x').onclick=()=>{salir();home()};
  $('go').onclick=()=>{salir();startMatch()}}
 const PMI={mis:'<path d="M5 3h14v18H5z" fill="#2a3350"/><path d="M9 1h6v4H9z" fill="#ffd21f"/><path d="M8 9l4 4m0-4l-4 4" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="none" stroke="#ffd21f" stroke-width="1.6"/>',afi:'<circle cx="12" cy="7" r="3.4" fill="#ffd21f"/><path d="M5 20v-4a7 7 0 0 1 14 0v4z" fill="#ffd21f"/><circle cx="4.5" cy="10" r="2.4" fill="#fff"/><circle cx="19.5" cy="10" r="2.4" fill="#fff"/>',seg:'<circle cx="10" cy="8" r="4" fill="#ffd21f"/><path d="M2 21v-3a8 8 0 0 1 16 0v3z" fill="#ffd21f"/><path d="M19 6v6m-3-3h6" stroke="#fff" stroke-width="2.2"/>'};
-let pmView='sum';
+let pmView='fin';
 function postMatch(o){
  const fr=!!o.fr,c=D.CL[fr?M.club:S.club],info=MOTOR.info(),ts=info.ts,rep=MOTOR.report(),mname=pname(),
   me=rep.players.find(q=>q.id==='me19'||q.name===mname),
   idOf=t=>IDS[D.TB.findIndex(x=>x[0]==t)],fb='<svg width="26" height="28" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>',lg=t=>logo(idOf(t),26,28,fb),
   win=o.res==='Victoria',dr=o.res==='Empate',gh=M.gh,ga=M.ga,diff=Math.abs(gh-ga),
-  head=(win?(diff>=3?'Exhibición total: el equipo arrasa.':diff===1?'Victoria sufrida y de mucho mérito.':'Triunfo cómodo para sumar tres puntos.'):dr?(gh===0?'Sin goles ni ocasiones claras: reparto de puntos sin brillo.':'Empate con sabor agridulce: se escapan puntos.'):(diff>=3?'Tarde para olvidar: toca reaccionar.':'Derrota ajustada: faltó un golpe de suerte.'))+(M.g>0?' '+esc(mname)+' marca'+(M.g>1?' '+M.g+' goles':'')+'.':'');
- const goals=info.ev.filter(e=>e.k==='gol'),row=e=>`<div class="pmg${e.sp==='me19'||e.p===mname?' me':''}"><em>${e.m}'</em><b>${esc(e.p||'En propia')}</b><i>${e.t===0?tn(M.h):tn(M.a)}</i></div>`,
-  tot=(ts[0].poss||0)+(ts[1].poss||0)||1,pc=Math.round((ts[0].poss||0)/tot*100),
-  srow=(a,l,b)=>`<div class="mpr"><b>${a}</b><span>${l}</span><b>${b}</b></div>`,
+  hcol=(team(M.h)||{}).c||'#3fbf6f',acol=(team(M.a)||{}).c||'#ef4444',
+  head=(win?(diff>=3?'Exhibición total: el equipo arrasa.':diff===1?'Victoria sufrida y de mucho mérito.':'Triunfo cómodo para sumar tres puntos.'):dr?(gh===0?'Sin goles ni ocasiones claras: reparto de puntos sin brillo.':'Empate con sabor agridulce: se escapan puntos.'):(diff>=3?'Tarde para olvidar: toca reaccionar.':'Derrota ajustada: faltó un golpe de suerte.'))+(M.g>0?' '+esc(mname)+' marca'+(M.g>1?' '+M.g+' goles':'')+'.':''),
+  goals=info.ev.filter(e=>e.k==='gol').slice().sort((a,b)=>a.m-b.m),
+  goalRow=e=>`<div class="pmg${e.sp==='me19'||e.p===mname?' me':''}"><em>${e.m}'</em><b>${esc(e.p||'En propia')}</b></div>`,
+  possTot=(ts[0].poss||0)+(ts[1].poss||0),pc=possTot?Math.round((ts[0].poss||0)/possTot*100):50,
+  stat=(l,a,b,u='')=>{const aa=a||0,bb=b||0,tt=aa+bb,pa=tt?Math.round(aa/tt*100):0,pb=tt?100-pa:0;return `<div class="pmstatrow"><div class="pmstatvals"><b>${aa}${u}</b><span>${l}</span><b>${bb}${u}</b></div><div class="pmstatbar"><i style="width:${pa}%"></i><u style="width:${pb}%"></u></div></div>`;},
+  trophy='<svg viewBox="0 0 28 32" width="22" height="26" aria-hidden="true"><path d="M8 2h12v7a6 6 0 0 1-4 5.7V21h4v4H8v-4h4v-6.3A6 6 0 0 1 8 9z" fill="#ffd21f"/><path d="M8 4H4v4a4 4 0 0 0 4 4M20 4h4v4a4 4 0 0 1-4 4" fill="none" stroke="#ffd21f" stroke-width="1.6"/><rect x="7" y="26" width="14" height="4" fill="#ffd21f"/></svg>',
+  ball='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd21f"/><path d="M12 6l3 2.2-1.2 3.5h-3.6L9 8.2z" fill="#141a28"/><path d="M4.4 11.1L7 9.9M19.6 11.1L17 9.9M7.8 19l.2-3M16.2 19l-.2-3" stroke="#141a28" stroke-width="1.2"/></svg>',
+  comp=fr?`${ball}<b>Amistoso</b>`:`${trophy}<b>Serie BKT</b>${o.jor?`<small>Jornada ${o.jor}</small>`:''}`,
   ic=k=>`<svg viewBox="0 0 24 24" width="20" height="20">${PMI[k]}</svg>`,
   cons=o.fr?`<p class="mut">Amistoso: no cuenta para la carrera.</p>`:`<div class="pmcons"><div>${ic('mis')}<span>Míster</span><b>${o.sg(o.dm)}</b></div><div>${ic('afi')}<span>Afición</span><b>${o.sg(o.da)}</b></div><div>${ic('seg')}<span>Seguidores</span><b>${o.sg(o.df)}</b></div></div>${o.extra||''}`,
   mv=rep.mvp;
- let body;
- if(pmView==='sum'){
-  body=`<div class="mpsc"><h3>Goles</h3>${goals.length?goals.map(row).join(''):'<p class="mut">Sin goles.</p>'}</div>
-  <div class="mpsc"><h3>Estadísticas</h3>${srow(pc+'%','Posesión',(100-pc)+'%')}${srow(ts[0].shots||0,'Tiros',ts[1].shots||0)}${srow(ts[0].sot||0,'A puerta',ts[1].sot||0)}${srow(ts[0].corners||0,'Córners',ts[1].corners||0)}${srow(ts[0].fouls||0,'Faltas',ts[1].fouls||0)}</div>
-  <div class="mpsc pmme"><h3>Tu partido</h3><div class="pmrt">${o.rt.toFixed(1)}</div><div class="pmst"><span>Goles <b>${M.g}</b></span><span>Asist. <b>${M.as}</b></span><span>Amarillas <b>${M.yc||0}</b></span><span>Minutos <b>${me?me.min:'—'}</b></span></div>${mv?`<p class="mut">Mejor del partido: <b>${esc(mv.name)}</b> (${mv.rating.toFixed(1)})</p>`:''}</div>
-  <div class="mpsc pmwide"><h3>${o.fr?'Amistoso':'Consecuencias'}</h3><p class="pmhead">${head}</p>${cons}</div>`;
+ if(pmView!=='fin'&&pmView!=='stats'&&pmView!=='notes')pmView='fin';
+ let body,foot;
+ if(pmView==='fin'){
+  const col=(t,cls)=>`<div class="pmgcol ${cls}" style="--c:${t?acol:hcol}">${goals.filter(e=>e.t===t).map(goalRow).join('')||'<p class="mut pmempty">Sin goles</p>'}</div>`;
+  body=`<div class="pmwide pmfinbody">${goals.length?`<div class="pmgscroll"><div class="pmgcols">${col(0,'home')}${col(1,'away')}</div></div>`:'<p class="mut pmempty">Sin goles.</p>'}</div>`;
+  foot='<span></span><button class="btn" id="pmview">Ver estadísticas</button>';
+ }else if(pmView==='stats'){
+  const stats=[stat('Posesión',pc,100-pc,'%'),stat('Tiros',ts[0].shots||0,ts[1].shots||0),stat('A puerta',ts[0].sot||0,ts[1].sot||0),stat('Paradas',ts[0].saves||0,ts[1].saves||0),stat('Pases',ts[0].passes||0,ts[1].passes||0),stat('Faltas',ts[0].fouls||0,ts[1].fouls||0),stat('Córners',ts[0].corners||0,ts[1].corners||0),stat('Amarillas',ts[0].yc||0,ts[1].yc||0),stat('Rojas',ts[0].rc||0,ts[1].rc||0),stat('Penaltis',ts[0].pen||0,ts[1].pen||0),stat('Saques de puerta',ts[0].gks||0,ts[1].gks||0),stat('Fueras de juego',ts[0].offs||0,ts[1].offs||0)].join('');
+  body=`<div class="pmwide pmstatsbody">
+   <section class="mpsc pmstatcard"><div class="pmstatshead"><h3>Estadísticas del partido</h3><span class="pmres ${win?'w':dr?'d':'l'}">${o.res}</span></div><div class="pmstatlist">${stats}</div></section>
+   <div class="pmstatsgrid"><section class="mpsc pmme"><h3>Tu partido</h3><div class="pmrt">${o.rt.toFixed(1)}</div><div class="pmst"><span>Goles <b>${M.g}</b></span><span>Asist. <b>${M.as}</b></span><span>Amarillas <b>${M.yc||0}</b></span><span>Minutos <b>${me?me.min:'—'}</b></span></div>${mv?`<p class="mut">Mejor del partido: <b>${esc(mv.name)}</b> (${mv.rating.toFixed(1)})</p>`:''}</section><section class="mpsc"><h3>${o.fr?'Amistoso':'Consecuencias'}</h3><p class="pmhead">${head}</p>${cons}</section></div>
+  </div>`;
+  foot=fr?`<span><button id="pmsum">Goleadores</button><button id="pmview">Notas</button></span><span><button id="pmagain">Otro amistoso</button><button class="btn" id="pmgo">Menú</button></span>`:`<span><button id="pmsum">Goleadores</button><button id="pmview">Notas</button></span><button class="btn" id="pmgo">Continuar</button>`;
  }else{
   const col=t=>`<div class="mpsc"><h3>${tn(t?M.a:M.h)}</h3>${rep.players.filter(q=>q.team===t).sort((a,b)=>b.rating-a.rating).map(q=>`<div class="pmn${mv&&q.id===mv.id?' mvp':''}${me&&q.id===me.id?' me':''}"><em>${esc(q.pos||'')}</em><b>${esc(q.name)}${q.g?' ⚽'+(q.g>1?q.g:''):''}</b><i>${q.rating.toFixed(1)}</i></div>`).join('')}</div>`;
   body=col(0)+col(1);
+  foot=fr?`<span><button id="pmsum">Goleadores</button><button id="pmview">Estadísticas</button></span><span><button id="pmagain">Otro amistoso</button><button class="btn" id="pmgo">Menú</button></span>`:`<span><button id="pmsum">Goleadores</button><button id="pmview">Estadísticas</button></span><button class="btn" id="pmgo">Continuar</button>`;
  }
- open_(`<div class="mph"><div><small>Final${o.jor?' · Serie BKT · Jornada '+o.jor:''}</small><h2>${tn(M.h)} <em>${gh}-${ga}</em> ${tn(M.a)}</h2></div><div class="pmres ${win?'w':dr?'d':'l'}">${o.res}</div></div>
+ open_(`<div class="pmfinhead" style="--hc:${hcol};--ac:${acol}"><div class="pmfrow"><div class="pmfteam home">${lg(M.h)}<b>${esc(tn(M.h))}</b></div><div class="pmfscore"><span>${gh}</span><span>${ga}</span></div><div class="pmfteam away"><b>${esc(tn(M.a))}</b>${lg(M.a)}</div></div><div class="pmfcomp">${comp}</div></div>
  <div class="mpb">${body}</div>
- <div class="mpfoot"><button id="pmview">${pmView==='sum'?'Ver notas de los jugadores':'Volver al resumen'}</button>${fr?'<span><button id="pmagain">Otro amistoso</button> <button class="btn" id="pmgo">Menú</button></span>':'<button class="btn" id="pmgo">Continuar</button>'}</div>`,c,'mprev mpost');
- $('pmview').onclick=()=>{pmView=pmView==='sum'?'notes':'sum';postMatch(o)};
- if(fr)$('pmagain').onclick=()=>{pmView='sum';$('ov').classList.remove('on');training()};
- $('pmgo').onclick=()=>{pmView='sum';$('ov').classList.remove('on');fr?menu():home()};
+ <div class="mpfoot">${foot}</div>`,c,'mprev mpost');
+ $('pmview').onclick=()=>{pmView=pmView==='fin'?'stats':pmView==='stats'?'notes':'stats';postMatch(o)};
+ if($('pmsum'))$('pmsum').onclick=()=>{pmView='fin';postMatch(o)};
+ if(fr&&$('pmagain'))$('pmagain').onclick=()=>{pmView='fin';$('ov').classList.remove('on');training()};
+ if($('pmgo'))$('pmgo').onclick=()=>{pmView='fin';$('ov').classList.remove('on');fr?menu():home()};
 }
 function finish(){if(!F||F.over)return;head();F.over=true;cancelAnimationFrame(praf);MOTOR.inMatch(false);window.__onEnd=null;$('pad')&&$('pad').remove();$('mbars')&&$('mbars').remove();$('ov').classList.remove('on');
-const res=mine()>their()?'Victoria':mine()<their()?'Derrota':'Empate';let rt=M.rt;
+const res=mine()>their()?'Victoria':mine()<their()?'Derrota':'Empate';let rt=M.rt;pmView='fin';
 if(M.drill){const d=MOTOR.drillInfo();$('mp').className='end';$('mp').innerHTML=`<h1>${d.goals} de ${d.max}</h1><p>${DRILL[M.drill]}: ${d.goals===d.max?'pleno':d.goals>=3?'buena tanda':'hay que seguir practicando'}.</p><button class="btn" id="again">Repetir</button><button class="btn sec" id="end">Volver</button>`;const o={club:M.club,rival:M.rival,rd:M.rd,drill:M.drill};$('again').onclick=()=>startMatch(null,o);$('end').onclick=training;return}
 if(M.friendly){$('mp').className='';$('mp').innerHTML='';postMatch({res,rt,fr:1});return}if(their()===0)rt=clamp(rt+.45,3,10);if(mine()>their())rt=clamp(rt+.15,3,10);else if(mine()<their())rt=clamp(rt-.1,3,10);M.rt=rt;
 let ban=false;if(M.out){S.susp=(S.susp||0)+1;ban=true}else{S.ycards=(S.ycards||0)+(M.yc||0);if(S.ycards>=4){S.ycards-=4;S.susp=(S.susp||0)+1;ban=true}}
