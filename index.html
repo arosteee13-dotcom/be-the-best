@@ -266,6 +266,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .ci-r b,.ci-s b,.ci-s strong{font-style:italic;font-weight:900}
 .ci-k figure{background:#242c42;padding:8px 16px 5px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ci-k figcaption{font-style:italic;font-weight:900;text-transform:uppercase;color:#ffd21f}
 #v2 .eqtabs{position:sticky;top:0;z-index:3;display:flex;gap:6px;padding:8px 0;background:#141a28;border-bottom:2px solid var(--ac);margin-bottom:4px}#v2 .eqtabs button{flex:1;min-width:0;background:#1b2232;border:0;color:#fff;font:italic 900 11px system-ui;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;cursor:pointer;padding:9px 6px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#v2 .eqtabs button.on{background:#ffd21f;color:#14100a}
+#v2 .ci{padding:4px 0 0;gap:6px}#v2 .teamstad{display:flex;gap:12px;align-items:center;padding-top:0}#v2 .teamstadview{flex:0 0 46%;max-width:380px;position:relative;aspect-ratio:480/257;overflow:hidden;border:1px solid #282f42;background:#0c1528}#v2 .teamstadimg{position:absolute;left:-8.33%;top:-6.42%;width:116.67%;height:auto;image-rendering:pixelated;display:block}#v2 .teamstadside{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}#v2 .teamstadside .teamstadname{margin:0;padding:0;border:0;background:none;font:italic 900 18px system-ui;letter-spacing:.5px;text-transform:uppercase;line-height:1.05;color:#fff}#v2 .teamstadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#v2 .teamstadgrid>div{background:#141a28;border:1px solid #282f42;padding:6px 8px}#v2 .teamstadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}#v2 .teamstadgrid b{display:block;font:italic 900 12px system-ui;color:#ffd21f}#v2 .teamstadgrid .stars{letter-spacing:1px;color:#ffd21f}
 
 .mtop button.dsel{height:32px;text-transform:none;border:0;border-radius:0;background:#0c0f17;color:#fff;display:flex;align-items:center;gap:7px;flex:none;padding:0 14px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:transform .15s,background-color .15s}
 .dsel i{font:900 italic 8px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}.dsel b{font:900 italic 13px system-ui;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}.dsel .bnd{width:21px;height:14px;margin:0;flex:none}.dsel s{width:0;height:0;border:4px solid transparent;border-top:5px solid #ffd21f;margin-top:5px;flex:none}
@@ -7420,17 +7421,25 @@ const mine=me&&cat(myPos())=='GDMF'[gi]?card(g,[esc(pname()),63,75,myPos(),21,MY
 return `<div class="g">${g}</div><div class="pg">${mine}${rows.map(p=>card(g,p)).join('')}</div>`}).join('');
 
 // ficha del club (de momento solo Entella)
+const stadArtCache={};
+function teamStadium(c){
+ const tname=CLUB[D.CL.indexOf(c)]||c.n,sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0)),sid=STAD_IDS[tname]||'';
+ const key=tname+'|'+sid+'|'+sd.name+'|'+c.c+'|'+c.c2;let url=stadArtCache[key];
+ if(!url){const rv=D.CL.find(x=>x!==c)||c,C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};url=stadArtCache[key]=MOTOR.stadiumArt(C)}
+ return `<div class="teamstad"><div class="teamstadview"><img class="teamstadimg" alt="" src="${url}"></div><div class="teamstadside"><h3 class="teamstadname">${sd.name||c.stad}</h3><div class="teamstadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div></div>`}
+function stadiumInfo(c){
+ if(c.s!='ENT')return '';
+ return `<div class="ci"><div class="ci-b"><em>Estadio</em>${teamStadium(c)}</div></div>`}
 const shirt=(body,trim,stripes,long)=>{const p=long?'M18 4L6 12L0 52L9 54L15 26V62H45V26L51 54L60 52L54 12L42 4Q30 11 18 4Z':'M18 4L4 11L0 25L11 29L15 22V62H45V22L49 29L60 25L56 11L42 4Q30 11 18 4Z';
 return `<svg viewBox="0 0 60 66" width="58" height="64"><clipPath id="k${body.slice(1)}"><path d="${p}"/></clipPath><path d="${p}" fill="${body}"/>${stripes?`<g clip-path="url(#k${body.slice(1)})" fill="${stripes}">${[5,17,29,41,53].map(x=>`<rect x="${x}" width="6" height="66"/>`).join('')}</g>`:''}<path d="M18 4Q30 11 42 4" fill="none" stroke="${trim}" stroke-width="2.5"/><text x="30" y="33" text-anchor="middle" font-size="7.5" font-weight="900" fill="${trim}" stroke="${body}" stroke-width="2.5" paint-order="stroke">Duferco</text><text x="30" y="40" text-anchor="middle" font-size="5.5" font-weight="900" fill="${trim}" stroke="${body}" stroke-width="2" paint-order="stroke">Energia</text></svg>`};
 const clubInfo=(c,part)=>{if(c.s!='ENT')return '';const pl=team('V. Entella').players,best=pl.slice().sort((a,b)=>b.ovr-a.ovr)[0],kid=pl.filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot)[0]||best;
 const kv=(k,v)=>`<div class="ci-r"><span>${k}</span><b>${v}</b></div>`,box=(t,h)=>`<div class="ci-b"><em>${t}</em>${h}</div>`;
 const star=(n,v,col)=>`<div class="ci-s"><b>${n}</b><strong style="color:${col}">${v}</strong></div>`;
-const head=`<div class="ci-h">${crest(c,36)}<div><h1>${c.n}</h1><div class="mut">${c.city} · fundado en 1914</div></div><strong>67</strong></div>`;
 const body=`<div class="ci-g">${box('Club',kv('Liga','Serie BKT')+kv('Edad media','26,2')+kv('Nación','Italia')+kv('Valor','15 M€')+kv('Rival','Sampdoria'))}
 ${box('Figuras',kv('Míster',coachAv(c.coach,18)+c.coach)+'<small>Mejor jugador · GRL</small>'+star(best.n,best.ovr,'#e8b72e')+'<small>Mejor sub-21 · potencial</small>'+star(kid.n,kid.pot,'#4caf50'))}</div>
 ${box('Historia','<p>Club de Chiavari, en Liguria. Pasó casi toda su historia en categorías regionales y en tercera, y en la última década se asentó en la Serie BKT, mucho para una ciudad de su tamaño. Juega en el Comunale y apuesta por una gestión sostenible y por los jóvenes.</p>')}`;
 const kits=box('Equipaciones',`<div class="ci-k">${[['Local',shirt('#ffffff','#111111','#8fc7ec')],['Visitante',shirt('#111a2e','#8fc7ec')],['Portero',shirt('#f4cf16','#111111','',1)]].map(([n,k])=>`<figure>${k}<figcaption>${n}</figcaption></figure>`).join('')}</div>`);
-return part==='kit'?`<div class="ci">${head}${kits}</div>`:`<div class="ci">${head}${body}</div>`};
+return part==='kit'?`<div class="ci">${kits}</div>`:`<div class="ci">${body}</div>`};
 // zonas de la Serie BKT: ascenso directo, playoff, playout y descenso
 const ZONE=i=>i<2?'#3fbf6f':i<8?'#4ea8de':i>=15&&i<17?'#f59e0b':i>=17?'#ef4444':'transparent';
 let tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
@@ -7785,8 +7794,9 @@ function matchPreview(){
 }
 let teamTab='club';
 function paintTeam(c){const box=$('sq');if(!clubInfo(c,'club')){box.innerHTML=squad(c,true);return}
- const tabs=[['club','Club'],['kit','Equipaciones'],['pla','Plantilla']];
- box.innerHTML=`<div class="eqtabs">${tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('')}</div>`+(teamTab==='pla'?squad(c,true):clubInfo(c,teamTab==='kit'?'kit':'club'));
+ const tabs=[['club','Club'],['kit','Equipaciones'],['sta','Estadio'],['pla','Plantilla']];
+ let body=teamTab==='pla'?squad(c,true):teamTab==='sta'?stadiumInfo(c):clubInfo(c,teamTab==='kit'?'kit':'club');
+ box.innerHTML=`<div class="eqtabs">${tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('')}</div>`+body;
  box.querySelectorAll('.eqtabs button').forEach(b=>b.onclick=()=>{teamTab=b.dataset.eqt;paintTeam(c);box.scrollTop=0})}
 function home(){const c=D.CL[S.club];try{evoTick()}catch(e){console.error(e)}color();screen('home');$('cr').innerHTML=crest(c,34);
 const mine=CLUB[S.club];
