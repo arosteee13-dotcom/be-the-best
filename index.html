@@ -8344,7 +8344,7 @@ function compRender(){
  if(compTab==='league'){
   const fb='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>';
   const head=`<div class="cmp-row cmp-th"><b class="rk">#</b><span class="ctm"><strong>Equipo</strong></span>${['J','G','E','P','GF','GC','+/-'].map(x=>`<i>${x}</i>`).join('')}<b class="pt">PTS</b></div>`;
-  $('compTable').innerHTML=head+rows.map((r,i)=>{const nums=[r.pj,r.w,r.d,r.l,r.gf,r.gc,(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)];return `<div class="cmp-row${r.n===mine?' me':''}" style="--z:${ZONE(i)}"><b class="rk">${i+1}</b><span class="ctm">${logo(r.id,17,18,fb)}<strong>${tn(r.n)}</strong></span>${nums.map(v=>`<i>${v}</i>`).join('')}<b class="pt">${r.pts}</b></div>`}).join('')+lgObjBar();
+  $('compTable').innerHTML=head+rows.map((r,i)=>{const nums=[r.pj,r.w,r.d,r.l,r.gf,r.gc,(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)];return `<div class="cmp-row${r.n===mine?' me':''}" style="--z:${ZONE(i)}"><b class="rk">${i+1}</b><span class="ctm">${logo(r.id,17,18,fb)}<strong>${tn(r.n)}</strong></span>${nums.map(v=>`<i>${v}</i>`).join('')}<b class="pt">${r.pts}</b></div>`}).join('');
  }else if(compTab==='other'){
   $('compTable').innerHTML=renderOther(oth);
  }else if(compTab==='coppa'){
