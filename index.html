@@ -347,6 +347,43 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .mav .opts button{border-radius:0;background:#1b2232;border:1px solid #2c3550;color:#fff;font-weight:800;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .mav .opts button.on{background:#2a2410;border-color:#ffd21f;color:#ffd21f}
 .mav .mpfoot{justify-content:flex-end}
+#ovbox.sqm{width:760px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+#ovbox.sqm .sqm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px 8px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
+#ovbox.sqm .sqm-h .sqm-id{display:flex;align-items:center;gap:8px;min-width:0}
+#ovbox.sqm .sqm-h .sqsh{width:34px;height:38px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+#ovbox.sqm .sqm-h small{display:block;font:800 8.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+#ovbox.sqm .sqm-h h2{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.05}
+#ovbox.sqm .sqm-h button{flex:none;width:26px;height:26px;background:#0c0f17;color:#fff;font:900 16px system-ui;line-height:1;border:1px solid #3a4358;cursor:pointer}
+#ovbox.sqm .sqm-b{flex:1;min-height:0;display:grid;grid-template-columns:222px minmax(0,1fr);gap:10px;padding:10px 12px;overflow:hidden}
+#ovbox.sqm .sqm-l{background:#141a28;border:1px solid #282f42;padding:10px;overflow-y:auto;min-height:0}
+#ovbox.sqm .sqm-l em{display:block;margin:0 0 8px;font:900 italic 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+#ovbox.sqm .sqm-kv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff12;font-size:11px}
+#ovbox.sqm .sqm-kv span{color:#969aa6;font-size:9px;text-transform:uppercase;font-weight:800;flex:none}
+#ovbox.sqm .sqm-kv b{text-align:right;font-weight:800;color:#e6e9f2;min-width:0;overflow-wrap:anywhere}
+#ovbox.sqm .sqm-kv b .cav{vertical-align:middle;margin-right:5px}
+#ovbox.sqm .sqm-coach{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+#ovbox.sqm .sqm-r{display:flex;flex-direction:column;min-width:0;min-height:0}
+#ovbox.sqm .sqm-tabs{display:flex;gap:6px;flex:none;margin-bottom:6px}
+#ovbox.sqm .sqm-tabs button{height:28px;padding:0 14px;border:0;border-radius:0;background:#1b2232;color:#fff;font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer}
+#ovbox.sqm .sqm-tabs button.on{background:#ffd21f;color:#14100a}
+#ovbox.sqm .sqm-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+#ovbox.sqm .sqm-top3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+#ovbox.sqm .sqm-top3>div{background:#141a28;border:1px solid #282f42;padding:5px 8px;text-align:center}
+#ovbox.sqm .sqm-top3 span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
+#ovbox.sqm .sqm-top3 b{display:block;font:italic 900 12px system-ui;color:#ffd21f;text-transform:uppercase}
+#ovbox.sqm .sqpitch{position:relative;width:100%;aspect-ratio:375/180;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin-bottom:8px}
+#ovbox.sqm .sqpitchbg{position:absolute;inset:0;width:100%;height:100%}
+#ovbox.sqm .sqn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;text-align:center}
+#ovbox.sqm .sqn img{width:24px;height:24px;image-rendering:pixelated;border-radius:50%;background:#141a28;border:1px solid #ffffff80}
+#ovbox.sqm .sqn i{position:absolute;top:-3px;right:8px;min-width:13px;height:13px;border-radius:50%;background:#ffd21f;color:#14100a;font:900 8px system-ui;font-style:normal;line-height:13px}
+#ovbox.sqm .sqn b{font:900 7px system-ui;color:#fff;text-shadow:0 1px 2px #000;line-height:1.05;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ovbox.sqm .sqm-xi{display:flex;flex-direction:column;gap:2px}
+#ovbox.sqm .sqxrow{display:grid;grid-template-columns:22px 30px 1fr 26px;gap:6px;align-items:center;padding:3px 6px;background:#141a28;border-left:2px solid var(--ac);font-size:10px}
+#ovbox.sqm .sqxrow i{font-style:normal;font-weight:900;color:#ffd21f;text-align:center}
+#ovbox.sqm .sqxrow span{font-size:8px;font-weight:900;color:#969aa6;text-transform:uppercase}
+#ovbox.sqm .sqxrow b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovbox.sqm .sqxrow em{font-style:normal;font-weight:900;color:#cfd8ea;text-align:right}
+#ovbox.sqm .pg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 #ovbox.mprev{width:700px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
 #ovbox.adv{width:300px;max-height:280px;padding:14px 16px;gap:6px;background:#101218;border:1px solid #343b4d}
 #ovbox.adv h1{margin:0;font:900 italic 18px system-ui;letter-spacing:1px;text-transform:uppercase}
@@ -7125,9 +7162,39 @@ function open_(html,c,cls){$('ovbox').className='box'+(cls?' '+cls:'');$('ovbox'
 function buildOffers(){$('cards').innerHTML=D.CL.map((c,i)=>`<section class="of box" style="--c:${c.c};animation-delay:${i*.08}s"><header><i>${crest(c,32)}</i><div><b>${c.n}</b><small>${c.city} · Temporada 2026/27</small></div></header><div class="in">
 <div class="kv"><span class="ki" title="Ciudad" aria-label="Ciudad"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>${c.reg}</div><div class="kv"><span class="ki" title="Míster" aria-label="Míster"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.9 3.1-7 7-7s7 3.1 7 7z"/></svg></span>${c.coach}${c.cnote?' ('+c.cnote+')':''}</div><div class="kv"><span class="ki" title="Estadio" aria-label="Estadio"><svg viewBox="0 0 24 24"><path d="M2 19h20v2H2zM4 17c0-6 3.6-10 8-10s8 4 8 10h-3c0-4-2-7-5-7s-5 3-5 7z"/></svg></span>${c.stad}</div><div class="kv"><span class="ki" title="Tu rol" aria-label="Tu rol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></span>${c.role}</div><div class="kv"><span class="ki" title="Objetivo" aria-label="Objetivo"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zM7 4h11l-3 4 3 4H7z"/></svg></span>${c.ch}</div><div class="pay"><span>Sueldo</span><b>${c.pay}</b></div></div>
 <footer><button class="btn sec" data-sq="${i}">Plantilla</button><button class="btn" data-go="${i}">Firmar</button></footer></section>`).join('');
-q('[data-sq]').forEach(b=>b.onclick=()=>{const c=D.CL[b.dataset.sq];open_(`<h1>${c.n}</h1><div class="scroll">${squad(c)}</div><button class="btn sec" id="x">Cerrar</button>`,c);$('x').onclick=()=>$('ov').classList.remove('on')});
+q('[data-sq]').forEach(b=>b.onclick=()=>openTeam(D.CL[b.dataset.sq]));
 q('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go,c=D.CL[i];open_(`<h1>¿Firmas por el ${c.n}?</h1><p class="mut">Te mudas a ${c.city}. ${c.role}. ${c.pay}.</p><div class="ans"><button id="no">Pensarlo</button><button id="si" style="background:var(--ac)">Firmar</button></div>`,c);
 $('no').onclick=()=>$('ov').classList.remove('on');$('si').onclick=()=>{$('ov').classList.remove('on');pickNum(i)}});}
+function openTeam(c){
+ const idx=D.CL.indexOf(c),tname=CLUB[idx]||c.n,tac=tacOfClub(tname),form=tac.form,sq=squadOf(tname),pl=team(tname).players;
+ const ft=(MOTOR.FORMTAB[form]||MOTOR.FORMTAB['4-4-2']).f,avg=pl.length?Math.round(pl.reduce((s,p)=>s+(p.age||0),0)/pl.length):0;
+ const clas=(c.pos&&c.pts!=null)?`${c.pos}.º · ${c.pts} pts`:'—';
+ const info=`<em>Ficha del club</em>
+<div class="sqm-kv"><span>Liga</span><b>Serie BKT · 2026/27</b></div>
+<div class="sqm-kv"><span>Ciudad</span><b>${c.city}</b></div>
+<div class="sqm-kv"><span>Región</span><b>${c.reg}</b></div>
+<div class="sqm-kv"><span>Estadio</span><b>${c.stad}</b></div>
+<div class="sqm-kv"><span>Míster</span><b class="sqm-coach">${coachAv(c.coach,22)}${c.coach}${c.cnote?' ('+c.cnote+')':''}</b></div>
+<div class="sqm-kv"><span>Rol</span><b>${c.role}</b></div>
+<div class="sqm-kv"><span>Objetivo</span><b>${c.ch}</b></div>
+<div class="sqm-kv"><span>Sueldo</span><b>${c.pay}</b></div>
+<div class="sqm-kv"><span>Clasificación</span><b>${clas}</b></div>
+<div class="sqm-kv"><span>Jugadores</span><b>${pl.length}</b></div>
+<div class="sqm-kv"><span>Edad media</span><b>${avg} años</b></div>`;
+ const svg=`<svg class="sqpitchbg" viewBox="0 0 375 180" preserveAspectRatio="none"><rect x="1" y="1" width="373" height="178" fill="#2f7d45" stroke="#ffffffcc" stroke-width="1.5"/><path d="M1 90h373" stroke="#ffffffaa" stroke-width="1.2"/><circle cx="187.5" cy="90" r="26" fill="none" stroke="#ffffffaa" stroke-width="1.2"/><rect x="110" y="1" width="155" height="30" fill="none" stroke="#ffffffaa" stroke-width="1.2"/><rect x="110" y="149" width="155" height="30" fill="none" stroke="#ffffffaa" stroke-width="1.2"/><rect x="150" y="1" width="75" height="12" fill="none" stroke="#ffffffaa" stroke-width="1.2"/><rect x="150" y="167" width="75" height="12" fill="none" stroke="#ffffffaa" stroke-width="1.2"/></svg>`;
+ const short=n=>{const a=String(n).trim().split(/\s+/);if(a.length>2&&/^(di|de|del|della|van|von|da|dos)$/i.test(a[a.length-2]))return a.slice(-2).join(' ');return a.length>1?a[a.length-1]:a[0]||''};
+ const drawTac=()=>{
+  const nodes=sq.xi.map((p,i)=>{const f=ft[i]||[1,.5],x=4+f[1]*92,y=8+(1-Math.min(68,f[0])/68)*84;
+   return `<div class="sqn" style="left:${x}%;top:${y}%"><img alt="" src="${face(p)}"><i>${p.num||''}</i><b>${short(p.n)}</b></div>`}).join('');
+  const rows=sq.xi.map(p=>`<div class="sqxrow"><i>${p.num||'–'}</i><span>${p.pos||''}</span><b>${p.n}</b><em>${p.ovr}</em></div>`).join('');
+  return `<div class="sqm-top3"><div><span>Formación</span><b>${form}</b></div><div><span>Bloque</span><b>${tac.line}</b></div><div><span>Estilo</span><b>${tac.style}</b></div></div><div class="sqpitch">${svg}${nodes}</div><div class="sqm-xi">${rows}</div>`};
+ open_(`<div class="sqm-h"><div class="sqm-id"><span class="sqsh">${crest(c,34)}</span><div><small>Plantilla · Serie BKT</small><h2>${c.n}</h2></div></div><button id="sqx" aria-label="Cerrar">×</button></div>
+ <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
+ const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));$('sqmC').innerHTML=k==='tac'?drawTac():squad(c);$('sqmC').scrollTop=0};
+ $('sqmTabs').onclick=e=>{const b=e.target.closest('button[data-sqt]');if(b)apply(b.dataset.sqt)};
+ $('sqx').onclick=()=>$('ov').classList.remove('on');
+ apply('tac');
+}
 function pickNum(i){const c=D.CL[i],used=new Set(team(CLUB[i]).players.map(p=>+p.num));let h='';for(let n=1;n<=99;n++)if(!used.has(n))h+=`<button data-n="${n}">${n}</button>`;
  open_(`<h1>Elige tu dorsal</h1><p class="mut">Libres en el ${c.n}</p><div class="scroll nums">${h}</div>`,c);q('#ovbox [data-n]').forEach(b=>b.onclick=()=>{$('ov').classList.remove('on');sign(i,+b.dataset.n)})}
 function color(){document.documentElement.style.setProperty('--ac',D.CL[S.club].c)}
