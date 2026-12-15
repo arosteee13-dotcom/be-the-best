@@ -299,6 +299,113 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #editor .eform{overflow-x:hidden}#editor .flds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#editor .flds label{min-width:0}#editor .flds input:not([type=color]),#editor .flds select{width:100%}#editor .tabs button{white-space:nowrap}
 #editor .elist{width:170px}#editor .elist button{display:flex;align-items:center;gap:7px}#editor .elist .lg img{filter:drop-shadow(0 0 1px #0008)}#editor .elist button span.tx{overflow:hidden;text-overflow:ellipsis}
 #editor .flds button.sel{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 10px;border:0;border-left:4px solid var(--ac);background:#0c0f17;color:#fff;font:700 15px system-ui;text-align:left}#editor .flds button.sel s{margin-left:auto;margin-top:5px;border:5px solid transparent;border-top:6px solid #ffd21f;text-decoration:none}#editor .flds button.sel:active{background:#1b2232}
+/* previa del próximo partido */
+#nxm{cursor:pointer}#nxm:hover{background:#1b1d24}
+#ovbox.mprev.mav{width:420px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+#ovbox.mav .mpb{display:block;grid-template-columns:none;flex:1;min-height:0;padding:10px 14px;overflow-y:auto;overscroll-behavior:contain}
+.mav .scroll{overflow:visible;height:auto;max-height:none;padding:0 4px 0 0}
+.mav .av2{gap:14px}
+.mav .av2 canvas{border:1px solid #232b40;background:#1d3a22;border-radius:0}
+.mav .av2>div{gap:5px}
+.mav .av2 em{display:flex;align-items:center;gap:6px;margin-top:4px;font:900 italic 9px system-ui;letter-spacing:1px;color:#ffd21f;text-transform:uppercase}
+.mav .av2 em:first-child{margin-top:0}
+.mav .av2 em:after{content:"";height:1px;flex:1;background:#ffffff18}
+.mav .opts{gap:4px}
+.mav .opts button{border-radius:0;background:#1b2232;border:1px solid #2c3550;color:#fff;font-weight:800;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.mav .opts button.on{background:#2a2410;border-color:#ffd21f;color:#ffd21f}
+.mav .mpfoot{justify-content:flex-end}
+#ovbox.mprev{width:700px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+.mprev .mph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 7px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
+.mprev .mph small{display:block;font:800 8.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+.mprev .mph h2{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.05}
+.mprev .mph h2 em{font-style:normal;color:#ffd21f;margin:0 5px}
+.mprev .mph>button{flex:none;width:26px;height:26px;background:#0c0f17;color:#fff;font:900 16px system-ui;line-height:1;border:1px solid #3a4358}
+.mprev .mpb{flex:1;min-height:0;overflow-y:auto;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:8px;overscroll-behavior:contain}
+.mprev .mpleft,.mprev .mpright{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mprev .mpteams{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:6px;background:#171b26;border:1px solid #282f42;padding:8px 10px}
+.mprev .mptm{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.mprev .mptm b{font:900 italic 13px system-ui;text-transform:uppercase;line-height:1.1;max-width:100%}
+.mprev .mptm small{font-size:10px;color:#969aa6}
+.mprev .mpvs{text-align:center;font:900 italic 11px system-ui;color:#ffd21f}
+.mprev .mpmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;font-size:10px;color:#c9cad1}
+.mprev .mpmeta>span{background:#1b2232;padding:2px 7px;font-weight:700}
+.mprev .wx{margin-left:0}
+.mprev .mpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.mprev .mpsc{background:#171b26;border:1px solid #282f42;padding:7px 9px;min-width:0}
+.mprev h3{margin:0 0 5px;font:900 italic 9px system-ui;text-transform:uppercase;letter-spacing:1px;color:#ffd21f;display:flex;align-items:center;gap:6px}
+.mprev h3:after{content:"";height:1px;flex:1;background:#ffffff18}
+.mprev .mpfr{display:flex;align-items:center;gap:5px;font-size:10px;margin:2px 0;min-width:0}
+.mprev .mpfr b{flex:1;font-style:italic;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mprev .mpfs{display:flex;gap:2px;flex:none}
+.mprev .mpf{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex:none;padding:0;margin:0;border:0;font-style:normal;font-size:9px;font-weight:900;line-height:1;letter-spacing:0;color:#14100a;background:#ffd21f;overflow:hidden;box-sizing:border-box}
+.mprev .mpf.fw{background:#3fbf6f}.mprev .mpf.fl{background:#ef4444;color:#fff}
+.mprev .mpr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;font-size:10.5px;padding:2px 0;border-top:1px solid #ffffff0d}
+.mprev .mpr:first-of-type{border-top:0}
+.mprev .mpr span{font-size:8px;text-transform:uppercase;letter-spacing:.3px;color:#969aa6;text-align:center}
+.mprev .mpr b{font-style:italic;font-weight:900}.mprev .mpr b:last-child{text-align:right}
+.mprev .mpkeys{list-style:none;margin:0;padding:0}
+.mprev .mpkeys li{position:relative;padding-left:10px;font-size:10.5px;line-height:1.35;color:#d5d7de;break-inside:avoid;margin-bottom:4px}
+.mprev .mpkeys li:before{content:"";position:absolute;left:0;top:5px;width:4px;height:4px;background:#ffd21f;transform:rotate(45deg)}
+.mprev .mpyou{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;background:#171b26;border-left:3px solid #ffd21f;padding:5px 8px;font-size:10px;color:#c9cad1}
+.mprev .mpyou b{font-style:italic;text-transform:uppercase;color:#fff}
+.mprev .mpfoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #2a2b31;background:#0f1117}
+.mprev .mpfoot button{height:32px;border:0;background:#1b2232;color:#fff;font:900 italic 10px system-ui;letter-spacing:.7px;text-transform:uppercase;padding:0 16px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.mprev .mpfoot button.btn{background:var(--ac);padding:0 24px}
+#ovbox.mcal{width:700px;max-height:352px}
+.mcal .mpb{display:block;padding:8px 12px;overflow-y:auto}
+.mcal .mcnav{display:flex;align-items:center;gap:6px;flex:none}
+.mcal .mcnav button{width:26px;height:26px;background:#0c0f17;color:#fff;font:900 14px system-ui;line-height:1;border:1px solid #3a4358}
+.mcal .mcnav button:disabled{opacity:.3}
+.mcal .mcnav span{min-width:42px;text-align:center;font:900 italic 11px system-ui;color:#fff}
+.mcal .mcalgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.mcal .mcalrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center;gap:4px;min-width:0;min-height:37px;padding:4px 6px;background:#171b26;border:1px solid #282f42}
+.mcal .mcalrow.me{background:linear-gradient(90deg,#ffd21f24,#171b26 72%);border-color:#ffd21f99;box-shadow:inset 3px 0 #ffd21f}
+.mcal .mct{display:flex;align-items:center;gap:4px;min-width:0}
+.mcal .mct b{font-size:10px;font-style:italic;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcal .mch{justify-content:flex-end;text-align:right}
+.mcal .mca{justify-content:flex-start}
+.mcal .mct .lg{flex:none}
+.mcal .mcf{font-style:italic;font-weight:900;font-size:11px;text-align:center;color:#fff}
+.mcal .mcalrow.me .mcf{color:#ffd21f}
+#v1.two>.box{padding:0;gap:0;justify-content:flex-start;overflow:hidden;background:#141a28;border:1px solid #232b40;border-radius:0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+#v1 .pvh{flex:none;display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 14px;background:#0c0f17;border-bottom:2px solid var(--ac)}
+#v1 .pvh h1{margin:0;font:900 italic 12px system-ui;letter-spacing:1px;text-transform:uppercase;color:#fff}
+#v1 .pvh small{font:900 italic 10px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#ffd21f}
+#v1 .pvbody{flex:1;min-height:0;padding:12px 14px;display:flex;gap:14px}
+#v1 #pav{flex:none;width:112px;align-self:stretch;background:#1d3a22;border-radius:6px;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#v1 #pav canvas{display:block;width:112px;height:231px;image-rendering:pixelated}
+#v1 .pvdata{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+#v1 .pvid{display:flex;flex-direction:column;gap:3px}
+#v1 .pvdata h1{margin:0;font-size:20px;line-height:1.1}
+#v1 .pvdata .mut{font-size:10px}
+#v1 .pvact{display:flex;gap:6px;flex-wrap:wrap}
+#v1 .pvact .btn{padding:6px 12px;font-size:10px;border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#v1 #pkit{font-size:9px;line-height:1.3;color:#969aa6}
+#v1 .pvgrl{display:flex;align-items:baseline;gap:5px;font:900 italic 9px system-ui;letter-spacing:.8px;color:#ffd21f;text-transform:uppercase}
+#v1 .pvgrl b{font-size:19px;color:#fff;letter-spacing:0}
+#v1 #attr,#v1 #bars{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:0;margin:0;min-height:0}
+#v1 #attr{border-top:1px solid #ffffff12;padding-top:8px}
+#v1 #bars{padding:12px 14px}
+#v1 .br{display:flex;align-items:center;gap:8px;line-height:1;font-size:10px}
+#v1 .br span{width:54px;flex:none;font-size:9px;text-transform:uppercase;letter-spacing:.3px;font-weight:700;color:#9aa3b8;white-space:nowrap}
+#v1 .br u{flex:1;height:6px;background:#ffffff14;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);overflow:hidden;display:block}
+#v1 .br i{display:block;height:100%;background:var(--ac);filter:brightness(1.35)}
+#v1 .br b{width:24px;text-align:right;font-style:italic;font-weight:900;font-size:12px;flex:none}
+#v1 #bars .br[data-n="Míster"] span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M5 3h14v18H5z%22 fill=%22%232a3350%22/%3E%3Cpath d=%22M9 1h6v4H9z%22 fill=%22%23ffd21f%22/%3E%3Cpath d=%22M8 9l4 4m0-4l-4 4%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.5%22 fill=%22none%22 stroke=%22%23ffd21f%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M8 18h4%22 stroke=%22%23fff%22 stroke-width=%221.6%22/%3E%3C/svg%3E")}
+#v1 #bars .br[data-n="Afición"] span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%227%22 r=%223.4%22 fill=%22%23ffd21f%22/%3E%3Cpath d=%22M5 20v-4a7 7 0 0 1 14 0v4z%22 fill=%22%23ffd21f%22/%3E%3Ccircle cx=%224.5%22 cy=%2210%22 r=%222.4%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2219.5%22 cy=%2210%22 r=%222.4%22 fill=%22%23fff%22/%3E%3Cpath d=%22M0 19v-3a4.5 4.5 0 0 1 6-4l-1 7zM24 19v-3a4.5 4.5 0 0 0-6-4l1 7z%22 fill=%22%23fff%22/%3E%3C/svg%3E")}
+#v1 #bars .br[data-n="Energía"] span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M13.5 1L4 14h6l-1.5 9L20 9h-6.5z%22 fill=%22%23ffd21f%22/%3E%3C/svg%3E")}
+#v1 #bars .br[data-n="Ánimo"] span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22 fill=%22%23ffd21f%22/%3E%3Ccircle cx=%228.5%22 cy=%229.5%22 r=%221.7%22 fill=%22%23141a28%22/%3E%3Ccircle cx=%2215.5%22 cy=%229.5%22 r=%221.7%22 fill=%22%23141a28%22/%3E%3Cpath d=%22M6.5 14q5.5 6 11 0%22 fill=%22none%22 stroke=%22%23141a28%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+#v1 #bars .br[data-n="Forma"] span::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 20h18%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E%3Cpath d=%22M4 15l5-5 4 3 7-8%22 fill=%22none%22 stroke=%22%23ffd21f%22 stroke-width=%222.6%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M15 5h5v5z%22 fill=%22%23ffd21f%22/%3E%3C/svg%3E")}
+#v1 #bars .br span{width:60px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;letter-spacing:.6px;text-align:center}
+#v1 #bars .br span::before{content:"";display:block;width:28px;height:28px;background-size:contain;background-repeat:no-repeat;background-position:center}
+#v1 #bars .br{gap:12px}
+#v1 #bars .br u{height:9px}
+#v1 #bars .br b{font-size:15px;width:32px}
+#v1 .pvchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#v1 .pvchips span{display:inline-flex;align-items:center;gap:5px;height:19px;padding:0 8px;background:#0c0f17;border:1px solid #2c3550;font:800 10px system-ui;color:#dfe4f1;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+#v1 .pvchips span.pos{background:#ffd21f;border-color:#ffd21f;color:#141a28;font-style:italic;font-weight:900}
+#v1 .pvchips span.num{color:#ffd21f;font-style:italic;font-weight:900}
+#v1 .pvchips img{height:10px;width:auto}
 </style></head><body><div id="st">
 <div class="sc" id="menu"><canvas id="cv_cover" width="390" height="187"></canvas><div class="mname"><span class="sh" id="mcrest"></span><div><b id="mwho"></b><small id="mwhod"></small></div></div><div class="mside"><h1>Build your<em>legacy</em></h1><button class="mi" id="mnew"><b id="mnewt">Nueva partida</b><span id="mnewd">Tres ofertas y una carrera por delante</span></button><button class="mi" id="mload"><b>Continuar</b><span id="mloadi"></span></button><button class="mi" id="mtrain"><b>Ciudad deportiva</b><span id="mtraind">Amistosos, penaltis y faltas</span></button><button class="mi" id="medit"><b>Editor</b><span>Plantillas y equipos</span></button></div></div>
 <div class="sc" id="design"><header class="mtop"><div><h1>Tu jugador</h1><small id="dsub"></small></div><span class="sp"></span><button class="dsel" id="dposn" aria-label="Posición"></button><button class="dsel" id="dnac" aria-label="Nacionalidad"></button><button id="dback">Volver</button><button id="dok">Ver las 3 ofertas</button></header><div class="box dbox" id="dbody"></div></div>
@@ -309,15 +416,15 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <div class="sc" id="pres"><div class="art" id="pa"></div><div class="box ask" style="padding:7px 10px"><div class="who"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><div><small>Periodista · Sky Sport</small><p id="pq"></p></div></div><div class="ans iv"><button data-an="0" style="--t:#4ea8de"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Humilde</small><span>Vengo a trabajar y a ayudar</span></button><button data-an="1" style="--t:#3fbf6f"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6q-1 6-8 9-7-3-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compromiso</small><span>Nos vamos a salvar juntos</span></button><button data-an="2" style="--t:#f59e0b"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Ambicioso</small><span>Este equipo me queda pequeño pronto</span></button></div></div></div>
 <div class="sc" id="home"><nav class="hb"><button id="cr" aria-label="Inicio"></button><div class="hn"><b id="cn"></b><small><span id="day"></span> · <span id="jn"></span></small></div><button id="back" data-t="0">Atrás<svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M10 0v11L0 5.5z" fill="#111"/></svg></button><button id="adv">Avanzar</button></nav>
 <div class="view" id="v0">
-<div class="cd k" id="nxm"></div>
-<div class="cd k" id="news"><div id="art"></div><div class="cap"><h2 id="nt"></h2><p id="np"></p><div class="chips" id="chips"></div></div></div>
+<div class="cd k" id="nxm" title="Ver previa del próximo partido"></div>
+<div class="cd k" id="news"><div id="art"></div><div class="cap"><h2 id="nt"></h2><p id="np"></p></div></div>
 <div class="cd k" id="tbc"><h3>Clasificación</h3><div class="scroll" id="tb"></div></div>
 <div class="cd r" id="mts"></div>
 <button class="cd r" id="fc" data-t="1"><h3>Seguidores</h3><div class="mid"><b id="fans"></b><small>Ver tu jugador</small></div></button>
 <button class="cd r" data-t="2"><h3>Equipo</h3><div class="mid" id="tc"></div></button>
 <button class="cd r" data-t="3"><h3>Contrato y estado</h3><div id="bars2"></div></button>
 </div>
-<div class="view two"><div class="box"><h1 id="pn"></h1><button class="btn sec" id="ropa">Equipación</button><div class="mut" id="pinfo"></div><div id="attr" style="display:flex;flex-direction:column;gap:12px"></div></div><div class="box"><h1>Estado</h1><div id="bars" style="display:flex;flex-direction:column;gap:18px"></div></div></div>
+<div class="view two" id="v1"><div class="box"><div class="pvh"><h1>Perfil</h1><small id="pdors"></small></div><div class="pvbody"><div id="pav" title="Cambiar aspecto"></div><div class="pvdata"><div class="pvid"><h1 id="pn"></h1><div class="mut" id="pinfo"></div><div class="pvgrl" id="pgrl2"></div></div><div class="pvact"><button class="btn sec" id="aspecto">Aspecto</button><button class="btn sec" id="ropa">Equipación</button></div><div id="pkit"></div><div id="attr"></div></div></div></div><div class="box"><div class="pvh"><h1>Estado</h1><small id="pst"></small></div><div id="bars"></div></div></div>
 <div class="view" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
 <div class="view two ctv"><div class="box" id="ct"></div><div class="box" id="cts"><h3>Tu situación</h3><div id="bars3"></div><button id="reset">Borrar y empezar nueva carrera</button><button class="btn sec" id="tomenu">Menú principal</button></div></div>
 <div class="view" id="v4" style="grid-template-rows:100%;padding-top:6px"><div class="scroll" id="myc"></div></div></div>
@@ -1633,6 +1740,191 @@ function nearLondon(c,r,pLit){
   X+=w+(r()<.25?3:0);
  }
 }
+function farCatanzaro(c,r,pLit){
+ const B=76;
+ for(let X=0;X<660;X+=10){const h=18+Math.round(8+7*Math.sin(X*0.012));R(c,X,B-h,10,h+10,'#6b8b63');}
+ const cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=12+(r()*18|0),h=18+(r()*24|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  if(r()<.7)tri(c,X+w/2,B-h,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.3)R(c,X+2,B-h-4,2,4,'#7a4a3a');
+  for(let wy=B-h+4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.2?2:0);
+ }
+ const bx=300;R(c,bx,B-46,7,46,'#d7bb90');R(c,bx-1,B-48,9,3,'#a47c55');tri(c,bx+3.5,B-48,4,10,'#5f7468');R(c,bx+2,B-42,3,4,pLit>0.3?'#ffe9a0':'#4b4f5c');R(c,bx+2,B-34,3,5,pLit>0.3?'#ffe9a0':'#4b4f5c');
+}
+function nearCatanzaro(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=16+(r()*20|0),h=18+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.45)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.2?3:0);
+ }
+ for(let k=0;k<14;k++){const tx=r()*900;ell(c,tx,B-10,4,7,'#3f6640');ell(c,tx-1,B-11,2,4,'#4f7947');R(c,tx-1,B-4,2,6,'#5a4030');}
+}
+function farPisa(c,r,pLit){
+ const B=78,cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=14+(r()*20|0),h=16+(r()*20|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  if(r()<.7)tri(c,X+w/2,B-h,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.3)R(c,X+2,B-h-4,2,4,'#7a4a3a');
+  for(let wy=B-h+4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.2?2:0);
+ }
+ // Duomo
+ const dx=292;R(c,dx,B-28,34,28,'#dcd5c6');R(c,dx+4,B-20,5,20,'#a99c86');R(c,dx+10,B-22,5,22,'#a99c86');
+ ell(c,dx+22,B-31,10,10,'#c7c2b5');R(c,dx+22,B-42,2,11,'#b5ae9e');
+}
+function nearPisa(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=16+(r()*20|0),h=16+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.45)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.2?3:0);
+ }
+ // Torre di Pisa
+ const tx=250,top=36;
+ for(let y=top;y<B;y+=2){
+  const lean=Math.round((B-y)*0.14);
+  R(c,tx+lean,y,7,2,'#e7dfcc');R(c,tx+lean+1,y,1,2,'#f8f4e8');R(c,tx+lean+6,y,1,2,'#c9bfa8');
+  R(c,tx+lean+2,y+1,1,1,'#9a8f7a');R(c,tx+lean+4,y+1,1,1,'#9a8f7a');
+ }
+ R(c,tx+Math.round((B-top)*0.14)-1,top-3,10,3,'#d9cfb8');
+ for(let k=0;k<14;k++){const tx2=r()*900;ell(c,tx2,B-10,4,7,'#3f6640');ell(c,tx2-1,B-11,2,4,'#4f7947');R(c,tx2-1,B-4,2,6,'#5a4030');}
+}
+function farSuedtirol(c,r,pLit){
+ const B=76;
+ // montañas
+ for(let X=-40;X<720;X+=88){
+  const h=28+(r()*20|0);
+  tri(c,X,B-6,46,h,'#87958f');
+  tri(c,X-4,B-6,30,h*0.72,'#a3ada8');
+  R(c,X-3,B-6-h+2,6,3,'#edf1f1');
+ }
+ // ciudad al pie de las montañas
+ const cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=14+(r()*20|0),h=14+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h-8,w,h+10,col);
+  if(r()<.7)tri(c,X+w/2,B-h-8,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.3)R(c,X+2,B-h-12,2,4,'#7a4a3a');
+  for(let wy=B-h-4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.2?2:0);
+ }
+}
+function nearSuedtirol(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=16+(r()*20|0),h=16+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.45)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.2?3:0);
+ }
+ for(let k=0;k<16;k++){const tx=r()*900;ell(c,tx,B-10,4,7,'#3f6640');ell(c,tx-1,B-11,2,4,'#4f7947');R(c,tx-1,B-4,2,6,'#5a4030');}
+}
+function farAvellino(c,r,pLit){
+ const B=76;
+ for(let X=-40;X<720;X+=88){
+  const h=28+(r()*20|0);
+  tri(c,X,B-6,46,h,'#58745a');
+  tri(c,X-4,B-6,30,h*0.72,'#78936f');
+  R(c,X-3,B-6-h+2,6,3,'#a9b89c');
+ }
+ const cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=14+(r()*20|0),h=14+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h-8,w,h+10,col);
+  if(r()<.7)tri(c,X+w/2,B-h-8,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.3)R(c,X+2,B-h-12,2,4,'#7a4a3a');
+  for(let wy=B-h-4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.2?2:0);
+ }
+}
+function nearAvellino(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=16+(r()*20|0),h=16+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.45)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.2?3:0);
+ }
+ for(let k=0;k<16;k++){const tx=r()*900;ell(c,tx,B-10,4,7,'#3f6640');ell(c,tx-1,B-11,2,4,'#4f7947');R(c,tx-1,B-4,2,6,'#5a4030');}
+}
+function farMantova(c,r,pLit){
+ const B=76,cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=16+(r()*22|0),h=12+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  if(r()<.75)tri(c,X+w/2,B-h,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.4)R(c,X+2,B-h-4,2,4,'#7a4a3a');
+  for(let wy=B-h+4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.25?3:0);
+ }
+ // torre cívica
+ const tx=330;R(c,tx,B-34,8,44,'#c9b28a');R(c,tx-2,B-39,12,5,'#9e5542');R(c,tx+2,B-30,2,3,'#5a4835');
+ for(let k=0;k<14;k++){const tx2=r()*660;ell(c,tx2,B-8,3,6,'#3f6640');ell(c,tx2-1,B-9,2,4,'#4f7947');}
+}
+function nearMantova(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=18+(r()*20|0),h=14+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.4)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.25?3:0);
+ }
+ for(let k=0;k<16;k++){const tx=r()*900;ell(c,tx,B-10,4,7,'#3f6640');ell(c,tx-1,B-11,2,4,'#4f7947');R(c,tx-1,B-4,2,6,'#5a4030');}
+}
+function farPalermo(c,r,pLit){
+ const B=76;
+ // montañas sicilianas
+ for(let X=-40;X<720;X+=88){
+  const h=26+(r()*20|0);
+  tri(c,X,B-6,46,h,'#6b7a5a');
+  tri(c,X-4,B-6,30,h*0.72,'#8a9474');
+  R(c,X-3,B-6-h+2,6,3,'#aab294');
+ }
+ const cols=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a','#d7b998'];
+ for(let X=-6;X<660;){
+  const w=14+(r()*20|0),h=14+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h-8,w,h+10,col);
+  if(r()<.7)tri(c,X+w/2,B-h-8,w/2+1,4+(r()*4|0),'#9e5542');
+  if(r()<.3)R(c,X+2,B-h-12,2,4,'#7a4a3a');
+  for(let wy=B-h-4;wy<B-2;wy+=7)for(let wx=X+2;wx<X+w-3;wx+=5){const lit=r()<pLit;R(c,wx,wy,2,3,lit?'#ffd36b':'#4b4b5a');}
+  X+=w+(r()<.2?2:0);
+ }
+}
+function nearPalermo(c,r,pLit){
+ const B=80,cols=['#d8bd93','#c9aa7d','#e3cda7','#bf9b72','#d1b08b'];
+ for(let X=-4;X<900;){
+  const w=16+(r()*20|0),h=16+(r()*18|0),col=cols[r()*cols.length|0];
+  R(c,X,B-h,w,h+10,col);
+  R(c,X-1,B-h-2,w+2,3,'#82503b');
+  if(r()<.45)R(c,X+w/2-1,B-h-7,2,7,'#5f3528');
+  if(r()<.5)R(c,X+2,B-h+10,w-4,1,'#8f6d52');
+  for(let wy=B-h+5;wy<B-4;wy+=9)for(let wx=X+3;wx<X+w-4;wx+=6){const lit=r()<pLit;R(c,wx,wy,3,4,lit?'#ffd36b':'#33415a');if(!lit)R(c,wx,wy,3,1,'#48556f');}
+  X+=w+(r()<.2?3:0);
+ }
+ for(let k=0;k<16;k++){const tx=r()*900;ell(c,tx,B-10,4,7,'#3f6640');ell(c,tx-1,B-11,2,4,'#4f7947');R(c,tx-1,B-4,2,6,'#5a4030');}
+}
 const SCEN={londres:[farLondon,nearLondon]};
 function mkLook(){
  return {skin:SKIN6[(Math.random()*6)|0],hair:HAIR6[(Math.random()*6)|0],hstyle:[0,0,0,1,1,2,3,4,5][(Math.random()*9)|0],beard:Math.random()<0.15?1:0,boots:BOOT6[Math.random()<.6?0:(Math.random()*6)|0]};
@@ -1721,7 +2013,7 @@ function buildCrowd(C){
   const y=43+k*8,p=clamp(att*1.25-(2-k)*0.12,0,1);
   for(let wx=-TOFF+4;wx<WORLD+TOFF;wx+=7){
    const x=wx+((r()*3)|0),away=x>=1250&&x<1450,ult=!away&&x>=ULX-38&&x<=ULX+38&&att>0.2;
-   if((C.stadiumId==='entella'||C.stadiumId==='vicenza'||C.stadiumId==='empoli')&&x>=698&&x<=872)continue;
+   if((C.stadiumId==='entella'||C.stadiumId==='vicenza'||C.stadiumId==='empoli'||C.stadiumId==='catanzaro'||C.stadiumId==='padova'||C.stadiumId==='juvestabia'||C.stadiumId==='arezzo'||C.stadiumId==='cremonese'||C.stadiumId==='verona'||C.stadiumId==='cesena'||C.stadiumId==='sampdoria'||C.stadiumId==='benevento'||C.stadiumId==='pisa'||C.stadiumId==='suedtirol'||C.stadiumId==='carrarese'||C.stadiumId==='avellino'||C.stadiumId==='ascoli'||C.stadiumId==='mantova'||C.stadiumId==='modena'||C.stadiumId==='palermo')&&x>=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria')?658:694)&&x<=((C.stadiumId==='juvestabia'||C.stadiumId==='verona'||C.stadiumId==='sampdoria')?934:882))continue;
    if(!ult&&r()>p)continue;
    const rr=r(),T=away?C.away:C.home;
    let col,st=null,fan=false;
@@ -2364,6 +2656,2194 @@ function buildAerialEmpoli(C){
  }
  aerC=c;
 }
+/* Catanzaro · Stadio Nicola Ceravolo */
+function buildStandCatanzaro(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const hc=C.home.c1,hc2=C.home.c2,cA=mix(hc,'#000000',.36),cC='#3b3438';
+ // torres de luz sobre una grada abierta, con la ciudad al fondo
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#98a4b2');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b6c0ca');
+  R(x,px-9,1,19,6,'#4a2024');R(x,px-8,2,17,1,'#7d3037');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ R(x,0,42,SW,1,'#c9d1dc');
+ // pancarta roja y amarilla
+ {
+  const b0=lx(696),b1=lx(880),bw=b1-b0;
+  R(x,b0,39,bw,13,'#c8102e');
+  R(x,b0,39,bw,1,'#f2c200');R(x,b0,51,bw,1,'#f2c200');
+  R(x,b0,39,1,13,'#f2c200');R(x,b1-1,39,1,13,'#f2c200');
+  R(x,b0+4,41,bw-8,9,'#c8102e');
+  txt(x,'CATANZARO',b0+Math.round((bw-tw('CATANZARO',2))/2),40,'#f2c200',2,'#5a1018');
+ }
+ // graderío rojo, amarillo y algún hueco oscuro
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#3b262b':k===1?'#432b31':'#4b3238',arr=[cA,hc2,cA,cC];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#e6d5b5');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5a4a46');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2e2225');R(x,X-1,y,1,8,'#f0e2c2');R(x,X+4,y,1,8,'#f0e2c2');}
+ }
+ // frente rojo y amarillo
+ R(x,0,66,SW,1,'#f2c200');R(x,0,67,SW,2,'#7d1c28');
+ // banderines delante, a ambos lados del túnel
+ {
+  const a0=lx(660),a1=lx(776),b0=lx(824),b1=lx(940);
+  R(x,a0,64,a1-a0,6,'#c8102e');R(x,b0,64,b1-b0,6,'#c8102e');
+  R(x,a0,64,a1-a0,1,'#f2c200');R(x,b0,64,b1-b0,1,'#f2c200');
+  R(x,a0,69,a1-a0,1,'#f2c200');R(x,b0,69,b1-b0,1,'#f2c200');
+  txt(x,'CATANZARO',a0+Math.round((a1-a0-tw('CATANZARO',1))/2),65,'#f2c200',1,'#5a1018');
+  txt(x,'ULTRAS',b0+Math.round((b1-b0-tw('ULTRAS',1))/2),65,'#f2c200',1,'#5a1018');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#e4d8bd');
+ R(x,t0-1,52,t1+2,2,'#c8102e');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#c9b69a');R(x,d0-2,54,dw+4,1,'#eadcc0');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialCatanzaro(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,hc=C.home.c1,hc2=C.home.c2;
+ R(x,0,0,AW,AH,'#8d897e');
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // árboles y luces
+ for(let k=0;k<80;k++){
+  const tx=r()*AW,ty=4+r()*(AH-4);
+  if(tx>170&&tx<390&&ty>74&&ty<196)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<AH;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-114,cy-67,228,134,'rgba(0,0,0,.20)');
+ R(x,cx-112,cy-66,224,132,'#1a2944');
+ R(x,cx-110,cy-63,220,126,'#213858');
+ R(x,cx-104,cy-58,208,116,'#2b4a70');
+ R(x,cx-100,cy-55,200,110,'#cdd2d8');
+ // fondos con cubierta clara
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#c6ccd4');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#eef1f4');R(x,sx+4,yy+2,36,1,mix(hc,'#000000',.12));}
+  R(x,sx+2,cy-48,40,2,'#1a2d4b');R(x,sx+2,cy+45,40,1,'#1a2d4b');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta clara con CATANZARO y fondo abierto rojo con 1929
+ R(x,cx-72,cy-53,144,15,'#d5d9df');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#eef1f4');
+ R(x,cx-72,cy-53,144,1,'#1a2d4b');R(x,cx-72,cy-38,144,1,'#1a2d4b');
+ txt(x,'CATANZARO',Math.round(cx-tw('CATANZARO',2)/2),cy-51,'#c8102e',2,'#f2c200');
+ R(x,cx-72,cy+37,144,14,'#c8102e');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy+39,7,8,'#f2c200');
+ R(x,cx-72,cy+37,144,2,'#f2c200');
+ txt(x,'1929',Math.round(cx-tw('1929',2)/2),cy+40,'#ffffff',2,'#7a1f2b');
+ // torres de luz
+ for(const [tx,ty] of [[cx-94,cy-50],[cx+94,cy-50],[cx-94,cy+50],[cx+94,cy+50]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ // detalles periféricos
+ for(let k=0;k<16;k++){
+  const bx=8+r()*(AW-40),by=4+r()*(AH-120);
+  if(bx>160&&bx<400&&by>70&&by<200)continue;
+  R(x,bx,by,9+r()*6,14+r()*8,mix(roofs[k%roofs.length],'#000000',.12));
+  for(let wy=by+2;wy<by+10;wy+=4)R(x,bx+2,wy,5,1,night?'#ffd98a':'#e8d6b8');
+ }
+ aerC=c;
+}
+/* Padova · Stadio Comunale Euganeo */
+function buildStandPadova(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const red='#c4142f',cA=mix(red,'#000000',.35),cG='#2f8a4f',cC='#3a404a';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e6e9ed');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#99a4b0');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#bac3cc');
+  R(x,px-9,1,19,6,'#4a2026');R(x,px-8,2,17,1,'#7e2b35');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca, con rótulos rojos
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef2f6');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#c5ced9');R(x,X+4,20,1,9,'#b3bfcc');}
+ R(x,0,29,SW,1,'#c4142f');
+ R(x,0,30,SW,11,'#f4f5f7');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'PADOVA':'1910',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#ffffff');
+  R(x,X0,31,bw,1,'#c4142f');R(x,X0,39,bw,1,'#c4142f');
+  R(x,X0,31,1,9,'#c4142f');R(x,X0+bw-1,31,1,9,'#c4142f');
+  txt(x,word,X0+9,31,'#c4142f',2,'#f4d7dc');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#c4142f');R(x,0,42,SW,1,'#f2f2f2');
+ // graderío blanco, rojo y algún tramo verde
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#333a44':k===1?'#3b424d':'#434a56',arr=[cA,'#f2f2f2',cA,cG];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9dee6');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#566070');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2d3542');R(x,X-1,y,1,8,'#d5dce5');R(x,X+4,y,1,8,'#d5dce5');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,40,bw,12,'#c4142f');
+  R(x,b0,40,bw,1,'#ffffff');R(x,b0,51,bw,1,'#ffffff');
+  R(x,b0,40,1,12,'#ffffff');R(x,b1-1,40,1,12,'#ffffff');
+  for(let X=b0+6;X<b1-2;X+=12)R(x,X,43,6,6,'#a80f26');
+  R(x,b0+4,42,bw-8,8,'#c4142f');
+  txt(x,'PADOVA',b0+Math.round((bw-tw('PADOVA',2))/2),41,'#ffffff',2,'#7d0f20');
+ }
+ // frente
+ R(x,0,66,SW,1,'#f2f2f2');R(x,0,67,SW,2,'#c4142f');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f4f4f4');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#dfe4ea');
+ R(x,t0-1,52,t1+2,2,'#c4142f');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f4f4f4');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#aeb9c8');R(x,d0-2,54,dw+4,1,'#dbe4ee');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialPadova(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,red='#c4142f';
+ R(x,0,0,AW,AH,'#5d7d51');
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ // ciudad al fondo
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // campos y árboles
+ for(let k=0;k<110;k++){
+  const tx=r()*AW,ty=56+r()*(AH-56);
+  if(tx>170&&tx<390&&ty>74&&ty<196)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-114,cy-67,228,134,'rgba(0,0,0,.20)');
+ R(x,cx-112,cy-66,224,132,'#b9b3a4');
+ R(x,cx-110,cy-63,220,126,'#d5cfc0');
+ R(x,cx-104,cy-58,208,116,'#efece3');
+ R(x,cx-100,cy-55,200,110,'#d5cfc0');
+ // fondos: gradas de estructura metálica gris
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#9aa2aa');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#e7eaed');R(x,sx+4,yy+2,36,1,mix(red,'#000000',.2));}
+  R(x,sx+2,cy-48,40,2,'#5c646c');R(x,sx+2,cy+45,40,1,'#5c646c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca con 1910 y fondo gris con PADOVA
+ R(x,cx-72,cy-53,144,15,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#e4e8ec');
+ R(x,cx-72,cy-53,144,1,'#c4142f');R(x,cx-72,cy-38,144,1,'#c4142f');
+ txt(x,'1910',Math.round(cx-tw('1910',2)/2),cy-51,'#c4142f',2,'#f4d7dc');
+ R(x,cx-72,cy+37,144,14,'#9aa3ab');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy+39,7,8,'#b8c0c7');
+ R(x,cx-42,cy+39,84,9,red);
+ txt(x,'PADOVA',Math.round(cx-tw('PADOVA',2)/2),cy+39,'#ffffff',2,'#7d0f20');
+ // torres de luz
+ for(const [tx,ty] of [[cx-94,cy-50],[cx+94,cy-50],[cx-94,cy+50],[cx+94,cy+50]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ // detalles periféricos
+ for(let k=0;k<16;k++){
+  const bx=8+r()*(AW-40),by=4+r()*(AH-120);
+  if(bx>160&&bx<400&&by>70&&by<200)continue;
+  R(x,bx,by,9+r()*6,14+r()*8,mix(roofs[k%roofs.length],'#000000',.12));
+  for(let wy=by+2;wy<by+10;wy+=4)R(x,bx+2,wy,5,1,night?'#ffd98a':'#e8d6b8');
+ }
+ aerC=c;
+}
+/* Juve Stabia · Stadio Romeo Menti (Castellammare di Stabia) */
+function buildStandJuveStabia(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const yel=C.home.c1,blue=C.home.c2,cA=mix(blue,'#000000',.34),cC='#2e3644';
+ // torres de luz sobre una grada abierta
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#122b52');R(x,px-8,2,17,1,'#2d5588');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ R(x,0,42,SW,1,'#d7dce4');
+ // pancarta ancha azul y amarilla
+ {
+  const b0=lx(662),b1=lx(930),bw=b1-b0;
+  R(x,b0,39,bw,14,'#1d4fa0');
+  R(x,b0,39,bw,1,'#f2c200');R(x,b0,52,bw,1,'#f2c200');
+  R(x,b0,39,1,14,'#f2c200');R(x,b1-1,39,1,14,'#f2c200');
+  R(x,b0+4,41,bw-8,10,'#1d4fa0');
+  txt(x,'JUVE STABIA',b0+Math.round((bw-tw('JUVE STABIA',2))/2),40,'#f2c200',2,'#0a2345');
+ }
+ // graderío azul y amarillo
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#23324a':k===1?'#2a3a54':'#30435f',arr=[cA,yel,cA,'#dbe2ea'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#e3e7ed');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#52637d');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#27364d');R(x,X-1,y,1,8,'#d6e0ea');R(x,X+4,y,1,8,'#d6e0ea');}
+ }
+ // frente azul y amarillo
+ R(x,0,66,SW,1,'#f2c200');R(x,0,67,SW,2,'#1d4fa0');
+ // banderines delante, a ambos lados del túnel
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#1d4fa0');R(x,b0,64,b1-b0,6,'#1d4fa0');
+  R(x,a0,64,a1-a0,1,'#f2c200');R(x,b0,64,b1-b0,1,'#f2c200');
+  R(x,a0,69,a1-a0,1,'#f2c200');R(x,b0,69,b1-b0,1,'#f2c200');
+  txt(x,'JUVE STABIA',a0+Math.round((a1-a0-tw('JUVE STABIA',1))/2),65,'#f2c200',1,'#0a2345');
+  txt(x,'1907',b0+Math.round((b1-b0-tw('1907',1))/2),65,'#f2c200',1,'#0a2345');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f0f4f8');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#dce2ea');
+ R(x,t0-1,52,t1+2,2,'#f2c200');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f0f4f8');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b6c7');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialJuveStabia(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,yel=C.home.c1,blue=C.home.c2;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad al fondo
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // arbolado
+ for(let k=0;k<150;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-106,cy-62,212,124,'rgba(0,0,0,.20)');
+ R(x,cx-104,cy-60,208,120,'#1d4fa0');
+ R(x,cx-100,cy-56,200,112,'#1b447f');
+ const checker=(x0,y0,w,h)=>{for(let yy=y0;yy<y0+h;yy+=4)for(let X=x0;X<x0+w;X+=6){const off=(((X-x0)/6|0)+((yy-y0)/4|0))%2;R(x,X,yy,5,3,off?yel:blue);}};
+ checker(cx-100,cy-58,200,20);
+ checker(cx-100,cy+38,200,20);
+ checker(cx-102,cy-38,46,76);
+ checker(cx+56,cy-38,46,76);
+ // pasillo perimetral y césped
+ R(x,cx-56,cy-36,112,72,'#c9ced5');
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // rótulos de la entidad
+ R(x,cx-50,cy-57,100,15,'#1d4fa0');
+ R(x,cx-50,cy-57,100,1,'#f2c200');R(x,cx-50,cy-43,100,1,'#f2c200');
+ txt(x,'JUVE STABIA',Math.round(cx-tw('JUVE STABIA',2)/2),cy-55,'#f2c200',2,'#0a2345');
+ R(x,cx-36,cy+42,72,12,'#1d4fa0');
+ R(x,cx-36,cy+42,72,1,'#f2c200');R(x,cx-36,cy+53,72,1,'#f2c200');
+ txt(x,'1907',Math.round(cx-tw('1907',2)/2),cy+44,'#f2c200',2,'#0a2345');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Arezzo · Stadio Città di Arezzo */
+function buildStandArezzo(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const mar='#7b1431',cA=mix(mar,'#000000',.35),cC='#3c4048';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#97a3b0');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#3f1821');R(x,px-8,2,17,1,'#6e2433');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta granate con nervios claros
+ R(x,0,19,SW,1,'#f5eef0');R(x,0,20,SW,9,'#7b1431');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#9b2b49');R(x,X+4,20,1,9,'#5f0e26');}
+ R(x,0,29,SW,1,'#5f0e26');
+ R(x,0,30,SW,11,'#57101e');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1923':'AREZZO',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#7b1431');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#3f0816');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#3f0816');R(x,0,42,SW,1,'#f1e9eb');
+ // graderío blanco, granate y algún hueco gris
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#37313a':k===1?'#3f3842':'#48404a',arr=[cA,'#f2f2f2',cA,cC];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9dee6');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#556070');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2c3543');R(x,X-1,y,1,8,'#d5dce5');R(x,X+4,y,1,8,'#d5dce5');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,40,bw,12,'#7b1431');
+  R(x,b0,40,bw,1,'#ffffff');R(x,b0,51,bw,1,'#ffffff');
+  R(x,b0,40,1,12,'#ffffff');R(x,b1-1,40,1,12,'#ffffff');
+  for(let X=b0+6;X<b1-2;X+=12)R(x,X,43,6,6,'#61102a');
+  R(x,b0+4,42,bw-8,8,'#7b1431');
+  txt(x,'AREZZO',b0+Math.round((bw-tw('AREZZO',2))/2),41,'#ffffff',2,'#3f0816');
+ }
+ // frente
+ R(x,0,66,SW,1,'#f1e9eb');R(x,0,67,SW,2,'#7b1431');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f1f2');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#7b1431');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f1f2');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#aab4c2');R(x,d0-2,54,dw+4,1,'#d8e1eb');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialArezzo(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,mar='#7b1431';
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad al fondo
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // arbolado y luces
+ for(let k=0;k<140;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ const rr=(x0,y0,w,h,rad,col)=>{
+  R(x,x0+rad,y0,w-2*rad,h,col);R(x,x0,y0+rad,w,h-2*rad,col);
+  ell(x,x0+rad,y0+rad,rad,rad,col);ell(x,x0+w-rad,y0+rad,rad,rad,col);
+  ell(x,x0+rad,y0+h-rad,rad,rad,col);ell(x,x0+w-rad,y0+h-rad,rad,rad,col);
+ };
+ rr(cx-106,cy-62,212,124,27,'#7f868e');
+ rr(cx-101,cy-57,202,114,24,'#9ca3ab');
+ rr(cx-96,cy-52,192,104,22,'#858c94');
+ // pista de atletismo roja
+ rr(cx-64,cy-42,128,84,25,'#b25a4a');
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // tribuna principal granate con AREZZO
+ R(x,cx-72,cy-58,144,18,mar);
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-56,7,14,'#9b2b49');
+ R(x,cx-72,cy-58,144,2,'#f3eaed');R(x,cx-72,cy-42,144,2,'#3f0816');
+ txt(x,'AREZZO',Math.round(cx-tw('AREZZO',2)/2),cy-55,'#ffffff',2,'#3f0816');
+ // tribuna lateral clara con 1923
+ R(x,cx+82,cy-40,18,80,'#c9ced3');
+ for(let yy=cy-38;yy<cy+38;yy+=8)R(x,cx+84,yy,14,5,'#e7eaed');
+ R(x,cx+82,cy-40,2,80,'#8d949c');
+ R(x,cx+98,cy-40,2,80,'#8d949c');
+
+ // torres de luz
+ for(const [tx,ty] of [[cx-96,cy-52],[cx+96,cy-52],[cx-96,cy+52],[cx+96,cy+52]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Cremonese · Stadio Giovanni Zini */
+function buildStandCremonese(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const red='#a11d33',cA=mix(red,'#000000',.35),cC='#3c4048';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#95a2b0');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#45191f');R(x,px-8,2,17,1,'#742832');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con franja roja
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef2f5');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#c5ced8');R(x,X+4,20,1,9,'#b2bfcc');}
+ R(x,0,29,SW,1,'#a11d33');
+ R(x,0,30,SW,11,'#a11d33');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1903':'CREMONESE',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#8b172b');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#4a0d16');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#4a0d16');R(x,0,42,SW,1,'#f2f2f2');
+ // graderío rojo, gris y toques amarillos
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#37343a':k===1?'#3f3c42':'#48454b',arr=[cA,'#c9ccd0',cA,'#f2c200'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9dee6');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#59606b');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#30343b');R(x,X-1,y,1,8,'#d8dee6');R(x,X+4,y,1,8,'#d8dee6');}
+ }
+ // pancarta central
+ {
+  const b0=lx(694),b1=lx(882),bw=b1-b0;
+  R(x,b0,40,bw,12,'#a11d33');
+  R(x,b0,40,bw,1,'#ffffff');R(x,b0,51,bw,1,'#ffffff');
+  R(x,b0,40,1,12,'#ffffff');R(x,b1-1,40,1,12,'#ffffff');
+  for(let X=b0+6;X<b1-2;X+=12)R(x,X,43,6,6,'#86162a');
+  R(x,b0+4,42,bw-8,8,'#a11d33');
+  txt(x,'CREMONESE',b0+Math.round((bw-tw('CREMONESE',2))/2),41,'#ffffff',2,'#4a0d16');
+ }
+ // frente
+ R(x,0,66,SW,1,'#f2f2f2');R(x,0,67,SW,2,'#a11d33');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f4');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#a11d33');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f4');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialCremonese(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,red='#a11d33';
+ R(x,0,0,AW,AH,'#8c887d');
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // árboles y luces
+ for(let k=0;k<90;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<AH;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ R(x,60,196,120,42,'#817d73');R(x,60,196,120,2,'#a7a297');
+ for(let py=202;py<232;py+=8)for(let px=66;px<174;px+=7){if(r()<.8)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-114,cy-67,228,134,'rgba(0,0,0,.20)');
+ R(x,cx-112,cy-66,224,132,'#b9b7b0');
+ R(x,cx-110,cy-63,220,126,'#d5d3cc');
+ R(x,cx-104,cy-58,208,116,'#eeece7');
+ R(x,cx-100,cy-55,200,110,'#d7d4cd');
+ // fondos rojos y grises
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#8f98a4');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#f0f2f5');R(x,sx+4,yy+2,36,1,mix(red,'#000000',.2));}
+  R(x,sx+2,cy-48,40,2,'#f2c200');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubiertas blancas con CREMONESE y 1903
+ R(x,cx-72,cy-53,144,15,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#e1e6eb');
+ R(x,cx-72,cy-53,144,1,'#a11d33');R(x,cx-72,cy-38,144,1,'#a11d33');
+ txt(x,'CREMONESE',Math.round(cx-tw('CREMONESE',2)/2),cy-51,'#a11d33',2,'#ffffff');
+ R(x,cx-72,cy+37,144,14,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy+39,7,8,'#e1e6eb');
+ R(x,cx-72,cy+37,144,2,'#a11d33');
+ txt(x,'1903',Math.round(cx-tw('1903',2)/2),cy+40,'#a11d33',2,'#ffffff');
+ // torres de luz
+ for(const [tx,ty] of [[cx-94,cy-50],[cx+94,cy-50],[cx-94,cy+50],[cx+94,cy+50]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ // detalles periféricos
+ for(let k=0;k<16;k++){
+  const bx=8+r()*(AW-40),by=4+r()*(AH-120);
+  if(bx>160&&bx<400&&by>70&&by<200)continue;
+  R(x,bx,by,9+r()*6,14+r()*8,mix(roofs[k%roofs.length],'#000000',.12));
+  for(let wy=by+2;wy<by+10;wy+=4)R(x,bx+2,wy,5,1,night?'#ffd98a':'#e8d6b8');
+ }
+ aerC=c;
+}
+/* Hellas Verona · Stadio Marcantonio Bentegodi */
+function buildStandVerona(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const yel=C.home.c1,blue=C.home.c2,cA=mix(blue,'#000000',.34),cC='#303846';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#122b52');R(x,px-8,2,17,1,'#2d5588');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con nervios azules
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef3f8');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#b9cbdc');R(x,X+4,20,1,9,'#a6bace');}
+ R(x,0,28,SW,1,'#f2c200');
+ R(x,0,29,SW,1,'#1d4fa0');
+ R(x,0,30,SW,11,'#1d4fa0');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1903':k%3===0?'HELLAS':'VERONA',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#122b52');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#071a33');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#0a2345');R(x,0,42,SW,1,'#f1f4f7');
+ // graderío azul y amarillo
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#21314a':k===1?'#283a56':'#2e4362',arr=[cA,yel,cA,'#dbe2ea'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#dfe5ec');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#50617a');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#27364d');R(x,X-1,y,1,8,'#d4dee8');R(x,X+4,y,1,8,'#d4dee8');}
+ }
+ // pancarta ancha azul y amarilla
+ {
+  const b0=lx(662),b1=lx(928),bw=b1-b0;
+  R(x,b0,39,bw,14,'#1d4fa0');
+  R(x,b0,39,bw,1,'#f2c200');R(x,b0,52,bw,1,'#f2c200');
+  R(x,b0,39,1,14,'#f2c200');R(x,b1-1,39,1,14,'#f2c200');
+  R(x,b0+4,41,bw-8,10,'#1d4fa0');
+  txt(x,'HELLAS VERONA',b0+Math.round((bw-tw('HELLAS VERONA',2))/2),40,'#f2c200',2,'#0a2345');
+ }
+ // frente
+ R(x,0,66,SW,1,'#f2c200');R(x,0,67,SW,2,'#1d4fa0');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f0f4f8');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dee7');
+ R(x,t0-1,52,t1+2,2,'#f2c200');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f0f4f8');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b6c7');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialVerona(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135;
+ R(x,0,0,AW,AH,'#8b877c');
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // árboles
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=4+r()*(AH-4);
+  if(tx>160&&tx<400&&ty>66&&ty<204)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<AH;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio ovalado
+ x.save();x.translate(cx,cy);x.scale(.82,.82);x.translate(-cx,-cy);
+ R(x,cx-110,cy-66,220,132,'rgba(0,0,0,.20)');
+ ell(x,cx,cy,110,64,'#d5d8dc');
+ // nervios radiales de la cubierta
+ for(let a=0;a<Math.PI*2;a+=Math.PI/42)line(x,cx+Math.cos(a)*84,cy+Math.sin(a)*48,cx+Math.cos(a)*110,cy+Math.sin(a)*64,'#aeb5bd');
+ // abertura interior
+ ell(x,cx,cy,83,47,'#3f4a55');
+ // graderío azul y amarillo
+ ell(x,cx,cy,81,45,'#2b6790');
+ for(let a=0;a<Math.PI*2;a+=Math.PI/28)line(x,cx+Math.cos(a)*68,cy+Math.sin(a)*39,cx+Math.cos(a)*80,cy+Math.sin(a)*44,'#f2c200');
+ // pista azul
+ ell(x,cx,cy,66,38,'#3f7fb4');
+ ering(x,cx,cy,63,36,'rgba(255,255,255,.35)');
+ ering(x,cx,cy,60,34,'rgba(255,255,255,.3)');
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // rótulo superior
+ R(x,cx-55,cy-59,110,11,'#1d4fa0');
+ R(x,cx-55,cy-59,110,1,'#f2c200');R(x,cx-55,cy-49,110,1,'#f2c200');
+ txt(x,'HELLAS VERONA',Math.round(cx-tw('HELLAS VERONA',2)/2),cy-58,'#f2c200',2,'#0a2345');
+ // torres de luz
+ for(const [tx,ty] of [[cx-104,cy-55],[cx+104,cy-55],[cx-104,cy+55],[cx+104,cy+55]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Cesena · Orogel Stadium - Dino Manuzzi */
+function buildStandCesena(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const black='#1f242c',orange='#e08a2a',cA='#2a3038',cC='#454c55';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#95a2b0');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#20242a');R(x,px-8,2,17,1,'#4a505a');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con nervios grises
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef2f5');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#c5ced8');R(x,X+4,20,1,9,'#b2bfcc');}
+ R(x,0,29,SW,1,'#1f242c');
+ R(x,0,30,SW,11,'#1f242c');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%2===0?'CESENA':'MANUZZI',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#151920');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#090c11');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#e08a2a');R(x,0,42,SW,1,'#f2f2f2');
+ // graderío blanco, negro y gris
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#343941':k===1?'#3c414a':'#454a55',arr=[cA,'#f2f2f2',cA,'#c9ccd0'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9dee6');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5b6068');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#30343b');R(x,X-1,y,1,8,'#d8dee6');R(x,X+4,y,1,8,'#d8dee6');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,40,bw,12,'#1f242c');
+  R(x,b0,40,bw,1,'#e08a2a');R(x,b0,51,bw,1,'#e08a2a');
+  R(x,b0,40,1,12,'#e08a2a');R(x,b1-1,40,1,12,'#e08a2a');
+  for(let X=b0+6;X<b1-2;X+=12)R(x,X,43,6,6,'#30343b');
+  R(x,b0+4,42,bw-8,8,'#1f242c');
+  txt(x,'CESENA',b0+Math.round((bw-tw('CESENA',2))/2),41,'#ffffff',2,'#090c11');
+ }
+ // fachada naranja
+ R(x,0,66,SW,1,'#e08a2a');R(x,0,67,SW,2,'#1f242c');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f4');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#e08a2a');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f4');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialCesena(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,orange='#e08a2a';
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad al fondo
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // árboles
+ for(let k=0;k<120;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-114,cy-67,228,134,'rgba(0,0,0,.20)');
+ R(x,cx-112,cy-66,224,132,'#b8b6af');
+ R(x,cx-110,cy-63,220,126,'#d6d4cd');
+ R(x,cx-104,cy-58,208,116,'#f0eeea');
+ R(x,cx-100,cy-55,200,110,'#d8d5ce');
+ // graderío blanco y negro
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#8f98a4');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#e9ecef');R(x,sx+4,yy+2,36,1,'#353a42');}
+  R(x,sx+2,cy-48,40,2,'#1f242c');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca con CESENA y fachada naranja con MANUZZI
+ R(x,cx-72,cy-53,144,15,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#e1e6eb');
+ R(x,cx-72,cy-53,144,1,'#1f242c');R(x,cx-72,cy-38,144,1,'#1f242c');
+ txt(x,'CESENA',Math.round(cx-tw('CESENA',2)/2),cy-51,'#1f242c',2,'#ffffff');
+ R(x,cx-72,cy+37,144,14,orange);
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy+39,7,8,'#c97a1e');
+ R(x,cx-72,cy+37,144,2,'#1f242c');
+ txt(x,'MANUZZI',Math.round(cx-tw('MANUZZI',2)/2),cy+40,'#ffffff',2,'#7a3e08');
+ // torres de luz
+ for(const [tx,ty] of [[cx-94,cy-50],[cx+94,cy-50],[cx-94,cy+50],[cx+94,cy+50]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ // detalles periféricos
+ for(let k=0;k<16;k++){
+  const bx=8+r()*(AW-40),by=4+r()*(AH-120);
+  if(bx>160&&bx<400&&by>70&&by<200)continue;
+  R(x,bx,by,9+r()*6,14+r()*8,mix(roofs[k%roofs.length],'#000000',.12));
+  for(let wy=by+2;wy<by+10;wy+=4)R(x,bx+2,wy,5,1,night?'#ffd98a':'#e8d6b8');
+ }
+ aerC=c;
+}
+/* Sampdoria · Stadio Luigi Ferraris */
+function buildStandSampdoria(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const blue='#1b55a8',red='#c8102e',cA=mix(blue,'#000000',.36),cC='#303846';
+ // cubierta blanca con celosía y dos torres naranjas
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef2f5');
+ for(let X=0;X<SW;X+=28){line(x,X,20,X+14,29,'#b8c5d3');line(x,X+14,29,X+28,20,'#b8c5d3');}
+ R(x,0,29,SW,1,'#1b55a8');
+ R(x,0,30,SW,11,'#122b52');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%2===0?'SAMPDORIA':'CALCIO',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#0d2142');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#071529');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#0a1d39');R(x,0,42,SW,1,'#f2f2f2');
+ const tower=(x0)=>{
+  R(x,x0-4,2,8,40,'#d9782e');R(x,x0-4,2,1,40,'#f0a050');R(x,x0+3,2,1,40,'#a8511d');
+  for(let yy=8;yy<42;yy+=7)R(x,x0-4,yy,8,2,'#f0b060');
+  line(x,x0-4,4,x0-18,12,'#eef2f6');line(x,x0+4,4,x0+18,12,'#eef2f6');line(x,x0-4,12,x0-18,20,'#eef2f6');line(x,x0+4,12,x0+18,20,'#eef2f6');
+  R(x,x0-10,0,20,4,'#e4e8ed');for(let i=0;i<5;i++)R(x,x0-8+i*4,1,3,2,'#fff8d8');
+ };
+ tower(lx(MASTS[1]));tower(lx(MASTS[2]));
+ // graderío azul, blanco y rojo
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#1e2c43':k===1?'#24364f':'#2b405d',arr=[cA,'#ffffff',cA,red];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#dbe3ec');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#596a84');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2b3d59');R(x,X-1,y,1,8,'#d6e0ea');R(x,X+4,y,1,8,'#d6e0ea');}
+ }
+ // pancarta ancha azul, blanca y roja
+ {
+  const b0=lx(662),b1=lx(928),bw=b1-b0;
+  R(x,b0,39,bw,14,'#1b55a8');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#c8102e');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#c8102e');
+  R(x,b0+4,41,bw-8,10,'#1b55a8');
+  txt(x,'SAMPDORIA CALCIO',b0+Math.round((bw-tw('SAMPDORIA CALCIO',2))/2),40,'#ffffff',2,'#0b2142');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#1b55a8');
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f0f4f8');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dee7');
+ R(x,t0-1,52,t1+2,2,'#c8102e');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f0f4f8');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b6c7');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialSampdoria(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,blue='#1b55a8',orange='#d9782e',red='#c8102e';
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad y colinas
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<120;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-114,cy-67,228,134,'rgba(0,0,0,.20)');
+ R(x,cx-112,cy-66,224,132,'#b9b6ae');
+ R(x,cx-110,cy-63,220,126,'#d6d3cb');
+ R(x,cx-104,cy-58,208,116,'#f0eee9');
+ R(x,cx-100,cy-55,200,110,'#d8d5ce');
+ // gradas azules
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#1c4f96');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#e7ecf3');R(x,sx+4,yy+2,36,1,blue);}
+  R(x,sx+2,cy-48,40,2,'#f2c200');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca con celosía
+ R(x,cx-72,cy-53,144,15,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18){line(x,X,cy-51,X+9,cy-40,'#b8c5d3');line(x,X+9,cy-40,X+18,cy-51,'#b8c5d3');}
+ R(x,cx-72,cy-53,144,2,'#1b55a8');R(x,cx-72,cy-39,144,1,'#c8102e');
+ txt(x,'SAMPDORIA',Math.round(cx-tw('SAMPDORIA',2)/2),cy-51,'#16458a',2,'#ffffff');
+ R(x,cx-72,cy+37,144,14,'#f5f6f8');
+ for(let X=cx-70;X<cx+70;X+=18){line(x,X,cy+39,X+9,cy+50,'#b8c5d3');line(x,X+9,cy+50,X+18,cy+39,'#b8c5d3');}
+ R(x,cx-72,cy+37,144,2,'#c8102e');
+ txt(x,'CALCIO',Math.round(cx-tw('CALCIO',2)/2),cy+40,'#16458a',2,'#ffffff');
+ // torres naranjas
+ for(const tx of [cx-78,cx+78]){
+  R(x,tx-4,cy-64,8,20,orange);R(x,tx-4,cy-64,1,20,'#f0a050');R(x,tx+3,cy-64,1,20,'#a8511d');
+  R(x,tx-10,cy-68,20,4,'#e4e8ed');for(let i=0;i<5;i++)R(x,tx-8+i*4,cy-67,3,2,'#fff8d8');
+ }
+ // torres de luz
+ for(const [tx,ty] of [[cx-94,cy+50],[cx+94,cy+50]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Benevento · Stadio Ciro Vigorito */
+function buildStandBenevento(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const yel=C.home.c1,red=C.home.c2,cA=mix(red,'#000000',.34),cC='#3a3b42';
+ // torres de luz sobre una grada abierta
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#5a1e1e');R(x,px-8,2,17,1,'#8a3029');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ R(x,0,42,SW,1,'#d7dce4');
+ // pancarta principal
+ {
+  const b0=lx(694),b1=lx(882),bw=b1-b0;
+  R(x,b0,39,bw,14,'#c8102e');
+  R(x,b0,39,bw,1,'#f2c200');R(x,b0,52,bw,1,'#f2c200');
+  R(x,b0,39,1,14,'#f2c200');R(x,b1-1,39,1,14,'#f2c200');
+  R(x,b0+4,41,bw-8,10,'#c8102e');
+  txt(x,'BENEVENTO',b0+Math.round((bw-tw('BENEVENTO',2))/2),40,'#f2c200',2,'#5a1018');
+ }
+ // graderío amarillo y rojo
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#3b2d31':k===1?'#433337':'#4b393d',arr=[cA,yel,cA,'#f2f2f2'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#e6d5b5');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5a4a46');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2e2225');R(x,X-1,y,1,8,'#f0e2c2');R(x,X+4,y,1,8,'#f0e2c2');}
+ }
+ // frente rojo y amarillo
+ R(x,0,66,SW,1,'#f2c200');R(x,0,67,SW,2,'#c8102e');
+ // banderines delante, a los lados del túnel
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(958);
+  R(x,a0,64,a1-a0,6,'#c8102e');R(x,b0,64,b1-b0,6,'#c8102e');
+  R(x,a0,64,a1-a0,1,'#f2c200');R(x,b0,64,b1-b0,1,'#f2c200');
+  R(x,a0,69,a1-a0,1,'#f2c200');R(x,b0,69,b1-b0,1,'#f2c200');
+  txt(x,'BENEVENTO',a0+Math.round((a1-a0-tw('BENEVENTO',1))/2),65,'#f2c200',1,'#5a1018');
+  txt(x,'A MODO NOSTRO',b0+Math.round((b1-b0-tw('A MODO NOSTRO',1))/2),65,'#f2c200',1,'#5a1018');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#e4d8bd');
+ R(x,t0-1,52,t1+2,2,'#c8102e');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#c9b69a');R(x,d0-2,54,dw+4,1,'#eadcc0');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialBenevento(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,yel=C.home.c1,red=C.home.c2;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad al fondo
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<70;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // árboles y luces
+ for(let k=0;k<120;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<70;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio abierto
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#8f8e86');
+ R(x,cx-102,cy-58,204,116,'#b9b6aa');
+ // graderíos amarillos y rojos
+ const checker=(x0,y0,w,h)=>{for(let yy=y0;yy<y0+h;yy+=4)for(let X=x0;X<x0+w;X+=6){const off=(((X-x0)/6|0)+((yy-y0)/4|0))%2;R(x,X,yy,5,3,off?yel:red);}};
+ checker(cx-98,cy-56,196,18);
+ checker(cx-98,cy+38,196,18);
+ checker(cx-102,cy-38,46,76);
+ checker(cx+56,cy-38,46,76);
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // rótulos
+ R(x,cx-48,cy-56,96,14,'#c8102e');
+ R(x,cx-48,cy-56,96,1,'#f2c200');R(x,cx-48,cy-43,96,1,'#f2c200');
+ txt(x,'BENEVENTO',Math.round(cx-tw('BENEVENTO',2)/2),cy-54,'#f2c200',2,'#5a1018');
+ R(x,cx-32,cy+42,64,12,'#c8102e');
+ R(x,cx-32,cy+42,64,1,'#f2c200');R(x,cx-32,cy+53,64,1,'#f2c200');
+ txt(x,'1929',Math.round(cx-tw('1929',2)/2),cy+44,'#f2c200',2,'#5a1018');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Pisa · Arena Garibaldi - Romeo Anconetani */
+function buildStandPisa(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const blue='#14264f',cA='#24365b',cC='#2f333b';
+ // torres de luz sobre una grada abierta
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#1a2a4a');R(x,px-8,2,17,1,'#30466f');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ R(x,0,42,SW,1,'#cfd7e3');
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#14264f');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#111114');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#111114');
+  R(x,b0+4,41,bw-8,10,'#14264f');
+  txt(x,'PISA SC',b0+Math.round((bw-tw('PISA SC',2))/2),40,'#ffffff',2,'#081225');
+ }
+ // graderío azul, negro y blanco
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#242a35':k===1?'#2b323e':'#333a47',arr=[cA,'#ffffff',cA,'#111114'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d8dfe8');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#566172');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2c3440');R(x,X-1,y,1,8,'#d4dce7');R(x,X+4,y,1,8,'#d4dce7');}
+ }
+ // frente azul y blanco
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#14264f');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#14264f');R(x,b0,64,b1-b0,6,'#14264f');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#ffffff');R(x,b0,69,b1-b0,1,'#ffffff');
+  txt(x,'PISA',a0+Math.round((a1-a0-tw('PISA',1))/2),65,'#ffffff',1,'#081225');
+  txt(x,'1909',b0+Math.round((b1-b0-tw('1909',1))/2),65,'#ffffff',1,'#081225');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#14264f');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialPisa(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,blue='#14264f';
+ R(x,0,0,AW,AH,'#8c887d');
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=4;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ // Torre de Pisa y Duomo en la ciudad
+ {
+  const tx=206,top=57,base=82;
+  for(let y=top;y<base;y+=2){const lean=Math.round((base-y)*0.30);R(x,tx+lean,y,6,2,'#e7dfcc');R(x,tx+lean+1,y,1,2,'#f8f4e8');R(x,tx+lean+5,y,1,2,'#c9bfa8');R(x,tx+lean+2,y+1,1,1,'#9a8f7a');}
+  R(x,tx+Math.round((base-top)*0.3)-1,top-3,10,3,'#d9cfb8');
+  R(x,250,66,32,16,'#dcd5c6');R(x,254,60,5,16,'#a99c86');R(x,260,58,5,18,'#a99c86');ell(x,272,60,9,9,'#c7c2b5');R(x,272,50,2,11,'#b5ae9e');
+ }
+ // árboles y luces
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=52+r()*(AH-52);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ if(night){
+  for(let by=4;by<AH;by+=48)for(let X=4;X<AW;X+=17)R(x,X,by+40,2,1,'#ffd47a');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio abierto
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#8f8e86');
+ R(x,cx-102,cy-58,204,116,'#b7b8b3');
+ const checker=(x0,y0,w,h)=>{for(let yy=y0;yy<y0+h;yy+=4)for(let X=x0;X<x0+w;X+=6){const off=(((X-x0)/6|0)+((yy-y0)/4|0))%2;R(x,X,yy,5,3,off?'#e8ecf2':blue);}};
+ checker(cx-98,cy-56,196,18);
+ checker(cx-98,cy+38,196,18);
+ checker(cx-102,cy-38,46,76);
+ checker(cx+56,cy-38,46,76);
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // rótulos
+ R(x,cx-48,cy-56,96,14,'#14264f');
+ R(x,cx-48,cy-56,96,1,'#ffffff');R(x,cx-48,cy-43,96,1,'#111114');
+ txt(x,'PISA SC',Math.round(cx-tw('PISA SC',2)/2),cy-54,'#ffffff',2,'#081225');
+ R(x,cx-32,cy+42,64,12,'#14264f');
+ R(x,cx-32,cy+42,64,1,'#ffffff');R(x,cx-32,cy+53,64,1,'#111114');
+ txt(x,'1909',Math.round(cx-tw('1909',2)/2),cy+44,'#ffffff',2,'#081225');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* FC Südtirol · Stadio Marco Druso */
+function buildStandSuedtirol(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const red='#d5202f',cA=mix(red,'#000000',.34),cC='#343a44';
+ // torres de luz sobre una grada abierta
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#4a1a20');R(x,px-8,2,17,1,'#7d3038');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ R(x,0,42,SW,1,'#d7dce4');
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#d5202f');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#111111');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#111111');
+  R(x,b0+4,41,bw-8,10,'#d5202f');
+  txt(x,'SUDTIROL',b0+Math.round((bw-tw('SUDTIROL',2))/2),40,'#ffffff',2,'#6d1118');
+ }
+ // graderío rojo, blanco y gris
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#37383f':k===1?'#3f4048':'#474850',arr=[cA,'#f2f2f2',cA,'#b9bcc2'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9dee6');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#59606b');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2f3338');R(x,X-1,y,1,8,'#d8dee6');R(x,X+4,y,1,8,'#d8dee6');}
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#d5202f');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#d5202f');R(x,b0,64,b1-b0,6,'#d5202f');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#ffffff');R(x,b0,69,b1-b0,1,'#ffffff');
+  txt(x,'FC',a0+Math.round((a1-a0-tw('FC',1))/2),65,'#ffffff',1,'#6d1118');
+  txt(x,'DRUSO',b0+Math.round((b1-b0-tw('DRUSO',1))/2),65,'#ffffff',1,'#6d1118');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#d5202f');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialSuedtirol(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,red='#d5202f';
+ R(x,0,0,AW,AH,'#6b8a5b');
+ // montañas
+ for(let X=-40;X<720;X+=90){
+  const h=28+(r()*18|0);
+  tri(x,X,80,48,h,'#87958f');tri(x,X-4,80,31,h*0.72,'#a3ada8');R(x,X-3,80-h+2,6,3,'#edf1f1');
+ }
+ // río y ciudad
+ R(x,8,60,38,240,'#4f8fae');for(let yy=64;yy<300;yy+=18)R(x,12+((yy/18)%3)*6,yy,20,2,'rgba(220,240,250,.18)');
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=52;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<80;k++){
+  const tx=r()*AW,ty=80+r()*(AH-80);
+  if(tx>170&&tx<390&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // aparcamiento
+ R(x,390,92,31,84,'#817d73');R(x,390,92,31,2,'#a7a297');
+ for(let py=98;py<170;py+=8)for(let px=393;px<418;px+=7){if(r()<.85)R(x,px,py,5,3,r()<.35?'#e8e5dd':r()<.5?'#c9493b':r()<.5?'#3d5b88':'#cfcfcf');}
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#9a9c9c');
+ R(x,cx-102,cy-58,204,116,'#bdbfbb');
+ // fondo abierto
+ R(x,cx-100,cy+36,200,18,'#c4c6c2');
+ for(let X=cx-96;X<cx+96;X+=8){R(x,X,cy+40,5,8,red);R(x,X+5,cy+40,2,8,'#ffffff');}
+ // gradas laterales
+ for(let X=cx-100;X<cx-56;X+=6)for(let yy=cy-38;yy<cy+38;yy+=4){const off=((X/6|0)+(yy/4|0))%2;R(x,X,yy,5,3,off?red:'#ffffff');}
+ for(let X=cx+56;X<cx+100;X+=6)for(let yy=cy-38;yy<cy+38;yy+=4){const off=((X/6|0)+(yy/4|0))%2;R(x,X,yy,5,3,off?'#ffffff':red);}
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // tribuna cubierta gris con FC SUDTIROL
+ R(x,cx-72,cy-53,144,15,'#8f979f');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#a8b0b7');
+ R(x,cx-72,cy-53,144,2,'#5f666d');R(x,cx-72,cy-39,144,1,'#d5202f');
+ txt(x,'FC SUDTIROL',Math.round(cx-tw('FC SUDTIROL',2)/2),cy-51,'#ffffff',2,'#5f666d');
+ // rótulo DRUSO en la grada abierta
+ R(x,cx-38,cy+42,76,11,'#d5202f');
+ R(x,cx-38,cy+42,76,1,'#ffffff');R(x,cx-38,cy+52,76,1,'#ffffff');
+ txt(x,'DRUSO',Math.round(cx-tw('DRUSO',2)/2),cy+43,'#ffffff',2,'#6d1118');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Carrarese · Stadio dei Marmi */
+function buildStandCarrarese(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const blue=C.home.c1,yel=C.home.c2,cA=mix(blue,'#000000',.34),cC='#303846';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#33465c');R(x,px-8,2,17,1,'#5a7a9a');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con nervios y focos
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#f1f5f9');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#c5d1dd');R(x,X+4,20,1,9,'#b4c3d2');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#3b9ad9');
+ R(x,0,30,SW,11,'#2b6f9e');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1908':k%3===0?'CARRARESE':'MARMI',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#204f75');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#0b2a42');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#d6e4ef');R(x,0,42,SW,1,'#ffffff');
+ // graderío azul, amarillo y blanco
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#26374a':k===1?'#2e4258':'#364c65',arr=[cA,yel,cA,'#dce7f0'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#dbe6f1');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5b7188');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2c3e52');R(x,X-1,y,1,8,'#d8e4ef');R(x,X+4,y,1,8,'#d8e4ef');}
+ }
+ // pancarta central
+ {
+  const b0=lx(694),b1=lx(882),bw=b1-b0;
+  R(x,b0,39,bw,14,'#3b9ad9');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#f2d13a');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#f2d13a');
+  R(x,b0+4,41,bw-8,10,'#3b9ad9');
+  txt(x,'CARRARESE',b0+Math.round((bw-tw('CARRARESE',2))/2),40,'#ffffff',2,'#1b4c72');
+ }
+ // frente de mármol y azul
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#3b9ad9');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#f2d13a');R(x,b0,64,b1-b0,6,'#f2d13a');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#3b9ad9');R(x,b0,69,b1-b0,1,'#3b9ad9');
+  txt(x,'MARMI',a0+Math.round((a1-a0-tw('MARMI',1))/2),65,'#204f75',1,'#ffffff');
+  txt(x,'1908',b0+Math.round((b1-b0-tw('1908',1))/2),65,'#204f75',1,'#ffffff');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#3b9ad9');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialCarrarese(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,blue=C.home.c1,yel=C.home.c2;
+ R(x,0,0,AW,AH,'#6b8a5b');
+ // montañas de mármol
+ for(let X=-40;X<720;X+=90){const h=28+(r()*18|0);tri(x,X,80,48,h,'#c8cdca');tri(x,X-4,80,31,h*0.72,'#e1e5e2');R(x,X-3,80-h+2,6,3,'#ffffff');}
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // estadio ovalado de mármol
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-110,cy-66,220,132,'rgba(0,0,0,.20)');
+ ell(x,cx,cy,110,64,'#f2f4f3');
+ ell(x,cx,cy,104,59,'#e4e8e7');
+ // graderío azul
+ ell(x,cx,cy,101,57,'#2b6790');
+ for(let a=0;a<Math.PI*2;a+=Math.PI/30)line(x,cx+Math.cos(a)*68,cy+Math.sin(a)*39,cx+Math.cos(a)*100,cy+Math.sin(a)*56,'#f2d13a');
+ // pista azul
+ ell(x,cx,cy,66,38,'#3f7fb4');
+ ering(x,cx,cy,63,36,'rgba(255,255,255,.35)');
+ ering(x,cx,cy,60,34,'rgba(255,255,255,.3)');
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca principal
+ R(x,cx-74,cy-56,148,16,'#f7f9fb');
+ for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e8ee');
+ R(x,cx-74,cy-56,148,2,'#3b9ad9');R(x,cx-74,cy-41,148,1,'#f2d13a');
+ txt(x,'CARRARESE',Math.round(cx-tw('CARRARESE',2)/2),cy-54,'#2b6f9e',2,'#ffffff');
+ R(x,cx-34,cy+40,68,12,'#3b9ad9');
+ R(x,cx-34,cy+40,68,1,'#f2d13a');R(x,cx-34,cy+51,68,1,'#ffffff');
+ txt(x,'MARMI',Math.round(cx-tw('MARMI',2)/2),cy+42,'#ffffff',2,'#1b4c72');
+ // estatuas de mármol
+ for(let a=0;a<Math.PI*2;a+=Math.PI/18){const px=cx+Math.cos(a)*108,py=cy+Math.sin(a)*62;R(x,px-1,py-2,3,5,'#ffffff');R(x,px-1,py-2,3,1,'#d9e2e8');}
+ // torres de luz
+ for(const [tx,ty] of [[cx-104,cy-55],[cx+104,cy-55],[cx-104,cy+55],[cx+104,cy+55]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Avellino · Stadio Partenio - Adriano Lombardi */
+function buildStandAvellino(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const green='#0b7a45',cA=mix(green,'#000000',.34),cC='#2e3b34';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#163d2a');R(x,px-8,2,17,1,'#2b6b4a');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta verde con nervios blancos y focos
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#2f8f58');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#eef5ef');R(x,X+4,20,1,9,'#77b48e');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#0b7a45');
+ R(x,0,30,SW,11,'#145c37');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'LOMBARDI':k%3===0?'AVELLINO':'PARTENIO',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#0a4229');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#042515');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#082b1b');R(x,0,42,SW,1,'#f2f7f2');
+ // graderío verde y blanco
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#243126':k===1?'#2b3a2e':'#334536',arr=[cA,'#ffffff',cA,'#b9cdbd'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d9e7da');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#58705e');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2c3c30');R(x,X-1,y,1,8,'#d8e7da');R(x,X+4,y,1,8,'#d8e7da');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#0b7a45');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#f2f7f2');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#f2f7f2');
+  R(x,b0+4,41,bw-8,10,'#0b7a45');
+  txt(x,'AVELLINO',b0+Math.round((bw-tw('AVELLINO',2))/2),40,'#ffffff',2,'#05331d');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#0b7a45');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#0b7a45');R(x,b0,64,b1-b0,6,'#0b7a45');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#ffffff');R(x,b0,69,b1-b0,1,'#ffffff');
+  txt(x,'PARTENIO',a0+Math.round((a1-a0-tw('PARTENIO',1))/2),65,'#ffffff',1,'#05331d');
+  txt(x,'1912',b0+Math.round((b1-b0-tw('1912',1))/2),65,'#ffffff',1,'#05331d');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#0b7a45');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialAvellino(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,green=C.home.c1;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // montañas verdes
+ for(let X=-40;X<720;X+=90){const h=28+(r()*18|0);tri(x,X,80,48,h,'#58745a');tri(x,X-4,80,31,h*0.72,'#78936f');R(x,X-3,80-h+2,6,3,'#a9b89c');}
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // estadio ovalado
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-110,cy-66,220,132,'rgba(0,0,0,.20)');
+ ell(x,cx,cy,110,64,'#d9ddd8');
+ ell(x,cx,cy,104,59,'#bfc7bf');
+ // anillo de cubierta verde con nervios
+ ell(x,cx,cy,102,58,'#2f8f58');
+ ell(x,cx,cy,86,49,'#bfc7bf');
+ for(let a=0;a<Math.PI*2;a+=Math.PI/40)line(x,cx+Math.cos(a)*87,cy+Math.sin(a)*50,cx+Math.cos(a)*102,cy+Math.sin(a)*58,'#eef5ef');
+ // abertura interior
+ ell(x,cx,cy,83,47,'#2e3b34');
+ // graderío verde
+ ell(x,cx,cy,81,45,'#0b7a45');
+ for(let a=0;a<Math.PI*2;a+=Math.PI/28)line(x,cx+Math.cos(a)*68,cy+Math.sin(a)*39,cx+Math.cos(a)*80,cy+Math.sin(a)*44,'#f2f2f2');
+ // pista atlética
+ ell(x,cx,cy,66,38,'#3f4f63');
+ ering(x,cx,cy,63,36,'rgba(255,255,255,.35)');
+ ering(x,cx,cy,60,34,'rgba(255,255,255,.3)');
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // rótulo superior
+ R(x,cx-48,cy-59,96,12,'#0b7a45');
+ R(x,cx-48,cy-59,96,1,'#ffffff');R(x,cx-48,cy-48,96,1,'#f2f2f2');
+ txt(x,'AVELLINO',Math.round(cx-tw('AVELLINO',2)/2),cy-58,'#ffffff',2,'#05331d');
+ // torres de luz
+ for(const [tx,ty] of [[cx-104,cy-55],[cx+104,cy-55],[cx-104,cy+55],[cx+104,cy+55]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Ascoli · Stadio Cino e Lillo Del Duca */
+function buildStandAscoli(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const black='#17181c',cA='#262a30',cC='#3a3f46';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#25282e');R(x,px-8,2,17,1,'#4b505a');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con nervios negros y focos
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#f4f5f6');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#23262c');R(x,X+4,20,1,9,'#c7ccd3');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#17181c');
+ R(x,0,30,SW,11,'#1f2329');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1898':k%3===0?'ASCOLI':'DEL DUCA',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#111317');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#050608');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#0d0f12');R(x,0,42,SW,1,'#f4f6f8');
+ // graderío blanco, negro y gris
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#2d3137':k===1?'#343940':'#3c414a',arr=[cA,'#ffffff',cA,'#b9bfc7'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#d8dde4');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#59606b');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2f3338');R(x,X-1,y,1,8,'#d8dee6');R(x,X+4,y,1,8,'#d8dee6');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#17181c');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#ffffff');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#ffffff');
+  R(x,b0+4,41,bw-8,10,'#17181c');
+  txt(x,'ASCOLI',b0+Math.round((bw-tw('ASCOLI',2))/2),40,'#ffffff',2,'#050608');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#17181c');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#17181c');R(x,b0,64,b1-b0,6,'#17181c');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#ffffff');R(x,b0,69,b1-b0,1,'#ffffff');
+  txt(x,'DEL DUCA',a0+Math.round((a1-a0-tw('DEL DUCA',1))/2),65,'#ffffff',1,'#050608');
+  txt(x,'1898',b0+Math.round((b1-b0-tw('1898',1))/2),65,'#ffffff',1,'#050608');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#17181c');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialAscoli(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // colinas y ciudad
+ for(let X=-40;X<720;X+=90){const h=26+(r()*18|0);tri(x,X,80,48,h,'#58745a');tri(x,X-4,80,31,h*0.72,'#78936f');R(x,X-3,80-h+2,6,3,'#a9b89c');}
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#9a9c9c');
+ R(x,cx-102,cy-58,204,116,'#c1c3bf');
+ // gradas blanco y negro
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#8f98a4');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#e9ecef');R(x,sx+4,yy+2,36,1,'#22262c');}
+  R(x,sx+2,cy-48,40,2,'#17181c');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca principal
+ R(x,cx-74,cy-56,148,16,'#f7f8f9');
+ for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e5ea');
+ R(x,cx-74,cy-56,148,2,'#17181c');R(x,cx-74,cy-41,148,1,'#ffffff');
+ txt(x,'ASCOLI',Math.round(cx-tw('ASCOLI',2)/2),cy-54,'#17181c',2,'#ffffff');
+ R(x,cx-38,cy+40,76,12,'#17181c');
+ R(x,cx-38,cy+40,76,1,'#ffffff');R(x,cx-38,cy+51,76,1,'#ffffff');
+ txt(x,'DEL DUCA',Math.round(cx-tw('DEL DUCA',2)/2),cy+42,'#ffffff',2,'#050608');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Mantova · Stadio Danilo Martelli */
+function buildStandMantova(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const red=C.home.c1,cA=mix(red,'#000000',.34),cC='#343a44';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#4a1a1e');R(x,px-8,2,17,1,'#7d2f35');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca y gris con nervios
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#eef1f4');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#b8c0c9');R(x,X+4,20,1,9,'#a6b1bd');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#c4142f');
+ R(x,0,30,SW,11,'#8f1a27');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1911':k%3===0?'MANTOVA':'MARTELLI',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#6e111d');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#3c070e');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#4a0c14');R(x,0,42,SW,1,'#f4f4f4');
+ // graderío rojo y blanco
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#3a2c30':k===1?'#423236':'#4a383c',arr=[cA,'#ffffff',cA,'#f2d13a'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#e3d6d8');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5c4a50');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2e2226');R(x,X-1,y,1,8,'#e6d8da');R(x,X+4,y,1,8,'#e6d8da');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#c4142f');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#f4f4f4');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#f4f4f4');
+  R(x,b0+4,41,bw-8,10,'#c4142f');
+  txt(x,'MANTOVA',b0+Math.round((bw-tw('MANTOVA',2))/2),40,'#ffffff',2,'#5a0b14');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#c4142f');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#c4142f');R(x,b0,64,b1-b0,6,'#c4142f');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#ffffff');R(x,b0,69,b1-b0,1,'#ffffff');
+  txt(x,'MARTELLI',a0+Math.round((a1-a0-tw('MARTELLI',1))/2),65,'#ffffff',1,'#5a0b14');
+  txt(x,'1911',b0+Math.round((b1-b0-tw('1911',1))/2),65,'#ffffff',1,'#5a0b14');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#c4142f');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialMantova(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,red=C.home.c1;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad plana
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#9a9c9c');
+ R(x,cx-102,cy-58,204,116,'#c4c2bb');
+ // gradas rojo y blanco
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#a33d45');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#f0f2f4');R(x,sx+4,yy+2,36,1,red);}
+  R(x,sx+2,cy-48,40,2,'#c4142f');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca y gris principal
+ R(x,cx-72,cy-53,144,15,'#eef2f5');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#d6dde5');
+ R(x,cx-72,cy-53,144,2,'#c4142f');R(x,cx-72,cy-39,144,1,'#ffffff');
+ txt(x,'MANTOVA',Math.round(cx-tw('MANTOVA',2)/2),cy-51,'#c4142f',2,'#ffffff');
+ R(x,cx-38,cy+40,76,12,'#c4142f');
+ R(x,cx-38,cy+40,76,1,'#ffffff');R(x,cx-38,cy+51,76,1,'#ffffff');
+ txt(x,'MARTELLI',Math.round(cx-tw('MARTELLI',2)/2),cy+42,'#ffffff',2,'#5a0b14');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Modena · Stadio Alberto Braglia */
+function buildStandModena(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const yel=C.home.c1,blue=C.home.c2,cA=mix(blue,'#000000',.34),cC='#303846';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#2b314e');R(x,px-8,2,17,1,'#515a82');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta amarilla con nervios azules
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#f2c200');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#2c4d86');R(x,X+4,20,1,9,'#d9ab00');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#d9ab00');
+ R(x,0,30,SW,11,'#123a7a');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1912':k%3===0?'MODENA':'BRAGLIA',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#0e2a59');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#081b3b');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#081b3b');R(x,0,42,SW,1,'#f2f4f7');
+ // graderío amarillo y azul
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#24314b':k===1?'#2b3a58':'#324466',arr=[cA,yel,cA,'#f2f2f2'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#dbe3ef');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#596a84');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2b3d59');R(x,X-1,y,1,8,'#d6e0ea');R(x,X+4,y,1,8,'#d6e0ea');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#f2c200');
+  R(x,b0,39,bw,1,'#123a7a');R(x,b0,52,bw,1,'#123a7a');
+  R(x,b0,39,1,14,'#123a7a');R(x,b1-1,39,1,14,'#123a7a');
+  R(x,b0+4,41,bw-8,10,'#f2c200');
+  txt(x,'MODENA',b0+Math.round((bw-tw('MODENA',2))/2),40,'#123a7a',2,'#f2c200');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#123a7a');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#123a7a');R(x,b0,64,b1-b0,6,'#123a7a');
+  R(x,a0,64,a1-a0,1,'#f2c200');R(x,b0,64,b1-b0,1,'#f2c200');
+  R(x,a0,69,a1-a0,1,'#f2c200');R(x,b0,69,b1-b0,1,'#f2c200');
+  txt(x,'BRAGLIA',a0+Math.round((a1-a0-tw('BRAGLIA',1))/2),65,'#ffffff',1,'#081b3b');
+  txt(x,'1912',b0+Math.round((b1-b0-tw('1912',1))/2),65,'#ffffff',1,'#081b3b');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#f2c200');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialModena(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,yel=C.home.c1,blue=C.home.c2;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-108,cy-64,216,128,'rgba(0,0,0,.20)');
+ R(x,cx-106,cy-62,212,124,'#9a9c9c');
+ R(x,cx-102,cy-58,204,116,'#c4c2bb');
+ // gradas amarillo y azul
+ for(const sx of [cx-99,cx+55]){
+  R(x,sx,cy-48,44,96,'#7f8a9e');
+  for(let yy=cy-45;yy<cy+46;yy+=6){R(x,sx+2,yy,40,2,'#f2c200');R(x,sx+4,yy+2,36,1,blue);}
+  R(x,sx+2,cy-48,40,2,'#f2c200');R(x,sx+2,cy+45,40,1,'#5b626c');
+ }
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta amarilla principal
+ R(x,cx-72,cy-53,144,15,'#f2c200');
+ for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#d9ab00');
+ R(x,cx-72,cy-53,144,2,'#123a7a');R(x,cx-72,cy-39,144,1,'#ffffff');
+ txt(x,'MODENA',Math.round(cx-tw('MODENA',2)/2),cy-51,'#123a7a',2,'#f2c200');
+ R(x,cx-38,cy+40,76,12,'#123a7a');
+ R(x,cx-38,cy+40,76,1,'#f2c200');R(x,cx-38,cy+51,76,1,'#f2c200');
+ txt(x,'BRAGLIA',Math.round(cx-tw('BRAGLIA',2)/2),cy+42,'#ffffff',2,'#081b3b');
+ // torres de luz
+ for(const [tx,ty] of [[cx-98,cy-54],[cx+98,cy-54],[cx-98,cy+54],[cx+98,cy+54]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
+/* Palermo · Stadio Renzo Barbera */
+function buildStandPalermo(C){
+ const SW=Math.ceil(TEXW*ZS)+8,[c,x]=mk(SW,82);
+ const lx=wx=>Math.round((wx+TOFF)*ZS);
+ const pink=C.home.c1,black=C.home.c2,cA=mix(black,'#ffffff',.12),cC='#303846';
+ // torres de luz
+ for(const mx of MASTS){
+  const px=lx(mx);
+  R(x,px-1,4,3,39,'#e5e8ec');R(x,px,4,1,39,'#ffffff');R(x,px+2,4,1,39,'#96a3b1');
+  for(let yy=8;yy<43;yy+=6)R(x,px-4,yy,9,1,'#b7c1cb');
+  R(x,px-9,1,19,6,'#22262d');R(x,px-8,2,17,1,'#49505a');
+  for(let i=0;i<5;i++)R(x,px-8+i*4,3,3,3,'#fff8d8');
+ }
+ // cubierta blanca con nervios azules y focos
+ R(x,0,19,SW,1,'#ffffff');R(x,0,20,SW,9,'#f1f5f9');
+ for(let X=0;X<SW;X+=22){R(x,X,20,2,9,'#c5d1dd');R(x,X+4,20,1,9,'#b4c3d2');}
+ for(let X=8;X<SW;X+=18){R(x,X,28,5,2,'#fffbe4');R(x,X+1,27,3,1,'#ffffff');}
+ R(x,0,29,SW,1,'#2f80c2');
+ R(x,0,30,SW,11,'#205f95');
+ let X0=22,k=0;
+ while(X0<SW){
+  const word=k%3===2?'1900':k%3===0?'PALERMO':'BARBERA',bw=tw(word,2)+18;
+  R(x,X0,31,bw,9,'#173f63');
+  R(x,X0,31,bw,1,'rgba(255,255,255,.35)');R(x,X0,39,bw,1,'rgba(0,0,0,.28)');
+  txt(x,word,X0+9,31,'#ffffff',2,'#0b2438');
+  X0+=bw+145;k++;
+ }
+ R(x,0,41,SW,1,'#0a1c2d');R(x,0,42,SW,1,'#f4f6f8');
+ // graderío rosa y negro
+ for(let k=0;k<3;k++){
+  const y=43+k*8,base=k===0?'#342b30':k===1?'#3c3137':'#44373e',arr=[cA,pink,cA,'#e8e8ec'];
+  R(x,0,y,SW,8,base);R(x,0,y,SW,1,'rgba(0,0,0,.35)');R(x,0,y+7,SW,1,'#e4d8de');
+  for(let X=0;X<SW;X+=5){const sc=arr[((X/60|0)+k)%4];R(x,X,y+4,4,3,sc);R(x,X,y+4,4,1,mix(sc,'#ffffff',.2));}
+  for(let X=30;X<SW;X+=60){R(x,X,y,4,8,'#5b4a56');for(let q=0;q<8;q+=3)R(x,X,y+q,4,1,'#2e232b');R(x,X-1,y,1,8,'#e8dbe2');R(x,X+4,y,1,8,'#e8dbe2');}
+ }
+ // pancarta central
+ {
+  const b0=lx(700),b1=lx(870),bw=b1-b0;
+  R(x,b0,39,bw,14,'#e58fb0');
+  R(x,b0,39,bw,1,'#ffffff');R(x,b0,52,bw,1,'#111114');
+  R(x,b0,39,1,14,'#ffffff');R(x,b1-1,39,1,14,'#111114');
+  R(x,b0+4,41,bw-8,10,'#e58fb0');
+  txt(x,'PALERMO',b0+Math.round((bw-tw('PALERMO',2))/2),40,'#111114',2,'#ffffff');
+ }
+ // frente
+ R(x,0,66,SW,1,'#ffffff');R(x,0,67,SW,2,'#e58fb0');
+ // banderines delante
+ {
+  const a0=lx(655),a1=lx(776),b0=lx(824),b1=lx(945);
+  R(x,a0,64,a1-a0,6,'#e58fb0');R(x,b0,64,b1-b0,6,'#e58fb0');
+  R(x,a0,64,a1-a0,1,'#ffffff');R(x,b0,64,b1-b0,1,'#ffffff');
+  R(x,a0,69,a1-a0,1,'#111114');R(x,b0,69,b1-b0,1,'#111114');
+  txt(x,'BARBERA',a0+Math.round((a1-a0-tw('BARBERA',1))/2),65,'#111114',1,'#ffffff');
+  txt(x,'1900',b0+Math.round((b1-b0-tw('1900',1))/2),65,'#111114',1,'#ffffff');
+ }
+ // túnel y banquillos
+ const t0=lx(CXU-22),t1=lx(CXU+22)-t0;
+ R(x,t0-1,54,t1+2,22,'#f3f3f3');R(x,t0,56,t1,20,'#06070b');R(x,t0+2,58,t1-4,18,'#0c0f17');R(x,t0,74,t1,2,'#d8dde4');
+ R(x,t0-1,52,t1+2,2,'#2f80c2');
+ [[0,CXU-250],[1,CXU+160]].forEach(([t,w0])=>{
+  const T=t?C.away:C.home,d0=lx(w0),dw=lx(w0+110)-d0;
+  R(x,d0-1,57,dw+2,19,'#f3f3f3');R(x,d0,59,dw,17,'#1a1e29');R(x,d0,59,dw,1,T.c1);
+  R(x,d0-2,54,dw+4,3,'#a9b5c4');R(x,d0-2,54,dw+4,1,'#d6e0ea');R(x,d0+1,71,dw-2,2,'#5a4630');
+ });
+ standC=c;
+}
+function buildAerialPalermo(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=AW/2,cy=135,pink=C.home.c1,black=C.home.c2;
+ R(x,0,0,AW,AH,'#5d7d51');
+ // montañas sicilianas
+ for(let X=-40;X<720;X+=90){const h=26+(r()*18|0);tri(x,X,80,48,h,'#6b7a5a');tri(x,X-4,80,31,h*0.72,'#8a9474');R(x,X-3,80-h+2,6,3,'#aab294');}
+ // ciudad
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ for(let by=60;by<AH;by+=48)for(let bx=-12;bx<AW;bx+=50){
+  const w=32+r()*7,h=29+r()*6,col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.18)');
+  R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));
+  R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.35)');
+  for(let yy=by+4;yy<by+h-2;yy+=4)R(x,bx+1,yy,w-2,1,'rgba(90,40,30,.12)');
+  if(r()<.42){R(x,bx+8,by+7,w-16,Math.max(4,h-14),'#7f9d70');R(x,bx+11,by+9,Math.max(2,w-22),Math.max(2,h-18),'#95b184');}
+  if(r()<.55)R(x,bx+3+r()*Math.max(1,w-8),by-2,2,3,'#a96b55');
+ }
+ for(let k=0;k<100;k++){
+  const tx=r()*AW,ty=60+r()*(AH-60);
+  if(tx>168&&tx<392&&ty>72&&ty<198)continue;
+  R(x,tx+1,ty+1,4,3,'rgba(0,0,0,.13)');
+  ell(x,tx,ty,3+r()*2,2+r()*1.5,r()<.5?'#4f7f4b':'#5c8b55');
+  ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
+ }
+ // pista de atletismo al fondo
+ ell(x,230,58,52,18,'#a8463a');ell(x,230,58,44,12,'#5d7d51');
+ // estadio
+ x.save();x.translate(cx,cy);x.scale(.8,.8);x.translate(-cx,-cy);
+ R(x,cx-110,cy-64,220,128,'rgba(0,0,0,.20)');
+ ell(x,cx,cy,110,64,'#2f80c2');
+ ell(x,cx,cy,104,59,'#e58fb0');
+ // abertura interior
+ ell(x,cx,cy,83,47,'#30282e');
+ // graderío rosa y negro
+ ell(x,cx,cy,81,45,'#e58fb0');
+ for(let a=0;a<Math.PI*2;a+=Math.PI/26)line(x,cx+Math.cos(a)*68,cy+Math.sin(a)*39,cx+Math.cos(a)*80,cy+Math.sin(a)*44,'#111114');
+ // pista
+ ell(x,cx,cy,66,38,'#3f7f4e');
+ ering(x,cx,cy,63,36,'rgba(255,255,255,.28)');
+ // césped
+ const fx=cx-52,fy=cy-32,fw=104,fh=64,L='#edf5ea';
+ R(x,fx,fy,fw,fh,'#2f8c3f');
+ for(let i=0;i<10;i++)if(i%2)R(x,fx+i*10.4,fy,10.4,fh,'#39a14a');
+ R(x,fx,fy,fw,1,L);R(x,fx,fy+fh-1,fw,1,L);R(x,fx,fy,1,fh,L);R(x,fx+fw-1,fy,1,fh,L);
+ R(x,fx+52,fy,1,fh,L);
+ ering(x,fx+52,fy+32,9,9,L);R(x,fx+52,fy+31,1,2,L);
+ for(const [gx,d] of [[fx,1],[fx+fw,-1]]){
+  const a=Math.min(gx,gx+d*16),b=Math.max(gx,gx+d*16);
+  R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
+  R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
+ }
+ // cubierta blanca principal con borde azul
+ R(x,cx-74,cy-56,148,16,'#f7f9fb');
+ for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e8ee');
+ R(x,cx-74,cy-56,148,2,'#2f80c2');R(x,cx-74,cy-41,148,1,'#ffffff');
+ txt(x,'PALERMO',Math.round(cx-tw('PALERMO',2)/2),cy-54,'#2f80c2',2,'#ffffff');
+ R(x,cx-38,cy+40,76,12,'#e58fb0');
+ R(x,cx-38,cy+40,76,1,'#111114');R(x,cx-38,cy+51,76,1,'#111114');
+ txt(x,'BARBERA',Math.round(cx-tw('BARBERA',2)/2),cy+42,'#111114',2,'#ffffff');
+ // torres de luz
+ for(const [tx,ty] of [[cx-104,cy-55],[cx+104,cy-55],[cx-104,cy+55],[cx+104,cy+55]]){
+  R(x,tx-2,ty-2,5,5,'#e7edf3');R(x,tx-1,ty-1,3,3,night?'#fff4c4':'#f5f7f9');if(night)ell(x,tx,ty,5,5,'rgba(255,240,170,.22)');
+ }
+ x.restore();
+ aerC=c;
+}
 function renderAerial(C){
  const T=S.time,Wt=S.weather;
  const ox=Math.round((W-AW)/2+Math.sin(S.t*0.006)*14),oy=Math.round((C.aerialY==null?-70:C.aerialY)+Math.cos(S.t*0.005)*5);
@@ -2390,11 +4870,31 @@ function renderAerial(C){
 function buildAll(){
  const C=CITIES[S.cityKey],pLit=S.time==='noche'?0.65:S.time==='tarde'?0.22:0.02;
  buildSky();
- let a=mk(660,100);farC=a[0];farLondon(a[1],rng(C.seed),pLit);
- a=mk(900,100);nearC=a[0];nearLondon(a[1],rng(C.seed+1),pLit);
- if(C.stadiumId==='entella')buildStandEntella(C);else if(C.stadiumId==='vicenza')buildStandVicenza(C);else if(C.stadiumId==='empoli')buildStandEmpoli(C);else buildStand(C);
+ if(C.stadiumId==='pisa'){
+  let a=mk(660,100);farC=a[0];farPisa(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearPisa(a[1],rng(C.seed+1),pLit);
+ }else if(C.stadiumId==='suedtirol'||C.stadiumId==='carrarese'){
+  let a=mk(660,100);farC=a[0];farSuedtirol(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearSuedtirol(a[1],rng(C.seed+1),pLit);
+ }else if(C.stadiumId==='avellino'||C.stadiumId==='ascoli'){
+  let a=mk(660,100);farC=a[0];farAvellino(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearAvellino(a[1],rng(C.seed+1),pLit);
+ }else if(C.stadiumId==='mantova'||C.stadiumId==='modena'){
+  let a=mk(660,100);farC=a[0];farMantova(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearMantova(a[1],rng(C.seed+1),pLit);
+ }else if(C.stadiumId==='palermo'){
+  let a=mk(660,100);farC=a[0];farPalermo(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearPalermo(a[1],rng(C.seed+1),pLit);
+ }else if(C.stadiumId==='catanzaro'||C.stadiumId==='juvestabia'||C.stadiumId==='sampdoria'||C.stadiumId==='benevento'){
+  let a=mk(660,100);farC=a[0];farCatanzaro(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearCatanzaro(a[1],rng(C.seed+1),pLit);
+ }else{
+  let a=mk(660,100);farC=a[0];farLondon(a[1],rng(C.seed),pLit);
+  a=mk(900,100);nearC=a[0];nearLondon(a[1],rng(C.seed+1),pLit);
+ }
+ if(C.stadiumId==='entella')buildStandEntella(C);else if(C.stadiumId==='vicenza')buildStandVicenza(C);else if(C.stadiumId==='empoli')buildStandEmpoli(C);else if(C.stadiumId==='catanzaro')buildStandCatanzaro(C);else if(C.stadiumId==='padova')buildStandPadova(C);else if(C.stadiumId==='juvestabia')buildStandJuveStabia(C);else if(C.stadiumId==='arezzo')buildStandArezzo(C);else if(C.stadiumId==='cremonese')buildStandCremonese(C);else if(C.stadiumId==='verona')buildStandVerona(C);else if(C.stadiumId==='cesena')buildStandCesena(C);else if(C.stadiumId==='sampdoria')buildStandSampdoria(C);else if(C.stadiumId==='benevento')buildStandBenevento(C);else if(C.stadiumId==='pisa')buildStandPisa(C);else if(C.stadiumId==='suedtirol')buildStandSuedtirol(C);else if(C.stadiumId==='carrarese')buildStandCarrarese(C);else if(C.stadiumId==='avellino')buildStandAvellino(C);else if(C.stadiumId==='ascoli')buildStandAscoli(C);else if(C.stadiumId==='mantova')buildStandMantova(C);else if(C.stadiumId==='modena')buildStandModena(C);else if(C.stadiumId==='palermo')buildStandPalermo(C);else buildStand(C);
  buildPit(C);buildCrowd(C);buildSubs(C);
- if(C.stadiumId==='entella')buildAerialEntella(C);else if(C.stadiumId==='vicenza')buildAerialVicenza(C);else if(C.stadiumId==='empoli')buildAerialEmpoli(C);else buildAerial(C);
+ if(C.stadiumId==='entella')buildAerialEntella(C);else if(C.stadiumId==='vicenza')buildAerialVicenza(C);else if(C.stadiumId==='empoli')buildAerialEmpoli(C);else if(C.stadiumId==='catanzaro')buildAerialCatanzaro(C);else if(C.stadiumId==='padova')buildAerialPadova(C);else if(C.stadiumId==='juvestabia')buildAerialJuveStabia(C);else if(C.stadiumId==='arezzo')buildAerialArezzo(C);else if(C.stadiumId==='cremonese')buildAerialCremonese(C);else if(C.stadiumId==='verona')buildAerialVerona(C);else if(C.stadiumId==='cesena')buildAerialCesena(C);else if(C.stadiumId==='sampdoria')buildAerialSampdoria(C);else if(C.stadiumId==='benevento')buildAerialBenevento(C);else if(C.stadiumId==='pisa')buildAerialPisa(C);else if(C.stadiumId==='suedtirol')buildAerialSuedtirol(C);else if(C.stadiumId==='carrarese')buildAerialCarrarese(C);else if(C.stadiumId==='avellino')buildAerialAvellino(C);else if(C.stadiumId==='ascoli')buildAerialAscoli(C);else if(C.stadiumId==='mantova')buildAerialMantova(C);else if(C.stadiumId==='modena')buildAerialModena(C);else if(C.stadiumId==='palermo')buildAerialPalermo(C);else buildAerial(C);
 }
 /* ---------- calentamiento de la previa ---------- */
 let WU=null;
@@ -2757,7 +5257,8 @@ function gkPlay(p,must){
  if(!must&&(p.gkWait=(p.gkWait||0)+1)<6){p.hold=25;return;}
  p.gkWait=0;clearKick(p);
 }
-function steal(d,o,keep){if(!(d.slideT>0)&&!keep){const l=Math.hypot(o.x-d.x,o.y-d.y)||1;tackleAnim(d,(o.x-d.x)/l,(o.y-d.y)/l);}
+function steal(d,o,keep){if(!d||!o||o.gk)return;/* con el balón en las manos del portero nadie se lo puede quitar */
+ if(!(d.slideT>0)&&!keep){const l=Math.hypot(o.x-d.x,o.y-d.y)||1;tackleAnim(d,(o.x-d.x)/l,(o.y-d.y)/l);}
  const ch=clamp(0.16+0.34*ANe(d,'def')-0.18*ANe(o,'reg')+0.14*ANe(d,'fue'),0.08,0.62);
  o.tackCD=o.isUser?50:110;o.pickCD=o.isUser?35:80;o.slowT=Math.max(o.slowT||0,o.isUser?14:40);
  d.tackCD=45;d.immune=Math.max(d.immune||0,60);
@@ -2892,6 +5393,7 @@ function userShoot(ch){
 }
 function tackle(){
  if(U.tackCD>0||U.slideT>0)return;
+ if(ball.owner&&ball.owner.gk)return;
  const o=ball.owner;let dx=ia.x,dy=ia.y;
  if(Math.hypot(dx,dy)<0.2){const bx=ball.x-U.x,by=ball.y-U.y;if(Math.hypot(bx,by)<3){dx=bx;dy=by;}else{dx=U.dir;dy=0;}}
  const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
@@ -2909,6 +5411,7 @@ function cutBall(){
 }
 function startSlide(){
  if(U.slideT>0||U.tackCD>0||stam<4)return;
+ if(ball.owner&&ball.owner.gk)return;
  let dx=ia.x,dy=ia.y;const bx=ball.x-U.x,by=ball.y-U.y,bd=Math.hypot(bx,by),il=Math.hypot(dx,dy);
  if(il<0.2){if(bd>0.1&&bd<4.5){dx=bx;dy=by;}else{dx=U.dir;dy=0;}}
  const l=Math.hypot(dx,dy)||1;U.sdx=dx/l;U.sdy=dy/l;U.slideT=26;U.sdone=0;U.dribT=0;
@@ -3099,7 +5602,7 @@ function aiMove(p){
    if(pres===2&&dO<3.5){tx=own.x;ty=own.y;}
    sp*=(dO>3?1.08:1.0)*pressF;
    const tackleF=t.tackle==='dura'?1.5:t.tackle==='suave'?0.55:1;
-   if(dO<2.2&&dO>0.9&&p.tackCD<=0&&p.immune<=0&&own.immune<=0&&Math.random()<(0.02+0.04*pres)*tackleF&&S.state==='play'){
+   if(dO<2.2&&dO>0.9&&p.tackCD<=0&&p.immune<=0&&own.immune<=0&&!own.gk&&Math.random()<(0.02+0.04*pres)*tackleF&&S.state==='play'){
     const l=dO||1;p.sdx=(own.x-p.x)/l;p.sdy=(own.y-p.y)/l;p.slideT=24;p.sdone=0;p.dribT=0;
    }
   }
@@ -4438,7 +6941,7 @@ const ZONE=i=>i<2?'#3fbf6f':i<8?'#4ea8de':i>=15&&i<17?'#f59e0b':i>=17?'#ef4444':
 let tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 function screen(id){q('.sc').forEach(e=>e.classList.toggle('on',e.id==id));fit()}
 $('toOffers').onclick=()=>{NM=$('n0').value.trim()||NM;design()};
-function open_(html,c){$('ovbox').innerHTML=html;$('ovbox').style.setProperty('--ac',c.c);$('ov').classList.add('on')}
+function open_(html,c,cls){$('ovbox').className='box'+(cls?' '+cls:'');$('ovbox').innerHTML=html;$('ovbox').style.setProperty('--ac',c.c);$('ov').classList.add('on')}
 function buildOffers(){$('cards').innerHTML=D.CL.map((c,i)=>`<section class="of box" style="--c:${c.c};animation-delay:${i*.08}s"><header><i>${crest(c,32)}</i><div><b>${c.n}</b><small>${c.city} · Temporada 2026/27</small></div></header><div class="in">
 <div class="kv"><span class="ki" title="Ciudad" aria-label="Ciudad"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>${c.reg}</div><div class="kv"><span class="ki" title="Míster" aria-label="Míster"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.9 3.1-7 7-7s7 3.1 7 7z"/></svg></span>${c.coach}${c.cnote?' ('+c.cnote+')':''}</div><div class="kv"><span class="ki" title="Estadio" aria-label="Estadio"><svg viewBox="0 0 24 24"><path d="M2 19h20v2H2zM4 17c0-6 3.6-10 8-10s8 4 8 10h-3c0-4-2-7-5-7s-5 3-5 7z"/></svg></span>${c.stad}</div><div class="kv"><span class="ki" title="Tu rol" aria-label="Tu rol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></span>${c.role}</div><div class="kv"><span class="ki" title="Objetivo" aria-label="Objetivo"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zM7 4h11l-3 4 3 4H7z"/></svg></span>${c.ch}</div><div class="pay"><span>Sueldo</span><b>${c.pay}</b></div></div>
 <footer><button class="btn sec" data-sq="${i}">Plantilla</button><button class="btn" data-go="${i}">Firmar</button></footer></section>`).join('');
@@ -4456,6 +6959,7 @@ const CLUB=['V. Entella','Vicenza','Empoli'];
 const teamPPG=n=>{const t=table().find(t=>t.n==n);return t?Math.max(.3,t.pts/Math.max(1,t.pj)):1.35};
 const teamPow=n=>{const f=1+(teamPPG(n)-1.35)*.13;return Math.max(.85,Math.min(1.16,f))};
 const teamSkill=n=>Math.max(.35,Math.min(.78,.5+(teamPPG(n)-1.35)*.18));
+const teamCode=n=>{const i=CLUB.indexOf(n);if(i>=0)return D.CL[i].s||n.slice(0,3).toUpperCase();return n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()};
 const TOUCH=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;
 const TIPS=TOUCH
   ?'Joystick: mover · CHUTAR: mantén para apuntar y suelta · PASE: pasar o pedir · REGATE · SPRINT · EFECTO: arrastra el círculo mientras apuntas'
@@ -4483,19 +6987,20 @@ return Object.values(T).sort((a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a
 function migrate(){if(S&&S.match&&!S.res){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
 // SALA DE PRENSA
 // letras 3x5 para patrocinadores y micros
-const LET={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',G:'011100101101011',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',R:'110101110101101',S:'011100010001110',T:'111010010010010',V:'101101101101010',Y:'101101010010010',Z:'111001010100111',' ':'000000000000000'};
+const LET={A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'101111111101101',N:'110101101101101',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'101101111111101',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',' ':'000000000000000','0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001010010','8':'111101111101111','9':'111101111001111','-':'000000111000000',':':'000010000010000','.':'000000000000010'};
 const SPONS=[['SERIE B','#00875a','#fff'],['KAPPA','#111111','#fff'],['BPER','#00584a','#fff'],['AMADORI','#c8102e','#fff'],['LAVAZZA','#14286e','#fff'],['CLUB']];
 const MICS=[['SKY','#0072ce','#fff'],['DAZN','#111111','#f4ff00'],['RAI','#14208c','#fff'],['GDS','#ffc0c8','#111111']];
 // dibujos de noticias en pixel art (160x90, ampliados sin suavizar)
-function pixArt(kind,alto){const cv=document.createElement('canvas');cv.width=kind==='pres'?240:160;cv.height=kind==='pres'?alto||84:90;const W=cv.width,H=cv.height,g=cv.getContext('2d'),c=D.CL[S.club];g.imageSmoothingEnabled=false;
+function pixArt(kind,alto,noNum){const cv=document.createElement('canvas');cv.width=kind==='pres'?240:160;cv.height=kind==='pres'?alto||84:90;const W=cv.width,H=cv.height,g=cv.getContext('2d'),c=D.CL[S.club];g.imageSmoothingEnabled=false;
 const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},rnd=(a,b)=>(a*37+b*91+a*b*7)%23;
 const pix=(t,cx,y,col)=>{let x=Math.round(cx-(t.length*4-1)/2);for(const ch of t){const m=LET[ch]||LET[' '];for(let i=0;i<15;i++)if(m[i]==='1')R(x+i%3,y+(i/3|0),1,1,col);x+=4}};
+const pixS=(t,cx,y,col,s)=>{let x=Math.round(cx-(t.length*4-1)*s/2);for(const ch of t){const m=LET[ch]||LET[' '];for(let i=0;i<15;i++)if(m[i]==='1')R(x+(i%3)*s,y+(i/3|0)*s,s,s,col);x+=4*s}};
 const sky=cols=>cols.forEach((col,i)=>R(0,i*Math.ceil(56/cols.length),160,Math.ceil(56/cols.length),col));
 const disc=(cx,cy,r,col)=>{for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));R(cx-w,cy+y,w*2,1,col)}};
 const hill=(cx,top,w,col)=>{for(let x=-w;x<=w;x++){const y=Math.round(top+(x*x)/(w*w)*(64-top));R(cx+x,y,1,64-y,col)}};
 const house=(x,y,w,col,dark)=>{R(x,y,w,90-y,col);R(x,y,w,2,dark);R(x+w-2,y,2,90-y,dark);for(let j=y+5;j<60;j+=7)for(let i=x+3;i<x+w-4;i+=6)R(i,j,3,4,rnd(i,j)%3?'#ffd98a':'#3a2c38')};
 const figure=(kit,c2,cx,top)=>{const lk=MPLOOK({id:'me19',n:pname(),nac:'ESP',cara:S.look}).lk,o=document.createElement('canvas');o.width=o.height=240;const q=o.getContext('2d');q.translate(120,150);
- PJ.draw(q,PJ.look(lk.cara,{kit:{c1:kit,c2,short:'#f4f4f4',sock:kit},boots:lk.boots||'#111111',num:myNum(),numColor:c2===kit?'#111111':c2}),{a:[0,0]});
+ PJ.draw(q,PJ.look(lk.cara,{kit:{c1:kit,c2,short:'#f4f4f4',sock:kit},boots:lk.boots||'#111111',num:noNum?null:myNum(),numColor:c2===kit?'#111111':c2}),{a:[0,0]});
  const d=q.getImageData(0,0,240,240).data;let x0=240,y0=240,x1=0;for(let y=0;y<240;y++)for(let x=0;x<240;x++)if(d[(y*240+x)*4+3]>0){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y)}
  if(x1<x0)return;const w=x1-x0+1;const h=Math.ceil((H-top)/2);g.drawImage(o,x0,y0,w,h,Math.round(cx-w),top,w*2,h*2)};
 if(kind==='c0'){sky(['#141a3a','#1b2248','#232c57','#2b3766']);for(let i=0;i<30;i++)R((i*53+i*i*7)%160,(i*i*13+i*5)%30,1,1,'#cfd8ea');disc(132,13,7,'#f0f2ff');disc(135,11,5,'#141a3a');
@@ -4511,6 +7016,40 @@ else if(kind==='train'){sky(['#5fa8e0','#78b8e8','#94c8ee','#b4daf4']);for(const
  R(0,30,160,18,'#3a4258');for(let y=32;y<46;y+=4)for(let x=(y%8?1:3);x<160;x+=5)R(x,y,3,3,[c.c,c.c2,'#c9a27c','#2b2f40'][rnd(x,y)%4]);R(0,48,160,4,c.c);
  for(let y=52,i=0;y<90;y+=6,i++)R(0,y,160,6,i%2?'#3f8a46':'#479450');R(8,34,40,1,'#fff');R(8,34,1,28,'#fff');R(47,34,1,28,'#fff');for(let x=12;x<47;x+=5)R(x,35,1,26,'#ffffff55');for(let y=40;y<60;y+=5)R(9,y,38,1,'#ffffff55');
  for(const x of[112,128,144]){R(x+2,56,2,3,'#ff8a2a');R(x+1,59,4,3,'#ff8a2a');R(x,62,6,2,'#c9641a')}R(100,50,5,7,'#fff');R(99,51,7,5,'#fff');R(101,52,3,3,'#222')}
+else if(kind==='crowd'){sky(['#16203a','#222d4c','#33415f']);
+ R(0,0,160,18,'#101827');for(const x of[16,78,140]){R(x,8,2,20,'#1f2a3d');R(x-7,5,16,5,'#2c3850');for(let i=0;i<3;i++)R(x-5+i*5,6,3,2,'#fff4c2')}
+ for(const [x,col] of[[11,c.c],[142,c.c2]]){R(x,3,1,26,'#b8beca');R(x+1,3,15,9,col);R(x+1,3,15,1,'#ffffff40')}
+ R(0,18,160,4,c.c);R(0,22,160,58,'#1d2638');
+ const shirts=[c.c,c.c2,'#d7a37f','#e6c47a','#2b2f40','#8d4a4a','#4a6f9c','#3f7a52'];
+ for(let row=0,y=28;y<75;y+=5,row++){R(0,y+3,160,1,'#161d2b');for(let x=(row%2?1:0);x<160;x+=4){const q=rnd(x+row*3,y),sh=shirts[q%shirts.length],sk=q%4?'#d9a27c':'#8a5a3c';R(x+1,y-4,2,2,sk);R(x,y-1,3,3,sh);if(q%11===0){R(x-1,y-2,1,3,sk);R(x-2,y-3,1,2,sk)}else if(q%19===0)R(x+1,y-3,2,1,c.c2)}}
+ const label=(S.fans||0).toLocaleString('de-DE')+' SOCIOS';
+ R(38,34,84,15,c.c);R(38,34,84,2,'#ffffff2e');R(38,47,84,2,'#00000066');R(42,30,1,20,'#0c0f17');R(118,30,1,20,'#0c0f17');pix(label,80,39,'#fff');
+ R(0,74,160,4,'#1a2130');R(0,78,160,2,'#ffd21f');R(0,80,160,10,'#101722')}
+else if(kind==='table'){R(0,0,160,90,'#0b1020');R(0,0,160,30,'#141b31');for(let i=0;i<7;i++){const x=(i*47)%160;R(x,0,1,30,'#ffffff08')}
+ R(14,4,132,82,'#1b2232');R(18,8,124,74,'#0f1728');R(18,8,124,9,c.c);pix('SERIE B',78,10,'#fff');pix('PTS',120,10,'#fff');
+ const tb=table(),mine=CLUB[S.club],mi=tb.findIndex(t=>t.n===mine),st=Math.max(0,Math.min(tb.length-7,mi-3));
+ for(let i=0;i<7;i++){const r=tb[st+i],y=20+i*8,me=r.n===mine;R(22,y,116,7,me?c.c:(i%2?'#141c2e':'#192238'));pix(String(st+i+1),29,y+1,me?'#fff':'#ffd21f');pix(teamCode(r.n),54,y+1,me?'#fff':'#dfe4ee');pix(String(r.pts),124,y+1,'#fff')}}
+else if(kind==='stadium'){sky(['#17223e','#283958','#51466e','#a45f5f']);
+ for(const x of[20,78,136]){R(x,8,2,26,'#2a3347');R(x-9,4,20,5,'#39445c');for(let i=0;i<3;i++)R(x-7+i*6,5,4,2,'#fff6c2')}
+ R(0,34,160,34,'#1b2335');R(0,34,160,3,c.c);for(let y=40;y<66;y+=4)for(let x=(y%8?2:0);x<160;x+=4){const q=rnd(x,y);R(x,y,3,3,[c.c,c.c2,'#d7a37f','#2b2f40'][q%4])}
+ R(58,42,44,15,'#090d16');pix('SERIE B',80,47,'#ffd21f');R(0,68,160,22,'#2f7d45');R(0,68,160,1,'#62b878');R(0,79,160,1,'#62b878');R(80,68,1,22,'#62b878');
+ for(let x=-12;x<=12;x++){const y=Math.round(Math.sqrt(144-x*x));R(80+x,73-y,1,1,'#62b878');R(80+x,73+y,1,1,'#62b878')}R(5,73,2,12,'#fff');R(5,73,12,1,'#fff');R(5,84,12,1,'#fff');R(16,73,1,12,'#fff');R(30,58,1,12,'#fff');R(31,58,9,6,c.c);R(120,58,1,12,'#fff');R(121,58,9,6,c.c2)}
+else if(kind==='coach'){R(0,0,160,90,'#0d1422');R(0,0,160,14,'#0a0f1a');pix('RUEDA DE PRENSA',80,4,'#ffd21f');
+ for(let j=0,y=16;y<62;j++,y+=12)for(let i=-1;i*44<W;i++){const x=i*44+(j%2)*22+1;R(x,y,42,10,['#1b2232','#263350','#1b2d2b'][(i+j+3)%3]);R(x+3,y+3,12,1,'#ffffff10')}
+ const cx=80,sk='#c98f6a';R(cx-23,44,46,31,'#1b2232');R(cx-31,48,8,24,'#1b2232');R(cx+23,48,8,24,'#1b2232');R(cx-7,44,14,27,'#eef2f8');R(cx-2,47,4,5,c.c);R(cx-1,52,2,13,c.c);R(cx-14,44,7,5,'#2a3550');R(cx+7,44,7,5,'#2a3550');
+ R(cx-10,28,20,16,sk);R(cx-11,27,22,4,'#7f858f');R(cx-12,30,3,11,'#7f858f');R(cx+9,30,3,11,'#7f858f');R(cx-5,35,3,1,'#2a1a10');R(cx+2,35,3,1,'#2a1a10');R(cx-3,40,6,1,'#7a3b32');R(cx-28,68,6,4,sk);R(cx+22,68,6,4,sk);
+ R(cx-14,54,2,19,'#2b2f3a');R(cx-19,51,13,4,'#23262f');R(cx-17,52,4,2,'#5c6375');R(0,74,W,16,'#141a28');R(0,74,W,2,'#ffd21f');R(0,76,W,2,c.c)}
+else if(kind==='trophy'){R(0,0,160,90,'#0e172b');for(let i=0;i<7;i++){const x=20+i*20;R(x,0,2,58,'#ffffff08')}
+ R(50,78,60,8,'#1a2234');R(58,70,44,8,'#0c0f17');R(54,30,6,11,'#e7b315');R(100,30,6,11,'#e7b315');R(60,27,40,5,'#ffe27a');R(64,32,32,9,'#e7b315');R(70,41,20,12,'#ffd21f');R(74,53,12,8,'#e7b315');R(70,61,20,4,'#c9940a');R(76,65,8,5,'#8a6b0a');pix('OBJETIVO',80,8,'#fff');
+ for(const[x,y]of[[30,20],[120,16],[42,50],[126,46]]){R(x,y,2,2,'#ffe27a');R(x-2,y,1,1,'#fff8c2');R(x+3,y,1,1,'#fff8c2')}}
+else if(kind==='score'){const l=S.last;sky(['#0c1528','#15233d','#223653']);for(const x of[24,136]){R(x,6,2,30,'#2a3347');R(x-9,2,20,5,'#39445c');for(let i=0;i<3;i++)R(x-7+i*6,3,4,2,'#fff6c2')}
+ R(0,48,160,26,'#1a2234');for(let y=53;y<72;y+=4)for(let x=(y%8?1:3);x<160;x+=5){const q=rnd(x,y);R(x,y,3,3,[c.c,c.c2,'#d7a37f','#2b2f40'][q%4])}R(0,74,160,16,'#2f7d45');R(0,74,160,1,'#62b878');
+ R(28,7,104,52,'#070a10');R(32,11,96,44,'#111827');R(32,11,96,5,c.c);pix('RESULTADO',80,12,'#fff');
+ if(l){const hc=teamCode(l.h),ac=teamCode(l.a);pix(hc,46,28,'#fff');pix(ac,114,28,'#fff');pixS(String(l.gh),66,24,'#ffd21f',3);pixS(String(l.ga),94,24,'#ffd21f',3);R(78,31,4,3,'#fff')}else pix('SERIE B',80,26,'#fff')}
+else if(kind.startsWith('w:')){const w=kind.slice(2),pal={lluvia:['#1f2a3d','#2b394f','#3a4b63'],nieve:['#7c889f','#aab4c6','#d5dbe4'],niebla:['#5f6975','#818b97','#aab0b8'],nublado:['#3c4659','#59667d','#7e899b'],despejado:['#3f8fd0','#62a9df','#9bc9ec'],soleado:['#3f8fd0','#62a9df','#9bc9ec']}[w]||['#3c4659','#59667d','#7e899b'];sky(pal);
+ if(w==='despejado'||w==='soleado'){disc(130,16,9,'#ffe08a')}else{for(const[x,y]of[[24,14],[92,18],[132,10]]){R(x,y,24,6,'#ffffff30');R(x+5,y-4,12,4,'#ffffff30')}}
+ R(0,50,160,30,'#1c2434');R(0,50,160,3,c.c);for(let y=56;y<78;y+=4)for(let x=(y%8?2:0);x<160;x+=4){const q=rnd(x,y);R(x,y,3,3,[c.c,c.c2,'#d7a37f','#2b2f40'][q%4])}R(0,80,160,10,'#2f7d45');R(0,80,160,1,'#62b878');
+ if(w==='lluvia')for(let i=0;i<80;i++)R((i*37+9)%160,(i*53+i*i*3)%70+4,1,5,'#bfe4ffb0');if(w==='nieve')for(let i=0;i<55;i++)R((i*41+7)%160,(i*29+i*i*5)%74+4,2,2,'#ffffffcc');if(w==='niebla')for(let y=34;y<82;y+=9)R(0,y,160,3,'#ffffff30');pix(w.toUpperCase(),80,8,'#fff')}
 else{// panel de patrocinadores
  R(0,0,W,H,'#eef0f4');const club=CLUB[S.club].replace('V. ','').toUpperCase();
  for(let j=0,y=1;y<H;j++,y+=13)for(let i=-1;i*40<W;i++){const x=i*40+(j%2)*20+1,[n,bg,fg]=SPONS[((i+j*2)%6+6)%6],mine=n==='CLUB';
@@ -4520,18 +7059,195 @@ if(kind==='press'||kind==='pres'){const wide=kind==='pres',cx=W/2,D=H-(wide?11:2
  MICS.slice(0,wide?4:3).forEach(([n,bg,fg],k)=>{const mx=Math.round(cx+(k-(wide?1.5:1))*(wide?23:22)),y=D-(wide?12:11)+(k===0||k===(wide?3:2)?2:0);
   R(mx-1,y+9,2,D-y-9,'#2b2f3a');R(mx-3,D-1,6,2,'#0c0f17');R(mx-3,y-5,6,5,'#23262f');R(mx-2,y-6,4,1,'#23262f');R(mx-2,y-4,1,1,'#8a90a0');R(mx,y-3,1,1,'#8a90a0');
   R(mx-10,y,19,10,'#0c0f17');R(mx-9,y+1,17,8,bg);pix(n,mx-.5,y+2,fg)})}
-else figure(c.c,c.c2,80,8);
+else if(kind==='player')figure(c.c,c.c2,80,8);
 return `<img alt="" src="${cv.toDataURL()}">`}
-function news(){const c=D.CL[S.club];return [[pixArt('press'),`Nueva etapa en el ${c.n}`,`${esc(pname())} ya está presentado. Primer día en ${c.city}.`],[pixArt('c'+S.club),`Primera noche en ${c.city}`,['El paseo marítimo huele a sal. El del bar ya sabe quién eres.','Bajo los arcos del centro, un aficionado te para: "Hay que salvarse".','Las colinas se apagan al atardecer. En la plaza se habla del colista.'][S.club]],[pixArt('train'),'El míster te observa',`${c.coach} prueba cambios antes del partido.`]]}
-function paintDay(){const l=S.last,nx=fix(),recent=l&&S.day-(l.day||mday(D.CL[S.club].nx[0]))<2,all=news();
-const n=recent?(l.susp?[pixArt('train'),l.noc?'Fuera de la convocatoria':'Sanción cumplida',`${tn(l.h)} ${l.gh}-${l.ga} ${tn(l.a)}`]:[pixArt('train'),`${l.res}: ${tn(l.h)} ${l.gh}-${l.ga} ${tn(l.a)}`,`${esc(pname())} acaba con un ${(l.rt||6).toFixed(1)} de nota.`]):all[l?1+S.news%2:S.news%3];
-$('art').innerHTML=n[0];$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');$('day').textContent=dayTxt(S.day);
+function newsCtx(){
+ const c=D.CL[S.club],mine=CLUB[S.club],nx=fix(),tb=table();
+ const mi=tb.findIndex(t=>t.n===mine),row=tb[mi]||{pts:0,pj:0},pos=mi<0?20:mi+1;
+ const nextOpp=nx?(nx[2]===mine?nx[3]:nx[2]):null,homeNext=!!nx&&nx[2]===mine;
+ const amb=nx?matchAmbience(nx[2],nx[3],S.round||0,null,nx[2]===mine):null;
+ const results=[];let gfTot=0,gaTot=0;
+ for(const rd of (S.res||[]))for(const m of (rd||[])){
+  if(m[0]!==mine&&m[1]!==mine)continue;
+  const gf=m[0]===mine?m[2]:m[3],ga=m[0]===mine?m[3]:m[2];
+  results.push(gf>ga?'V':gf<ga?'D':'E');gfTot+=gf;gaTot+=ga;
+ }
+ const form=results.slice(-5),w=form.filter(x=>x==='V').length,d=form.filter(x=>x==='E').length,loss=form.filter(x=>x==='D').length;
+ return {c,mine,nx,tb,mi,row,pos,nextOpp,homeNext,amb,form,w,d,loss,gfTot,gaTot};
+}
+function news(){
+ const {c,mine,nx,tb,row,pos,nextOpp,homeNext,amb,form,w,d,loss,gfTot,gaTot}=newsCtx();
+ const items=[],add=(art,title,text)=>items.push([art,title,text]),P=esc(pname());
+ if(S.day<=3)add('press',`Nueva etapa en el ${c.n}`,`${P} ya está presentado. Primer día en ${c.city}.`);
+ if(S.day<=2)add('c'+S.club,`Primera noche en ${c.city}`,['El paseo marítimo huele a sal. El del bar ya sabe quién eres.','Bajo los arcos del centro, un aficionado te para: "Hay que salvarse".','Las colinas se apagan al atardecer. En la plaza se habla del equipo.'][S.club]);
+ if(nx){
+  const opp=nextOpp,orow=tb.find(t=>t.n===opp),opos=orow?tb.indexOf(orow)+1:null;
+  const stadium=homeNext?(amb?amb.stadium:c.stad):(STADS[opp]||opp);
+  add('stadium',`Próxima parada: ${opp}`,`Jornada ${Math.min(38,1+(S.round||0))} · ${nx[0]} ${nx[1]} · ${homeNext?'En casa':'Fuera'} · ${stadium}.${opos?` El ${opp} llega ${opos}.º con ${orow.pts} puntos.`:''}${amb?` Se esperan ${amb.count.toLocaleString('de-DE')} espectadores (${amb.pct}%).`:''}`);
+  const days=nx[4]-S.day;
+  if(days>0)add('stadium',`Cuenta atrás: ${days} ${days===1?'día':'días'} para ${opp}`,`El equipo se prepara para recibir al ${opp}. ${homeNext?'El partido será en casa.':'Será a domicilio.'}`);
+  else if(days===0)add('stadium',`Hoy se juega ante ${opp}`,`Es el día del partido. La concentración está cerrada y el míster ultima los detalles.`);
+  const of=[];for(const rd of (S.res||[]))for(const m of (rd||[])){
+   if(m[0]!==opp&&m[1]!==opp)continue;
+   const gf=m[0]===opp?m[2]:m[3],ga=m[0]===opp?m[3]:m[2];
+   of.push(gf>ga?'V':gf<ga?'D':'E');
+  }
+  const of5=of.slice(-5),ow=of5.filter(x=>x==='V').length,ol=of5.filter(x=>x==='D').length;
+  if(of5.length>=3&&ow>=3)add('table',`${opp} llega en racha`,`El rival ha ganado ${ow} de sus últimos ${of5.length} partidos. Será un rival exigente.`);
+  else if(of5.length>=3&&ol>=3)add('table',`${opp} llega tocado`,`El rival ha perdido ${ol} de sus últimos ${of5.length} encuentros. El equipo puede aprovecharlo.`);
+  if(amb.derby)add('crowd',`Derbi regional ante ${opp}`,`El ${stadium} acogerá un derbi regional. La grada estará dividida y el ambiente será especial.`);
+  if(amb.decisive)add('table',`Partido decisivo ante ${opp}`,`Quedan pocas jornadas y cada punto cuenta. El ${opp} también se juega algo importante.`);
+  if(GRANDES.includes(opp)&&!amb.derby)add('stadium',`Llega un grande: ${opp}`,`El ${opp} es uno de los rivales más potentes de la categoría. El ${stadium} recibirá mucha atención.`);
+  if(amb.hostile)add('crowd',`Ambiente hostil en ${stadium}`,`La afición local apretará desde el inicio. El equipo tendrá que aguantar la presión.`);
+  if(amb.homeBoost)add('crowd',`La grada empujará en ${stadium}`,`Se espera un gran ambiente en casa. La afición quiere responder al equipo.`);
+ }
+ if((S.round||0)>0){
+  if(pos<=2)add('table',`El ${c.n} mira hacia arriba`,`${pos}.º con ${row.pts} puntos en ${row.pj} jornadas. La zona de ascenso directo está a tiro.`);
+  else if(pos<=8)add('table',`El ${c.n} se instala en zona de playoff`,`${pos}.º con ${row.pts} puntos. El equipo tiene margen, pero no puede relajarse.`);
+  else if(pos<=14)add('table',`Tranquilidad en la zona media`,`${pos}.º con ${row.pts} puntos. El equipo necesita una racha para mirar más arriba.`);
+  else if(pos<=16)add('table',`El ${c.n} mira al playout`,`${pos}.º con ${row.pts} puntos. La zona peligrosa está demasiado cerca.`);
+  else add('table',`El ${c.n} necesita reaccionar`,`${pos}.º con ${row.pts} puntos. La situación en la tabla obliga a sumar cuanto antes.`);
+ }
+ if(form.length>=3){
+  if(loss===0&&form.length>=4)add('table',`${form.length} partidos sin perder`,`El equipo ha encadenado ${w} victorias y ${d} empates. La confianza está creciendo.`);
+  else if(w>=4)add('table',`Racha de ${w} victorias en ${form.length} partidos`,`El equipo ha encontrado una regularidad importante. El míster insiste en no bajar el nivel.`);
+  else if(loss>=3)add('table',`${loss} derrotas seguidas`,`La mala racha preocupa. El míster pide calma para darle la vuelta.`);
+  else if(w===0)add('table',`${form.length} partidos sin ganar`,`El equipo necesita una victoria para recuperar el ánimo.`);
+  else add('table',`Balance reciente: ${w}V ${d}E ${loss}D`,`En los últimos ${form.length} partidos el equipo ha sumado ${w*3+d} puntos.`);
+ }
+ if((S.round||0)>=2)add('table',`Balance goleador: ${gfTot} a favor y ${gaTot} en contra`,`El equipo ha marcado ${gfTot} goles y ha encajado ${gaTot} en ${S.round||0} jornadas.`);
+ if(S.mister>=80)add('coach',`El míster confía en ti`,`${c.coach} está encantado con tu rendimiento y con el ambiente del grupo.`);
+ else if(S.mister<=25)add('coach',`El míster, en la cuerda floja`,`${c.coach} necesita resultados. La presión ha crecido tras los últimos partidos.`);
+ else add('coach',`${c.coach} pide paciencia`,`El míster asegura que el equipo está en el buen camino y que los resultados llegarán.`);
+ if(form.length>=3&&w>=form.length-1)add('coach',`${c.coach}: "Hay que seguir así"`,`El míster no quiere relajaciones y pide mantener la intensidad.`);
+ else if(loss>=2)add('coach',`${c.coach}: "Esto se levanta"`,`El técnico confía en que el equipo dará la cara en el próximo partido.`);
+ else add('coach',`${c.coach}: "Partido a partido"`,`El míster prefiere no mirar más allá del siguiente compromiso.`);
+ if(S.aficion>=70)add('crowd',`La grada responde`,`La afición cree en este equipo. ${S.fans.toLocaleString('de-DE')} socios apoyan al club.`);
+ else if(S.aficion<=30)add('crowd',`La grada se impacienta`,`Algunos sectores de la afición han mostrado su descontento. El equipo necesita una reacción.`);
+ else add('crowd',`Ambiente en ${c.city}`,`La afición mantiene la ilusión. El club sigue sumando apoyos: ${S.fans.toLocaleString('de-DE')} socios.`);
+ add('crowd',`El club alcanza los ${S.fans.toLocaleString('de-DE')} socios`,`La campaña de abonados sigue creciendo. La entidad quiere que el estadio sea un fortín.`);
+ if(nx){
+  const w2=climaDe(nx[2],nx[4],nx[1]);
+  if(['lluvia','nieve','niebla'].includes(w2.cielo))add('w:'+w2.cielo,`${w2.txt} en ${STADS[nx[2]]||'el estadio'}`,`El pronóstico anuncia ${w2.txt.toLowerCase()}. El campo puede condicionar el partido.`);
+  else add('w:'+w2.cielo,`${w2.txt} en ${STADS[nx[2]]||'el estadio'}`,`El pronóstico anuncia ${w2.txt.toLowerCase()} y ${w2.temp}°. El tiempo no debería condicionar el partido.`);
+ }
+ if(S.last&&S.last.rt!=null){
+  if(S.last.rt>=7.5)add('player','Tu actuación da que hablar',`Tu rendimiento en el último partido ha dejado buenas sensaciones. El cuerpo técnico está satisfecho.`);
+  else if(S.last.rt<5.5)add('player','No fue tu mejor partido',`Tu actuación en el último encuentro estuvo por debajo de lo esperado. El míster confía en una respuesta.`);
+ }
+ if(S.susp>0)add('train',`Sanción: te pierdes ${S.susp>1?S.susp+' partidos':'el próximo partido'}`,`El equipo tendrá que jugar sin ti. El míster ya busca alternativas.`);
+ if(S.match)add('stadium','Partido detenido',`El partido está en pausa. El míster pide calma antes de reanudar.`);
+ add('trophy',`El objetivo, intacto: ${c.ch}`,`El club no se aparta del objetivo fijado para esta temporada.`);
+ add('coach',`${c.coach} prepara el siguiente partido`,`El míster prueba variantes y quiere ver al equipo concentrado.`);
+ return items.length?items:[['train',`El ${c.n} sigue trabajando`,`El equipo se prepara para el próximo reto.`]];
+}
+function resultNews(l){
+ const mine=CLUB[S.club],opp=l.h===mine?l.a:l.h,home=l.h===mine,score=`${tn(l.h)} ${l.gh}-${l.ga} ${tn(l.a)}`;
+ if(l.susp||l.noc)return ['train',l.noc?'Fuera de la convocatoria':'Sanción cumplida',score];
+ const title=l.res==='Victoria'?`Victoria ${home?'en casa':'a domicilio'} ante ${tn(opp)}`:l.res==='Derrota'?`Derrota ${home?'en casa':'a domicilio'} ante ${tn(opp)}`:`Empate ${home?'en casa':'a domicilio'} ante ${tn(opp)}`;
+ const note=l.rt>=7.5?' Una actuación para enmarcar.':l.rt>=6.5?' Buen partido el tuyo.':l.rt<5.5?' No fue tu mejor día.':'';
+ return ['score',title,`${score}.${note}${l.out?' Viste la roja.':''}`];
+}
+function reactionNews(l){
+ const {c,mine,nx,nextOpp}=newsCtx();
+ const opp=l.h===mine?l.a:l.h,home=l.h===mine,items=[],add=(art,title,text)=>items.push([art,title,text]);
+ if(l.susp)add('score',`Sin ti: ${tn(l.h)} ${l.gh}-${l.ga} ${tn(l.a)}`,`El equipo jugó sin ti y el míster analizará la situación.`);
+ if(l.res==='Victoria'){
+  add('score',`El vestuario respira`,`La victoria ante ${tn(opp)} ha devuelto la confianza al grupo.`);
+  add('crowd',`La afición se ilusiona`,`La grada salió contenta del ${home?c.stad:'estadio'}. El equipo ha dado un paso.`);
+  add('coach',`El míster pide humildad`,`${c.coach} insiste en que no hay que relajarse después de la victoria.`);
+ }else if(l.res==='Derrota'){
+  add('score',`Duro golpe ante ${tn(opp)}`,`La derrota deja malas sensaciones. El equipo tendrá que recomponerse.`);
+  add('coach',`El míster pide reacción`,`${c.coach} quiere una respuesta inmediata en el próximo partido.`);
+  add('crowd',`La grada se impacienta`,`La afición esperaba más del equipo. La presión aumenta.`);
+ }else{
+  add('score',`Empate con sabor a poco`,`El ${tn(opp)} y el equipo se repartieron los puntos. Las sensaciones son encontradas.`);
+  add('coach',`El míster pide más`,`${c.coach} quiere más intensidad en el próximo encuentro.`);
+ }
+ if(S.mister<=25)add('coach',`El míster, en la cuerda floja`,`La situación del banquillo se complica. Los resultados marcarán su continuidad.`);
+ if(S.aficion<=30)add('crowd',`La afición pierde la paciencia`,`La grada quiere ver una reacción tras los últimos resultados.`);
+ if(nx)add('stadium',`Próxima parada: ${nextOpp}`,`El equipo ya piensa en el ${nextOpp}. ${nx[0]} ${nx[1]}.`);
+ return items.length?items:[['coach',`El ${c.n} pasa página`,`El equipo ya está pensando en el siguiente partido.`]];
+}
+function paintDay(){const l=S.last,nx=fix(),recent=l&&S.day-(l.day||mday(D.CL[S.club].nx[0]))<2;
+let n;
+if(recent&&l){
+ if(S.day===l.day)n=resultNews(l);
+ else{const r=reactionNews(l);n=r[S.news%r.length];}
+}else{const all=news();n=all[S.news%all.length]||all[0];}
+$('art').innerHTML=pixArt(n[0],null,true);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');$('day').textContent=dayTxt(S.day);
 const cont=S.match&&S.match.r==(S.round||0);
-$('adv').textContent=!nx?'Fin de temporada':S.day>=mday(nx)-2?(S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Ver convocatoria':'Jugar partido'):'Avanzar';
-$('chips').innerHTML=`<span>${myPos()}</span><span>Nº ${myNum()}</span><span>GRL 63</span>`;$('pinfo').innerHTML=`${myPos()} · ${flagImg(myNat())} ${FL[myNat()][1]} · dorsal ${myNum()}`;$('jn').textContent=`Jornada ${Math.min(38,1+(S.round||0))}`;
+$('adv').textContent=!nx?'Fin de temporada':S.day>=mday(nx)?(S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Ver convocatoria':'Jugar partido'):'Avanzar';
+$('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;$('jn').textContent=`Jornada ${Math.min(38,1+(S.round||0))}`;
 $('bars').innerHTML=[['Míster',S.mister],['Afición',S.aficion],['Energía',l?Math.min(100,40+(S.day-(l.day||mday(D.CL[S.club].nx[0])))*12):Math.max(40,100-(S.day-1)*7)],['Ánimo',72],['Forma',68]].map(bar).join('');$('bars2').innerHTML=[['Sueldo',D.CL[S.club].pay.replace(' / semana','/sem')],['Hasta',DUR[S.club]],['Rol',D.CL[S.club].role.split(':')[0]]].map(([k,v])=>`<div class="ctr"><span>${k}</span><b>${v}</b></div>`).join('')+[...$('bars').children].slice(0,3).map(e=>e.outerHTML).join('');$('bars3').innerHTML=$('bars').innerHTML}
 const DUR=['jun 2028','jun 2028','jun 2029'];
-const bar=([n,v])=>`<div class="br"><span>${n}</span><u><i style="width:${v}%"></i></u><b>${v}</b></div>`;
+const bar=([n,v])=>`<div class="br" data-n="${n}"><span>${n}</span><u><i style="width:${v}%"></i></u><b>${v}</b></div>`;
+function paintProfile(){
+ if(!S||!D.CL||!D.CL[S.club]||!$('pav'))return;
+ const c=D.CL[S.club];
+ if(!S.look)S.look=Object.assign({},newLook('me19',pname(),'es'));
+ const kit=[c.c,c.c2],lk=ropaPartido(S.look)||S.look,grl=Math.round(ATTRS.reduce((s,[,k])=>s+ATT[k],0)/ATTRS.length);
+ $('pn').textContent=pname();
+ $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;
+ $('pgrl2').innerHTML=`GRL <b>${grl}</b>`;$('pdors').textContent='Serie BKT';
+ $('pkit').textContent=[lk.ml?'Manga larga':'Manga corta',lk.th&&'Térmica',lk.gl&&'Guantes'].filter(Boolean).join(' · ');
+ let cv=$('pav').querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.width=32;cv.height=66;$('pav').appendChild(cv)}
+ const x=cv.getContext('2d');x.clearRect(0,0,32,66);x.save();x.translate(0,5);
+ PJ.draw(x,PJ.look(lk,{kit:{c1:kit[0],c2:kit[1],short:'#f4f4f4',sock:kit[0]},num:myNum(),numColor:ink(kit[0])}),{back:false});x.restore();
+ $('attr').innerHTML=ATTRS.map(([n,k])=>bar([n,ATT[k]])).join('');
+}
+function formOfTeam(team,n=5){const a=[];for(const rd of (S.res||[]))for(const m of (rd||[])){if(m[0]!==team&&m[1]!==team)continue;const gf=m[0]===team?m[2]:m[3],ga=m[0]===team?m[3]:m[2];a.push(gf>ga?'G':gf===ga?'E':'P')}return a.slice(-n)}
+function leagueCalOpen(j){
+ const c=D.CL[S.club],mine=CLUB[S.club],start=Math.min(38,Math.max(1,typeof j==='number'?j:1+(S.round||0))),rd=(S.res||[])[start-1]||[],date=corta(diaJ(start));
+ const idOf=t=>IDS[D.TB.findIndex(x=>x[0]==t)],lg=t=>logo(idOf(t),20,22,'<svg width="20" height="22" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>');
+ const rows=CAL.jornadas[start-1].map(m=>{const[h,a]=m.map(nom),r=rd.find(x=>x[0]==h&&x[1]==a),me=h===mine||a===mine;return `<div class="mcalrow${me?' me':''}"><div class="mct mch"><b>${tn(h)}</b>${lg(h)}</div><em class="mcf">${me?'★ ':''}${r?r[2]+'-'+r[3]:'VS'}</em><div class="mct mca">${lg(a)}<b>${tn(a)}</b></div></div>`}).join('');
+ open_(`<div class="mph"><div><small>Calendario Serie BKT 2026/27 · ${date}</small><h2>Jornada <em>${start}</em></h2></div><div class="mcnav"><button id="mcprev" aria-label="Jornada anterior"${start<=1?' disabled':''}>◀</button><span>${start}/38</span><button id="mcnext" aria-label="Jornada siguiente"${start>=38?' disabled':''}>▶</button></div></div>
+ <div class="mpb"><div class="mcalgrid">${rows}</div></div>
+ <div class="mpfoot"><button id="mpreview">Volver a la previa</button><button class="btn" id="mcclose">Cerrar</button></div>`,c,'mprev mcal');
+ $('mcprev').onclick=()=>leagueCalOpen(start-1);$('mcnext').onclick=()=>leagueCalOpen(start+1);$('mpreview').onclick=matchPreview;$('mcclose').onclick=()=>$('ov').classList.remove('on');
+}
+function matchPreview(){
+ const c=D.CL[S.club],mine=CLUB[S.club],n=fix();if(!n){toast('Temporada terminada');return}
+ const home=n[2],away=n[3],tbl=table(),prox=1+(S.round||0),w=climaDe(home,n[4],n[1]);
+ const amb=matchAmbience(home,away,S.round||0,w,home===mine);
+ const ri=t=>{const k=tbl.findIndex(x=>x.n===t);return k<0?null:{...tbl[k],pos:k+1,dg:tbl[k].gf-tbl[k].gc}};
+ const rh=ri(home),ra=ri(away),idOf=t=>IDS[D.TB.findIndex(x=>x[0]==t)];
+ const badge=t=>logo(idOf(t),46,51,'<svg width="46" height="51" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>');
+ const fmtForm=a=>a.length?`<span class="mpfs">${a.map(x=>`<i class="mpf ${x==='G'?'fw':x==='E'?'fd':'fl'}">${x}</i>`).join('')}</span>`:'<small>Sin datos</small>';
+ const hf=formOfTeam(home),af=formOfTeam(away),fpts=a=>a.reduce((s,x)=>s+(x==='G'?3:x==='E'?1:0),0);
+ const val=(r,k)=>r?r[k]:'—',row=(l,a,b)=>`<div class="mpr"><b>${a}</b><span>${l}</span><b>${b}</b></div>`;
+ const stats=row('Partidos',val(rh,'pj'),val(ra,'pj'))+row('Goles a favor',val(rh,'gf'),val(ra,'gf'))+row('Goles en contra',val(rh,'gc'),val(ra,'gc'));
+ const keys=[];
+ if(amb.derby)keys.push('Derbi regional: la grada y la intensidad van un punto más.');
+ if(amb.decisive)keys.push('Partido decisivo: hay puntos importantes en juego.');
+ if(GRANDES.includes(home)||GRANDES.includes(away))keys.push('Se mide a un rival de gran tirón.');
+ if(amb.hostile)keys.push('Ambiente hostil: la grada apretará.');
+ else if(amb.homeBoost)keys.push('La grada empujará a tu equipo desde el inicio.');
+ if(['lluvia','nieve','niebla'].includes(w.cielo))keys.push(`${w.txt}: el clima puede notarse en el ambiente.`);
+ if(hf.length)keys.push(`${home} suma ${fpts(hf)} de ${hf.length*3} puntos en sus últimos ${hf.length} partidos.`);
+ if(af.length)keys.push(`${away} suma ${fpts(af)} de ${af.length*3} puntos en sus últimos ${af.length} partidos.`);
+ if(!keys.length)keys.push('Partido de Serie BKT: cada punto cuenta en la pelea por el objetivo.');
+ const teamBox=(t,r)=>`<div class="mptm">${badge(t)}<b>${t}</b><small>${r?r.pos+'.º · '+r.pts+' pts':'Sin datos'}</small></div>`;
+ const st=S.tit?'Titular':'Suplente',susp=S.susp>0?`<span>Sancionado${S.susp>1?' ('+S.susp+' partidos)':''}</span>`:'';
+ const stars='★'.repeat(amb.pressure)+'☆'.repeat(5-amb.pressure);
+ open_(`<div class="mph"><div><small>Jornada ${prox} · ${n[0]} · ${n[1]}</small><h2>${home}<em>vs</em>${away}</h2></div><button id="mpx" aria-label="Cerrar">×</button></div>
+ <div class="mpb">
+  <div class="mpleft">
+   <div class="mpteams">${teamBox(home,rh)}<div class="mpvs">VS</div>${teamBox(away,ra)}</div>
+   <div class="mpmeta"><span>${amb.stadium}</span><span>Asistencia estimada: ${Number(amb.count).toLocaleString('de-DE')} (${amb.pct}%)</span>${chipClima(w)}</div>
+   <div class="mpgrid">
+    <div class="mpsc"><h3>Últimos 5</h3><div class="mpfr"><b>${home}</b>${fmtForm(hf)}</div><div class="mpfr"><b>${away}</b>${fmtForm(af)}</div></div>
+    <div class="mpsc"><h3>Temporada</h3>${stats}</div>
+   </div>
+  </div>
+  <div class="mpright">
+   <div class="mpsc"><h3>Claves</h3><ul class="mpkeys">${keys.slice(0,4).map(k=>`<li>${k}</li>`).join('')}</ul></div>
+   <div class="mpyou"><b>Tu situación</b><span>${st}</span>${susp}<span>Míster ${S.mister}%</span><span>Afición ${S.aficion}%</span><span>Presión: ${stars}</span><span>Objetivo: ${c.ch}</span>${S.match&&S.match.r===(S.round||0)?'<span>Partido en pausa</span>':''}</div>
+  </div>
+ </div>
+ <div class="mpfoot"><button id="mpcal">Ver calendario</button><button class="btn" id="mpclose">Cerrar</button></div>`,c,'mprev');
+ $('mpx').onclick=()=>$('ov').classList.remove('on');$('mpclose').onclick=()=>$('ov').classList.remove('on');$('mpcal').onclick=()=>leagueCalOpen();
+}
 function home(){const c=D.CL[S.club];color();screen('home');$('cr').innerHTML=crest(c,34);
 const mine=CLUB[S.club];
 $('tb').innerHTML=table().map((r,i)=>`<div class="row ${r.n==mine?'me':''}" style="border-left-color:${ZONE(i)}"><i>${i+1}</i>${logo(r.id,16,16,'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<span>${tn(r.n)}</span><em>${r.pj}</em><b>${r.pts}</b></div>`).join('');
@@ -4542,14 +7258,13 @@ $('nxm').innerHTML='<h3>Próximo partido<i>Jornada '+(1+(S.round||0))+'</i></h3>
 $('mts').innerHTML='<h3>Calendario</h3><div class="cp">'+up.slice(1).map((m,k)=>{const home=m[2]==mine,o=home?m[3]:m[2];return `<div><small>J${2+(S.round||0)+k}</small>${logo(IDS[D.TB.findIndex(t=>t[0]==o)],18,18,'<svg width="18" height="18" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<p><b>${o}</b><small>${m[0]} · ${m[1]}</small></p><em class="${home?'l':''}">${home?'L':'F'}</em></div>`}).join('')+'</div>';
 $('tc').innerHTML=crest(c,34)+'<small>Ficha y plantilla</small>';$('cn').textContent=c.n;
 $('sq').innerHTML=clubInfo(c)+squad(c,true);
-$('attr').innerHTML=[['Ritmo',74],['Tiro',63],['Pase',70],['Regate',72],['Defensa',38],['Físico',61]].map(bar).join('');
 const[pm,pr]=c.role.split(': '),sem=parseInt(c.pay.replace('.','')),meses=Math.round((Date.UTC(+DUR[S.club].slice(-4),5,30)-fecha(S.day))/2629800000);
 $('ct').innerHTML=`<div class="chd">${crest(c,38)}<div><h1>${c.n}</h1><small>${c.city} · ${c.stad}</small></div></div><div class="ctg"><div><span>Sueldo</span><b>${sem.toLocaleString('de-DE')} €</b><small>por semana · ${(sem*52).toLocaleString('de-DE')} € al año</small></div><div><span>Hasta</span><b>${DUR[S.club]}</b><small>quedan ${meses} meses</small></div><div><span>Rol</span><b>${pm}</b><small>${pr||''}</small></div></div><div class="cmi"><span>Míster</span><b>${c.coach}</b></div>`;
-$('pn').textContent=pname();paintDay();tab(0);requestAnimationFrame(()=>{const m=$('tb').querySelector('.me');$('tb').scrollTop=m.offsetTop-$('tb').offsetTop-$('tb').clientHeight+m.offsetHeight*2})}
-function tab(i){$('adv').style.display=i?'none':'';q('.view').forEach((v,k)=>v.classList.toggle('on',k==i));q('#home [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==i))}
+paintDay();paintProfile();tab(0);requestAnimationFrame(()=>{const m=$('tb').querySelector('.me');$('tb').scrollTop=m.offsetTop-$('tb').offsetTop-$('tb').clientHeight+m.offsetHeight*2})}
+function tab(i){$('adv').style.display=i?'none':'';q('.view').forEach((v,k)=>v.classList.toggle('on',k==i));q('#home [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==i));if(i===1)paintProfile()}
 q('#home [data-t]').forEach(b=>b.onclick=()=>tab(+b.dataset.t));
 $('cr').onclick=()=>tab(0);
-$('adv').onclick=()=>{tab(0);const nx=fix();if(!nx){toast('Temporada terminada');return}if(S.day>=mday(nx)-2){if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){suspended(true);return}preMatch();return}S.day++;S.news++;S.fans+=85;save();paintDay()};
+$('adv').onclick=()=>{tab(0);const nx=fix();if(!nx){toast('Temporada terminada');return}if(S.day>=mday(nx)){if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){suspended(true);return}preMatch();return}S.day++;S.news++;S.fans+=85;save();paintDay()};
 
 function myCal(hist){const mine=CLUB[S.club],prox=1+(S.round||0),flag='<svg width="20" height="20" viewBox="0 0 20 20" style="border-radius:50%"><path fill="#1c8a4a" d="M0 0h7v20H0z"/><path fill="#fff" d="M7 0h6v20H7z"/><path fill="#d03a3a" d="M13 0h7v20h-7z"/></svg>';
 const rows=CAL.jornadas.map((ms,k)=>{const[h,a]=ms.map(m=>m.map(nom)).find(m=>m.includes(mine));return{j:k+1,h,a,r:((S.res||[])[k]||[]).find(x=>x[0]==h&&x[1]==a)}}).filter(m=>hist?m.r:m.j>=prox);
@@ -4557,13 +7272,12 @@ if(hist)rows.reverse();
 $('myc').innerHTML=`<div class="cr h"><span>J</span><span></span><span>Competición</span><span></span><span></span><span>Equipo</span><button id="hst">${hist?'Calendario':'Historial'}</button></div>`+(rows.map(({j,h,a,r})=>{const home=h==mine,rv=home?a:h,id=IDS[D.TB.findIndex(t=>t[0]==rv)];return `<div class="cr${j==prox?' nxt':''}"><span>${j}</span>${flag}<span>Serie BKT</span><em class="${home?'l':''}">${home?'L':'F'}</em>${logo(id,24,24,'<svg width="24" height="24" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<span>${rv}</span><b>${r?r[2]+'-'+r[3]:''}</b></div>`}).join('')||`<div class="mid"><small>${hist?'Aún no has jugado ningún partido':'No quedan partidos'}</small></div>`);
 $('hst').onclick=()=>myCal(!hist);$('myc').scrollTop=0}
 $('mts').onclick=()=>{tab(4);myCal(false)};
-$('nxm').onclick=()=>{const c=D.CL[S.club],mine=CLUB[S.club],prox=1+(S.round||0);
-open_(`<h1>Calendario Serie BKT 2026/27</h1><div class="scroll" id="cal">${CAL.jornadas.map((ms,k)=>{const j=k+1,rd=(S.res||[])[j-1];return `<div class="g" id="j${j}">Jornada ${j} · ${corta(diaJ(j))}</div>`+ms.map(m=>{const[h,a]=m.map(nom),r=rd&&rd.find(x=>x[0]==h&&x[1]==a);return `<div class="pl${h==mine||a==mine?' me':''}"><span style="text-align:right">${tn(h)}</span><i style="width:36px;text-align:center">${r?r[2]+'-'+r[3]:'vs'}</i><span>${tn(a)}</span></div>`}).join('')}).join('')}</div><button class="btn sec" id="x">Cerrar</button>`,c);
-$('x').onclick=()=>$('ov').classList.remove('on');const e=$('j'+Math.min(38,prox));$('cal').scrollTop=e.offsetTop-$('cal').offsetTop};
+$('nxm').onclick=matchPreview;
 // PARTIDO (motor en pixel art adaptado de Pixel Manager)
 const esc=t=>String(t).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
 const pname=()=>(S&&S.name)||NM;
 const ATT={ritmo:74,tiro:63,pase:70,regate:72,defensa:38,fisico:61};
+const ATTRS=[['Ritmo','ritmo'],['Tiro','tiro'],['Pase','pase'],['Regate','regate'],['Defensa','defensa'],['Físico','fisico']];
 const AN={ritmo:'Ritmo',tiro:'Tiro',pase:'Pase',regate:'Regate',defensa:'Defensa',fisico:'Físico'};
 const KITS={Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],Verona:['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f']};
 const STAD_DATA={
@@ -4590,7 +7304,7 @@ const STAD_DATA={
 };
 STAD_DATA['Virtus Entella']=STAD_DATA['V. Entella'];
 const STADS=Object.fromEntries(Object.entries(STAD_DATA).map(([k,v])=>[k,v.name]));
-const STAD_IDS={'V. Entella':'entella','Virtus Entella':'entella','Vicenza':'vicenza','Empoli':'empoli'};
+const STAD_IDS={'V. Entella':'entella','Virtus Entella':'entella','Vicenza':'vicenza','Empoli':'empoli','Catanzaro':'catanzaro','Padova':'padova','Juve Stabia':'juvestabia','Arezzo':'arezzo','Cremonese':'cremonese','Verona':'verona','Cesena':'cesena','Sampdoria':'sampdoria','Benevento':'benevento','Pisa':'pisa','Südtirol':'suedtirol','Carrarese':'carrarese','Avellino':'avellino','Ascoli':'ascoli','Mantova':'mantova','Modena':'modena','Palermo':'palermo'};
 const DERBIS=[['Empoli','Pisa'],['Verona','Vicenza'],['Sampdoria','V. Entella'],['Avellino','Benevento']];
 const GRANDES=['Palermo','Sampdoria','Verona'];
 function esDerbiRegional(a,b){return DERBIS.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));}
@@ -4607,7 +7321,7 @@ function sinGanar(team,n=4){
 // asistencia y ambiente de un partido: 60% base, modificadores y límites 35-100%
 function matchAmbience(home,away,round,weather,atHome){
  const info=STAD_DATA[home]||{name:(clubOf(home)&&clubOf(home).stad)||STADS[home]||home,cap:12000,pressure:1};
- const cap=info.cap,isLeague=round!=null,userHome=atHome===undefined?home===CLUB[S.club]:!!atHome;
+ const cap=(DB[home]&&DB[home].cap!=null)?DB[home].cap:info.cap,isLeague=round!=null,userHome=atHome===undefined?home===CLUB[S.club]:!!atHome;
  let raw=60;const mods=[],add=(k,v)=>{if(!v)return;raw+=v;mods.push([k,v]);};
  const derby=esDerbiRegional(home,away);if(derby)add('Derbi regional',30);
  let decisive=false;
@@ -4675,11 +7389,11 @@ if(dist(k[0][0],a[0])<110)a=[dist(k[0][0],'#f4f4f4')>150?'#f4f4f4':'#16161c',k[1
 const up=s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z0-9 &.'-]/g,'');
 const side=(n,c)=>({n:up(tn(n)),a:up(tn(n).replace('V. ','')).slice(0,3),c1:c[0],c2:c[1],coach:up(team(n).coach)||'MISTER',kit:null,gk:null});
 const stad=(clubOf(M.h)&&clubOf(M.h).stad)||STADS[M.h]||M.h;
-const sid=STAD_IDS[M.h]||'';
-const info=STAD_DATA[M.h]||{name:stad,cap:12000,pressure:1};
+const tmh=DB[M.h]||{},sid=tmh.sid!=null?tmh.sid:(STAD_IDS[M.h]||'');
+const info=Object.assign({},STAD_DATA[M.h]||{name:stad,cap:12000,pressure:1});if(tmh.cap!=null)info.cap=tmh.cap;
 const fx=M.friendly?null:fix(),wx=fx?climaDe(fx[2],fx[4],fx[1]):null,hr=fx?parseInt(fx[1]):0;
 const amb=matchAmbience(M.h,M.a,M.friendly?null:(S.round||0),wx,!!M.home);
-const C={name:M.friendly?'AMISTOSO':'SERIE BKT',champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
+const C={name:M.friendly?'AMISTOSO':'SERIE BKT',champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli'||sid==='catanzaro'||sid==='padova'||sid==='juvestabia'||sid==='arezzo'||sid==='cremonese'||sid==='verona'||sid==='cesena'||sid==='sampdoria'||sid==='benevento'||sid==='pisa'||sid==='suedtirol'||sid==='carrarese'||sid==='avellino'||sid==='ascoli'||sid==='mantova'||sid==='modena'||sid==='palermo')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
 [C.home,C.away].forEach((T,i)=>{const K=KIT3[nm[i]];if(!K||kitOfN(nm[i])[0]!==K.base)return;
  const alt=i&&dist(C.home.c1,K.home.c1)<110,kt=alt?K.away:K.home;T.kit=kt;T.c1=kt.c1;T.c2=kt.c2;T.gk=K.gk;});
 const tac={form:'4-5-1',men:0,pres:1};
@@ -4937,12 +7651,12 @@ const chipClima=w=>`<b class="wx" title="${w.txt}">${icoClima(w.cielo)}${w.temp}
 // frío: partidos de diciembre a febrero
 const esFrio=()=>{if(!hasSave())return false;const n=fix();return !!n&&[11,0,1].includes(fecha(mday(n)).getUTCMonth())};
 function ropaFrio(l){if(!l.ml&&!l.th)l.ml=1;if(l.ml)l.th=null}
-function ropaPartido(l){if(!l)return l;const c=Object.assign({},l.cara||l);if(esFrio())ropaFrio(c);else{c.ml=0;c.th=null;c.gl=null}return c}
+function ropaPartido(l){if(!l)return l;const c=Object.assign({},l.cara||l);if(!l.kitSet){if(esFrio())ropaFrio(c);else{c.ml=0;c.th=null;c.gl=null}}return c}
 function avatar(box,look,kit,num,change,soloRopa){
  box.innerHTML='<div class="av2"><canvas width="32" height="66"></canvas><div></div></div>';
  const cv=box.querySelector('canvas');let col=box.querySelector('.av2>div');const x=cv.getContext('2d');let back=false;const marks=[];
  const paint=(c,cara,back)=>{c.clearRect(0,0,32,66);c.save();c.translate(0,5);PJ.draw(c,PJ.look(cara,{kit:{c1:kit[0],c2:kit[1],short:'#f4f4f4',sock:kit[0]},num,numColor:ink(kit[0])}),{back});c.restore()};
- const draw=()=>{paint(x,soloRopa===true?ropaPartido(look):look.cara||look,back);marks.forEach(f=>f())};
+ const draw=()=>{paint(x,soloRopa===true||soloRopa==='app'?ropaPartido(look):look.cara||look,back);marks.forEach(f=>f())};
  // miniatura de la cabeza con cada peinado o barba sobre el jugador actual
  const tmp=document.createElement('canvas');tmp.width=32;tmp.height=66;const tx=tmp.getContext('2d');
  const thumbs=(title,opts,key)=>{const e=document.createElement('em');e.textContent=title;const d=document.createElement('div');d.className='opts';col.append(e,d);
@@ -4965,15 +7679,14 @@ function avatar(box,look,kit,num,change,soloRopa){
  }
  const COL=[['#f2f2f2','Blanca'],['#17181c','Negra'],['#1f6fd6','Azul'],['#e0231c','Roja'],['#f2c230','Amarilla']];
  if(soloRopa===true){
-  if(esFrio()){ropaFrio(look);
-   group('Manga',[[1,'Larga'],[0,'Corta con térmica']],()=>look.ml?1:0,v=>{look.ml=v;look.th=v?null:look.th||COL[0][0];avatar(box,look,kit,num,change,true)});
-   if(!look.ml)group('Color de la térmica',COL.map(([c,n])=>[c,n,c]),()=>look.th,v=>look.th=v);
-   group('Guantes',[[null,'Sin guantes']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.gl||null,v=>look.gl=v);
-  }else{const e=document.createElement('em');e.textContent='Hace buen tiempo: manga corta, sin térmica ni guantes';col.append(e)}
- }else if(!cols){
- group('Manga',[[0,'Corta'],[1,'Larga']],()=>look.ml||0,v=>look.ml=v);
- group('Térmica',[[null,'Sin térmica']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.th||null,v=>look.th=v);
- group('Guantes',[[null,'Sin guantes']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.gl||null,v=>look.gl=v);
+  const e=document.createElement('em');e.textContent=esFrio()?'Hace frío: elige manga, térmica y guantes':'Elige manga, térmica y guantes';col.append(e);
+  group('Manga',[[0,'Corta'],[1,'Larga']],()=>look.ml?1:0,v=>{look.ml=v;look.kitSet=1});
+  group('Térmica',[[null,'Sin térmica']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.th||null,v=>{look.th=v;look.kitSet=1});
+  group('Guantes',[[null,'Sin guantes']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.gl||null,v=>{look.gl=v;look.kitSet=1});
+ }else if(!cols&&soloRopa!=='app'){
+ group('Manga',[[0,'Corta'],[1,'Larga']],()=>look.ml||0,v=>{look.ml=v;look.kitSet=1});
+ group('Térmica',[[null,'Sin térmica']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.th||null,v=>{look.th=v;look.kitSet=1});
+ group('Guantes',[[null,'Sin guantes']].concat(COL.map(([c,n])=>[c,n,c])),()=>look.gl||null,v=>{look.gl=v;look.kitSet=1});
  }
  if(cols){col=box2;const h=document.createElement('em');h.textContent='Toca el dibujo para girarlo';h.className='giro';box.firstChild.append(h);draw();return}
  const h=document.createElement('em');h.textContent='Toca el dibujo para verlo de espaldas';col.append(h);draw();
@@ -5015,13 +7728,13 @@ function pickField(l,title,val,opts,on){
   else{const G=[['Portería',['POR']],['Defensa',['DFC','LD','LI']],['Centro del campo',['MCD','MC','MCO','MD','MI']],['Ataque',['ED','EI','SD','DC']]];
    pickOpen('Elige posición',G.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==val?' class="on"':''}><b>${v}</b><span>${v=='POR'?'Portero':POSNOM[v]}</span></button>`).join('')}</div>`).join(''))}
   q('#ovbox [data-v]').forEach(x=>x.onclick=()=>choose(x.dataset.v))}}
-function field(wrap,label,val,type,opts,on){
+function field(wrap,label,val,type,opts,on,max){
  const l=document.createElement('label');l.textContent=label;let i;
  if(type=='pick'){pickField(l,label,val,opts,on);wrap.append(l);return}
  if(opts){i=document.createElement('select');opts.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;i.append(o)})}
  else{i=document.createElement('input');i.type=type;i.maxLength=60}
  i.value=val==null?'':val;
- const h=()=>{if(type=='number'&&i.value==='')return;on(type=='number'?Math.max(0,Math.min(99,Math.round(+i.value)||0)):clean(i.value));saveDB()};
+ const h=()=>{if(type=='number'&&i.value==='')return;on(type=='number'?Math.max(0,Math.min(max||99,Math.round(+i.value)||0)):clean(i.value));saveDB()};
  i.oninput=h;if(opts)i.onchange=h;l.append(i);wrap.append(l);
 }
 function listBtn(box,text,on,fn){const b=document.createElement('button');b.textContent=text;if(on)b.className='on';b.onclick=()=>{box.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e===b));fn()};box.append(b);return b}
@@ -5042,7 +7755,9 @@ function form(reset){
   tab('Restaurar equipo',false,()=>{delete DB[eK];saveDB();teamList();playerList();form();toast('Equipo restaurado')});
   grid.className='flds';
   const f=(lb,key,type)=>field(grid,lb,t[key],type||'text',null,v=>{edit()[key]=v;if(key=='name')label(v)});
-  f('Nombre','name');f('Estadio','stad');f('Entrenador','coach');f('Ciudad','city');f('Color principal','c','color');f('Color secundario','c2','color');
+  f('Nombre','name');f('Estadio','stad');
+  field(grid,'Aforo del estadio',t.cap!=null?t.cap:(STAD_DATA[eK]||{cap:12000}).cap,'number',null,v=>{edit().cap=v},99999);
+  field(grid,'Diseño del estadio',t.sid!=null?t.sid:(STAD_IDS[eK]||''),'text',[['','Genérico'],['entella','Entella (Sannazzari)'],['vicenza','Vicenza (Menti)'],['empoli','Empoli (Castellani)'],['catanzaro','Catanzaro (Ceravolo)'],['padova','Padova (Euganeo)'],['juvestabia','Juve Stabia (Menti)'],['arezzo','Arezzo (Città di Arezzo)'],['cremonese','Cremonese (Zini)'],['verona','Hellas Verona (Bentegodi)'],['cesena','Cesena (Manuzzi)'],['sampdoria','Sampdoria (Ferraris)'],['benevento','Benevento (Vigorito)'],['pisa','Pisa (Arena Garibaldi)'],['suedtirol','Südtirol (Druso)'],['carrarese','Carrarese (dei Marmi)'],['avellino','Avellino (Partenio)'],['ascoli','Ascoli (Del Duca)'],['mantova','Mantova (Martelli)'],['modena','Modena (Braglia)'],['palermo','Palermo (Barbera)']],v=>{edit().sid=v});f('Entrenador','coach');f('Ciudad','city');f('Color principal','c','color');f('Color secundario','c2','color');
   if(CLUB.includes(eK)){f('Región','reg');f('Tu rol','role');f('Sueldo que te ofrecen','pay');f('Objetivo','ch')}
  }else{
   const p=t.players[eP],set=(key,v)=>{const q=edit().players[eP];q[key]=v;if(key=='n'||key=='num')label(q.num+' · '+q.n)};
@@ -5074,9 +7789,13 @@ function importDB(text){
 }
 $('efile').onchange=()=>{const f=$('efile').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importDB(r.result);eP=-1;editor();toast(n+' equipos importados')}catch(e){toast('Ese archivo no es una base de datos válida')}$('efile').value=''};r.readAsText(f)};
 function ropa(back){if(!S.look)S.look=Object.assign({},newLook('me19',pname(),'es'));
- const c=D.CL[S.club];open_(`<h1>Tu equipación${esFrio()?' · hace frío':''}</h1><div class="scroll" id="rbox"></div><button class="btn" id="x">Listo</button>`,c);
- avatar($('rbox'),S.look,[c.c,c.c2],myNum(),save,true);$('x').onclick=()=>{save();back?back():$('ov').classList.remove('on')}}
-$('ropa').onclick=()=>ropa();
+ const c=D.CL[S.club];if(!S.look.kitSet){const e=ropaPartido(S.look);S.look.ml=e.ml?1:0;S.look.th=e.th||null;S.look.gl=e.gl||null}
+ open_(`<div class="mph"><div><small>Perfil${esFrio()?' · hace frío':''}</small><h2>Tu equipación</h2></div></div><div class="mpb"><div class="scroll" id="rbox"></div></div><div class="mpfoot"><button class="btn" id="x">Listo</button></div>`,c,'mprev mav');
+ avatar($('rbox'),S.look,[c.c,c.c2],myNum(),save,true);$('x').onclick=()=>{save();back?back():$('ov').classList.remove('on');paintProfile()}}
+function aspecto(){if(!S.look)S.look=Object.assign({},newLook('me19',pname(),'es'));
+ const c=D.CL[S.club];open_(`<div class="mph"><div><small>Perfil</small><h2>Tu aspecto</h2></div></div><div class="mpb"><div class="scroll" id="rbox"></div></div><div class="mpfoot"><button class="btn" id="x">Listo</button></div>`,c,'mprev mav');
+ avatar($('rbox'),S.look,[c.c,c.c2],myNum(),save,'app');$('x').onclick=()=>{save();$('ov').classList.remove('on');paintProfile()}}
+$('ropa').onclick=()=>ropa();$('aspecto').onclick=aspecto;$('pav').onclick=aspecto;
 applyDB();menu();
 </script>
 </body></html>
