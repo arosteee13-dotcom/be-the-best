@@ -8245,11 +8245,11 @@ function lgPlan(){
  return{season,A,B,upC,A2,B2,C2};
 }
 /* ---------- club del jugador ---------- */
-const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Antonio Conte',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'}};
+const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Stadio Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Antonio Conte',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'}};
 function ensureClubEntry(name){
  let i=CLUB.indexOf(name);if(i>=0)return i;
- const g=LGREG[name]||{},k=KITS[name],col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name),meta=A_CLUB_META[name]||{};
- const c={n:name,s:name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase(),c:col,c2,city:meta.city||name,reg:meta.reg||'Italia',coach:meta.coach||lgCoach(name),cnote:'',stad:meta.stad||('Estadio de '+name),pos:0,pts:0,role:'Rotación',pay:inA?'6.500 € / semana':'1.800 € / semana',ch:'',nx:[],sq:{}};
+ const g=LGREG[name]||{},k=KITS[name],sd=STAD_DATA[name]||{},col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name),meta=A_CLUB_META[name]||{};
+ const c={n:name,s:name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase(),c:col,c2,city:meta.city||sd.city||name,reg:meta.reg||'Italia',coach:meta.coach||lgCoach(name),cnote:'',stad:meta.stad||sd.name||('Estadio de '+name),pos:0,pts:0,role:'Rotación',pay:inA?'6.500 € / semana':'1.800 € / semana',ch:'',nx:[],sq:{}};
  D.CL.push(c);CLUB.push(name);ORIG.cl.push({n:c.n,c:col,c2,city:c.city,reg:c.reg,coach:c.coach,cnote:'',stad:c.stad,role:c.role,pay:c.pay,ch:c.ch});
  return D.CL.length-1;
 }
@@ -9100,9 +9100,26 @@ function applyEvo(sq){const ev=S&&S.evo;if(!ev)return sq;
  return sq}
 const KITS={Inter:['#0066b3','#111114'],Napoli:['#1b8fd6','#ffffff'],Juventus:['#f2f2f2','#111114'],Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],'Hellas Verona':['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f']};
 const STAD_DATA={
- Inter:{name:'Giuseppe Meazza',city:'Milán',cap:75817,pressure:5},
- Napoli:{name:'Stadio Diego Armando Maradona',city:'Nápoles',cap:54726,pressure:5},
-  Juventus:{name:'Allianz Stadium',city:'Turín',cap:41507,pressure:5},
+ Inter:{name:'Stadio Giuseppe Meazza',city:'Milán',cap:75710,pressure:5},
+ Milan:{name:'San Siro',city:'Milán',cap:75710,pressure:5},
+ Roma:{name:'Stadio Olimpico',city:'Roma',cap:70634,pressure:5},
+ Lazio:{name:'Stadio Olimpico',city:'Roma',cap:70634,pressure:4},
+ Napoli:{name:'Stadio Diego Armando Maradona',city:'Nápoles',cap:54732,pressure:5},
+ Fiorentina:{name:'Stadio Artemio Franchi',city:'Florencia',cap:43118,pressure:4},
+ Juventus:{name:'Allianz Stadium',city:'Turín',cap:41507,pressure:5},
+ Bologna:{name:"Stadio Renato Dall'Ara",city:'Bolonia',cap:38279,pressure:4},
+ Genoa:{name:'Stadio Luigi Ferraris',city:'Génova',cap:33205,pressure:4},
+ Lecce:{name:'Stadio Via del Mare',city:'Lecce',cap:30354,pressure:3},
+ Torino:{name:'Stadio Olimpico Grande Torino',city:'Turín',cap:28177,pressure:4},
+ Udinese:{name:'Bluenergy Stadium',city:'Údine',cap:25132,pressure:3},
+ Atalanta:{name:'New Balance Arena',city:'Bérgamo',cap:23439,pressure:4},
+ Parma:{name:'Stadio Ennio Tardini',city:'Parma',cap:22352,pressure:3},
+ Sassuolo:{name:'Mapei Stadium – Città del Tricolore',city:'Reggio Emilia',cap:21515,pressure:3},
+ Monza:{name:'Stadio Brianteo (U-Power Stadium)',city:'Monza',cap:17102,pressure:2},
+ Cagliari:{name:'Unipol Domus',city:'Cagliari',cap:16416,pressure:3},
+ Frosinone:{name:'Stadio Benito Stirpe',city:'Frosinone',cap:16227,pressure:2},
+ Como:{name:'Stadio Giuseppe Sinigaglia',city:'Como',cap:13602,pressure:2},
+ Venezia:{name:'Stadio Pier Luigi Penzo',city:'Venecia',cap:12048,pressure:3},
  Palermo:{name:'Renzo Barbera',city:'Palermo',cap:36365,pressure:5},
  Sampdoria:{name:'Luigi Ferraris',city:'Génova',cap:33205,pressure:5},
  Padova:{name:'Comunale Euganeo',city:'Padua',cap:11700,pressure:3},
