@@ -5483,7 +5483,7 @@ function forwardContext(p){
  const line=offX(p.team);
  return {atk,goalX,spaceAhead,pressAhead,pastLine:p.x*atk>line*atk+0.2,attackHalf:p.x*atk>CX*atk};
 }
-let _boxPass=false;
+let _boxPass=false,_deadPass=false;
 const PCH=[0,0],PNEED=[6,6];
 const ATKST={state:['pos','pos'],until:[0,0],zone:[0,0],stale:[0,0],lastTeam:-1};
 function resetAttackState(){ATKST.state=['pos','pos'];ATKST.until=[0,0];ATKST.zone=[0,0];ATKST.stale=[0,0];ATKST.lastTeam=-1}
@@ -5514,6 +5514,19 @@ function callTrust(){
  return clamp(0.55*(coach/100)+0.45*((grl-40)/59),0,1);
 }
 function passTiming(p){return clamp(0.35+0.9*ANe(p,'pas')+0.55*ANe(p,'vis'),0,1)}
+function freeBoxMate(p){
+ const gx=sideOf(p.team)?GLX:GRX;
+ for(const q of players){
+  if(q.team!==p.team||q===p||q.gk||q.subOut)continue;
+  if(Math.abs(q.x-gx)>16.5||Math.abs(q.y-GYM)>20.16||isOff(q,p.x))continue;
+  let free=10,lane=10;
+  for(const o of players){if(o.team===p.team||o.subOut)continue;free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,t=((o.x-p.x)*dx+(o.y-p.y)*dy)/(d*d);if(t>0.08&&t<1)lane=Math.min(lane,segD(o.x,o.y,p.x,p.y,q.x,q.y));}
+  if(free>3.2&&lane>1.6)return true;
+ }
+ return false;
+}
+function boxDefenders(p){const gx=sideOf(p.team)?GLX:GRX;let n=0;for(const q of players)if(q.team!==p.team&&!q.gk&&!q.subOut&&Math.abs(q.x-gx)<16.5&&Math.abs(q.y-GYM)<20.16)n++;return n;}
+function hasDeadPass(p){const gx=sideOf(p.team)?GLX:GRX,dg=Math.hypot(gx-p.x,GYM-p.y);return dg<20&&Math.abs(p.y-GYM)>Math.max(6,dg*0.4)&&boxDefenders(p)<=1&&freeBoxMate(p)}
 function aiPass(p,force){
  const atk=sideOf(p.team)?-1:1,ownG=sideOf(p.team)?GRX:GLX,ctx=forwardContext(p),attackHalf=ctx.attackHalf;let best=null,bs=-1e9,bestFwd=null,bsF=-1e9;
  const pressed=!!nearestOpp(p,3),inOwn=Math.abs(p.x-ownG)<28,bld=Math.abs(p.x-ownG)<45&&!nearestOpp(p,1.8),prN=players.filter(o=>o.team!==p.team&&!o.gk&&Math.hypot(o.x-p.x,o.y-p.y)<8).length,vis=ANe(p,'vis'),tac=TAC[p.team],men=tac.men,pres=tac.pres,style=sitOf(p.team)===2?'directo':tac.style,width=tac.width,role=roleOf(p.team,p.role),transition=ball.lastKick&&ball.lastKick.team!==p.team;// salida de balon paciente;
@@ -5523,6 +5536,8 @@ function aiPass(p,force){
  const gX=sideOf(p.team)?GLX:GRX,wingZ=(atk>0?p.x>82:p.x<23)&&(p.y<12||p.y>56);// banda cerca del fondo
  const canBack=force||!attackHalf||bld||chainOn||wingZ||(!!ctx.pressAhead&&ctx.spaceAhead<3);
  const farGoal=Math.hypot((sideOf(p.team)?GLX:GRX)-p.x,GYM-p.y)>22;
+ const runners=wingZ?players.filter(q=>q.team===p.team&&!q.gk&&!q.subOut&&q!==p&&Math.abs(q.x-gX)<12&&Math.abs(q.y-GYM)<10).length:0,
+  smallDef=wingZ?players.filter(q=>q.team!==p.team&&!q.gk&&!q.subOut&&Math.abs(q.x-gX)<12&&Math.abs(q.y-GYM)<10).length:0;
  for(const q of players){
   if(q.team!==p.team||q===p||q.subOut)continue;
   const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<3||d>40)continue;
@@ -5565,8 +5580,8 @@ function aiPass(p,force){
   if(counter&&fwd>4&&free>2.5&&lane>1.2&&runFwd>0.8){s=s*1.7+22+Math.min(40,runFwd*4);if(q.isUser)s+=60;}
   if(wingZ){
    const dgq=Math.hypot(gX-q.x,GYM-q.y);
-   if(dgq<18&&Math.abs(q.y-GYM)<20&&free>2)s+=26;// centro al area
-   else if(fwd<-1&&dgq>13&&dgq<25&&free>3)s+=22;// pase atras al borde del area
+   if(dgq<18&&Math.abs(q.y-GYM)<20&&free>2)s+=runners>0?36:8;// centro al area
+   else if(fwd<-1&&dgq>13&&dgq<25&&free>3&&q.role>=5)s+=22+(smallDef>runners?14:0);// cutback a la frontal
    if(Math.abs(q.x-gX)<8&&Math.abs(q.y-GYM)>16)s-=15;
   }
   if(width==='ancha'&&Math.abs(q.y-GYM)>14)s+=6;else if(width==='estrecha'&&Math.abs(q.y-GYM)<8)s+=4;
@@ -5587,11 +5602,12 @@ function aiPass(p,force){
   if(q.isUser){s+=10;if(inp.callT>0)s+=70+(q.x*atk<CX*atk?20+45*trust:0);}
   if(tight>=2&&!q.gk){if(q.isUser&&inp.callT>0)s-=45*(1-trust);else s-=65;}
   if(_boxPass&&Math.hypot((sideOf(p.team)?GLX:GRX)-q.x,GYM-q.y)<18&&Math.abs(q.y-GYM)<20&&free>2.5&&fwd>-1)s+=28;
+  if(_deadPass&&Math.abs(q.x-(sideOf(p.team)?GLX:GRX))<16.5&&Math.abs(q.y-GYM)<20.16&&free>2.5&&lane>1.5)s+=90;
   if(fwd>=-0.6&&s>bsF){bsF=s;bestFwd=q;}
   if(s>bs){bs=s;best=q;}
  }
  if(attackHalf&&!canBack&&best&&((best.x-p.x)*atk<-0.8)){if(bestFwd)best=bestFwd;else if(!force)return;}
- if(best&&!pressed&&!best.isUser&&!p.gk&&p.role>=9&&best.role>=9&&Math.random()<0.75)return;// delantero con espacio: sigue avanzando o chuta
+ if(best&&!_deadPass&&!pressed&&!best.isUser&&!p.gk&&p.role>=9&&best.role>=9&&Math.random()<0.75)return;// delantero con espacio: sigue avanzando o chuta
  if(best){PCH[p.team]++;doPass(p,best)}else if(p.gk)clearKick(p);
 }
 function aiShoot(p){
@@ -5903,13 +5919,19 @@ function aiMove(p){
   else if(p.dribCD<=0&&o&&Math.random()<(0.03+0.10*ANe(p,'reg'))*(role==='w_inverted'||role==='st_mobile'?1.4:1)){p.dribT=14+Math.round(8*ANe(p,'reg'));p.dribCD=110;p.immune=24+Math.round(12*ANe(p,'reg'));}
   if(p.forcePass&&Math.random()<0.2){p.forcePass=false;aiPass(p,true);}
   else if(--p.decide<=0){
-   const tempoF=t.tempo==='rapido'?0.72:t.tempo==='lento'?1.38:1,roleShot=role==='st_poacher'?0.18:role==='st_mobile'||role==='w_inverted'?0.06:role==='st_target'?-0.05:0;
-   p.decide=Math.round((10+(Math.random()*16|0))*tempoF);
-   const dg=Math.hypot(goalX-p.x,GYM-p.y),blk=dg>9&&players.some(o=>o.team!==p.team&&!o.gk&&!o.subOut&&(o.x-p.x)*atk>0.5&&(o.x-goalX)*atk<0&&segD(o.x,o.y,p.x,p.y,goalX,GYM)<1.7),angBad=dg>13&&Math.abs(p.y-GYM)>Math.max(14,dg*0.75),badShot=blk||angBad,parkClr=sitOf(p.team)===2&&Math.abs(p.x-ownGoalX)<34&&!!nearestOpp(p,3.5)&&Math.random()<0.5,canShoot=dg<22&&Math.abs(p.x-goalX)>1&&!badShot,// solo se tira a menos de 22 m
+   const tempoF=t.tempo==='rapido'?0.72:t.tempo==='lento'?1.38:1,roleShot=role==='st_poacher'?0.34:role==='st_mobile'?0.20:role==='st_target'?0.10:role==='w_inverted'?0.14:role==='w_classic'?0.06:role==='am_ss'?0.05:0;
+   p.decide=Math.round(((role==='st_poacher'?7:10)+(Math.random()*(role==='st_poacher'?10:16)|0))*tempoF);
+   const dg=Math.hypot(goalX-p.x,GYM-p.y),shotBlocked=r=>players.some(o=>o.team!==p.team&&!o.gk&&!o.subOut&&(o.x-p.x)*atk>0.5&&(o.x-goalX)*atk<0&&segD(o.x,o.y,p.x,p.y,goalX,GYM)<r),blk=dg>9&&shotBlocked(1.7),blkLong=dg>9&&shotBlocked(2.2),angBad=Math.abs(p.y-GYM)>Math.max(8,dg*0.7),badShot=blk||angBad,longOK=dg<27&&dg>=22&&AV(p,'lej')>=78&&!angBad&&!blkLong,parkClr=sitOf(p.team)===2&&Math.abs(p.x-ownGoalX)<34&&!!nearestOpp(p,3.5)&&Math.random()<0.5,canShoot=(dg<22&&!badShot||longOK)&&Math.abs(p.x-goalX)>1,
     shotChance=(0.35+0.65*Math.max(0,1-dg/22))*(1+roleShot),fctx=forwardContext(p),hasSpace=fctx.attackHalf&&fctx.spaceAhead>3&&!fctx.pressAhead,
-    passUrge=(badShot&&dg<26&&Math.random()<0.6)||!hasSpace&&(!!nearestOpp(p,2)||Math.random()<(Math.abs(p.x-ownGoalX)<45?0.3:dg>22?0.12:0.14));
+    passUrge=(badShot&&dg<28&&Math.random()<0.8)||!hasSpace&&(!!nearestOpp(p,2)||Math.random()<(Math.abs(p.x-ownGoalX)<45?0.3:dg>22?0.12:0.14)),
+    dribbleAdv=(role==='st_poacher'||role==='st_mobile'||role==='st_target'||/^w_/.test(role))&&hasSpace&&!nearestOpp(p,2.5)&&dg>(role==='st_poacher'?13:16),deadPass=hasDeadPass(p);
    const defProf=isDef&&p.x*atk<CX*atk+10?buildProfile(p.team):null,defClear=!!defProf&&S.state==='play'&&!hasSpace&&!!nearestOpp(p,1.25+(1-defProf.patience)*1.15)&&Math.random()<0.25+(1-defProf.patience)*0.6;
-   if(defClear)clearKick(p);else if(parkClr)clearKick(p);else if(canShoot&&Math.random()<shotChance*(nearestOpp(p,1.3)?0.7:1)*(1+t.men*0.22+(ANe(p,'fin')-0.5)*0.3))aiShoot(p);else if(passUrge){_boxPass=badShot;aiPass(p);_boxPass=false}
+   if(deadPass){_deadPass=true;aiPass(p);_deadPass=false}
+   else if(defClear)clearKick(p);
+   else if(parkClr)clearKick(p);
+   else if(dribbleAdv){}
+   else if(canShoot&&Math.random()<shotChance*(nearestOpp(p,1.3)?0.7:1)*(1+t.men*0.22+(ANe(p,'fin')-0.5)*0.3))aiShoot(p);
+   else if(passUrge){_boxPass=badShot;aiPass(p);_boxPass=false}
   }
  }else if(own===null){
   if(chasers[p.team].includes(p)){tx=ball.x+ball.vx*12;ty=ball.y+ball.vy*12;sp*=1.04+0.08*ANe(p,'ace');}
