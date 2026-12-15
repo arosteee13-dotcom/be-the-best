@@ -7907,10 +7907,10 @@ function avatar(box,look,kit,num,change,soloRopa){
  if(soloRopa!==true){
  colm();
  group('Piel',SKS.map((c,i)=>[i,'Piel '+(i+1),c]),()=>look.s,v=>look.s=v);
- colm();thumbs('Peinado',HAIRN,'st');
  group('Color de pelo',HRS.map((c,i)=>[i,'Pelo '+(i+1),c]),()=>look.h,v=>look.h=v);
- colm();thumbs('Barba',BEARDN,'b');
  group('Color de barba',[[null,'Como el pelo']].concat(HRS.map((c,i)=>[i,'Barba '+(i+1),c])),()=>look.bc,v=>look.bc=v);
+ colm();thumbs('Peinado',HAIRN,'st');
+ colm();thumbs('Barba',BEARDN,'b');
  }
  const COL=[['#f2f2f2','Blanca'],['#17181c','Negra'],['#1f6fd6','Azul'],['#e0231c','Roja'],['#f2c230','Amarilla']];
  if(soloRopa===true){
