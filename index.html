@@ -371,7 +371,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.sqm .sqm-top3>div{background:#141a28;border:1px solid #282f42;padding:5px 8px;text-align:center}
 #ovbox.sqm .sqm-top3 span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
 #ovbox.sqm .sqm-top3 b{display:block;font:italic 900 12px system-ui;color:#ffd21f;text-transform:uppercase}
-#ovbox.sqm .sqpitch{position:relative;width:100%;max-width:380px;aspect-ratio:375/180;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin:0 auto 8px}
+#ovbox.sqm .sqpitch{position:relative;width:100%;max-width:380px;aspect-ratio:375/220;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin:0 auto 8px}
 #ovbox.sqm .sqpitchbg{position:absolute;inset:0;width:100%;height:100%}
 #ovbox.sqm .sqn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:60px;text-align:center}
 #ovbox.sqm .sqn .sqf{position:relative;width:30px;height:30px}#ovbox.sqm .sqn .sqf img{width:30px;height:30px;image-rendering:pixelated;border-radius:50%;background:#141a28;border:1px solid #ffffff80;box-shadow:0 2px 5px #0008}
@@ -389,7 +389,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.sqm .sqm-kits img{width:92px;height:190px;image-rendering:pixelated;background:#141a28;border:1px solid #282f42;padding:4px}
 #ovbox.sqm .sqm-kits figcaption{font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
 #ovbox.sqm .sqm-stad{display:flex;flex-direction:column;gap:8px}
-#ovbox.sqm .sqm-stadsvg{width:100%;max-width:380px;aspect-ratio:375/180;margin:0 auto;display:block;border:1px solid #282f42;background:#0c1528}
+#ovbox.sqm .sqm-stadimg{width:100%;max-width:360px;aspect-ratio:560/300;margin:0 auto;display:block;border:1px solid #282f42;background:#0c1528;image-rendering:pixelated;object-fit:cover}
 #ovbox.sqm .sqm-stadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:380px;margin:0 auto}
 #ovbox.sqm .sqm-stadgrid>div{background:#141a28;border:1px solid #282f42;padding:5px 8px}
 #ovbox.sqm .sqm-stadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
@@ -7018,6 +7018,7 @@ function stepDrill(){
 const API={
  setup(cfg){setupMatch(cfg);},
  frame(n,draw){for(let i=0;i<n&&S.state!=='end';i++){step();}if(draw!==false)render();},
+ stadiumArt(c){const old=S.time;S.time='dia';try{if(c.stadiumId==='entella')buildAerialEntella(c);else if(c.stadiumId==='vicenza')buildAerialVicenza(c);else if(c.stadiumId==='empoli')buildAerialEmpoli(c);else if(c.stadiumId==='catanzaro')buildAerialCatanzaro(c);else if(c.stadiumId==='padova')buildAerialPadova(c);else if(c.stadiumId==='juvestabia')buildAerialJuveStabia(c);else if(c.stadiumId==='arezzo')buildAerialArezzo(c);else if(c.stadiumId==='cremonese')buildAerialCremonese(c);else if(c.stadiumId==='verona')buildAerialVerona(c);else if(c.stadiumId==='cesena')buildAerialCesena(c);else if(c.stadiumId==='sampdoria')buildAerialSampdoria(c);else if(c.stadiumId==='benevento')buildAerialBenevento(c);else if(c.stadiumId==='pisa')buildAerialPisa(c);else if(c.stadiumId==='suedtirol')buildAerialSuedtirol(c);else if(c.stadiumId==='carrarese')buildAerialCarrarese(c);else if(c.stadiumId==='avellino')buildAerialAvellino(c);else if(c.stadiumId==='ascoli')buildAerialAscoli(c);else if(c.stadiumId==='mantova')buildAerialMantova(c);else if(c.stadiumId==='modena')buildAerialModena(c);else if(c.stadiumId==='palermo')buildAerialPalermo(c);else buildAerial(c);return aerC.toDataURL()}finally{S.time=old}},
  warmup(){startWarm();},
  skipAll(){let guard=0;while(S.state!=='end'&&guard++<60000){if(S.state==='half'&&S.halfWait)S.halfWait=false;step();}},
  halfContinue(){if(S.state==='half'&&S.halfWait){S.halfWait=false;S.halfT=0;}},
@@ -7201,9 +7202,10 @@ function openTeam(c){
  const kitImg=(kt,gk)=>{const cv=document.createElement('canvas');cv.width=32;cv.height=66;const g=cv.getContext('2d');g.translate(0,5);PJ.draw(g,PJ.look({s:1,h:4,st:0,b:0,f:0},{kit:kt,boots:'#111111',num:gk?1:10,numColor:ink(kt.c1),gk:!!gk}),{a:[0,0]});return cv.toDataURL()};
  const drawKits=()=>{const K=kitsDe(tname),cards=[['Local',K.l,0],['Visitante',K.v,0],['Portero',K.g,1]];
   return `<div class="sqm-kits">${cards.map(([n,kt,gk])=>`<figure><img alt="" src="${kitImg(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('')}</div>${K.ok?'':'<p class="mut">El club usa una equipación genérica basada en sus colores.</p>'}`};
+ let stadURL='';
  const drawStadium=()=>{const sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0));
-  const st=`<svg class="sqm-stadsvg" viewBox="0 0 375 180" preserveAspectRatio="none"><rect width="375" height="180" fill="#0c1528"/><rect x="12" y="20" width="351" height="150" fill="#1b2232"/><path d="M12 20L363 20L345 42L30 42Z" fill="${c.c}" opacity=".55"/><rect x="30" y="42" width="315" height="108" fill="#2f7d45"/><rect x="30" y="42" width="315" height="108" fill="none" stroke="#ffffffb0" stroke-width="1.5"/><path d="M30 96h315" stroke="#ffffffa0" stroke-width="1.2"/><circle cx="187.5" cy="96" r="18" fill="none" stroke="#ffffffa0" stroke-width="1.2"/><rect x="145" y="42" width="85" height="18" fill="none" stroke="#ffffffa0" stroke-width="1.2"/><rect x="145" y="132" width="85" height="18" fill="none" stroke="#ffffffa0" stroke-width="1.2"/><rect x="120" y="24" width="135" height="12" fill="#101828" stroke="#ffffff30"/><text x="187.5" y="33" text-anchor="middle" font-size="7" font-weight="900" fill="${c.c2}" font-family="system-ui">${sd.name||c.stad}</text></svg>`;
-  return `<div class="sqm-stad">${st}<div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
+  if(!stadURL){const sid=STAD_IDS[tname]||'',rv=D.CL.find(x=>x!==c)||c;const C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};stadURL=MOTOR.stadiumArt(C)}
+  return `<div class="sqm-stad"><img class="sqm-stadimg" alt="" src="${stadURL}"><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
  open_(`<div class="sqm-h"><div class="sqm-id"><span class="sqsh">${crest(c,34)}</span><div><small>Plantilla · Serie BKT</small><h2>${c.n}</h2></div></div><button id="sqx" aria-label="Cerrar">×</button></div>
  <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
  const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else box.innerHTML=drawStadium();box.scrollTop=0};
