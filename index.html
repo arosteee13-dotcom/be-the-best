@@ -389,7 +389,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.sqm .sqm-kits img{width:92px;height:190px;image-rendering:pixelated;background:#141a28;border:1px solid #282f42;padding:4px}
 #ovbox.sqm .sqm-kits figcaption{font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
 #ovbox.sqm .sqm-stad{display:flex;flex-direction:column;gap:8px}
-#ovbox.sqm .sqm-stadimg{width:100%;max-width:360px;aspect-ratio:560/300;margin:0 auto;display:block;border:1px solid #282f42;background:#0c1528;image-rendering:pixelated;object-fit:cover}
+#ovbox.sqm .sqm-stadview{position:relative;width:100%;max-width:360px;aspect-ratio:420/225;margin:0 auto;overflow:hidden;border:1px solid #282f42;background:#0c1528}#ovbox.sqm .sqm-stadimg{position:absolute;left:-16.67%;top:-14.44%;width:133.33%;height:auto;image-rendering:pixelated;display:block}
 #ovbox.sqm .sqm-stadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:380px;margin:0 auto}
 #ovbox.sqm .sqm-stadgrid>div{background:#141a28;border:1px solid #282f42;padding:5px 8px}
 #ovbox.sqm .sqm-stadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
@@ -7205,7 +7205,7 @@ function openTeam(c){
  let stadURL='';
  const drawStadium=()=>{const sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0));
   if(!stadURL){const sid=STAD_IDS[tname]||'',rv=D.CL.find(x=>x!==c)||c;const C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};stadURL=MOTOR.stadiumArt(C)}
-  return `<div class="sqm-stad"><img class="sqm-stadimg" alt="" src="${stadURL}"><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
+  return `<div class="sqm-stad"><div class="sqm-stadview"><img class="sqm-stadimg" alt="" src="${stadURL}"></div><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
  open_(`<div class="sqm-h"><div class="sqm-id"><span class="sqsh">${crest(c,34)}</span><div><small>Plantilla · Serie BKT</small><h2>${c.n}</h2></div></div><button id="sqx" aria-label="Cerrar">×</button></div>
  <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
  const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else box.innerHTML=drawStadium();box.scrollTop=0};
