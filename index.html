@@ -5247,7 +5247,7 @@ function startKick(team){
  // saque de centro: el mediocentro se ofrece unos 7 m por detrás para el primer pase atrás
  S.koRec=kickoffReceiver(team,tk);
  if(S.koRec){const atk=sideOf(team)?-1:1;S.koRec.x=CX-atk*7;S.koRec.y=GYM;S.koRec.vx=S.koRec.vy=0;S.koRec.dir=atk;tk.dir=-atk;}
- charge=0;inp.callT=0;S.rs=null;S.cine=null;S.cornerChain=0;S.headCD=0;S.penLive=false;S.penPend=false;S.penTaker=null;S.penTeam=null;S.cele=null;S.fk=null;S.setup=null;S.penSpot=null;S.state='ko';S.timer=70;
+ charge=0;inp.callT=0;S.rs=null;S.cine=null;S.cornerChain=0;S.headCD=0;S.penLive=false;S.penPend=false;S.penTaker=null;S.penTeam=null;S.cele=null;S.fk=null;S.setup=null;S.penSpot=null;S.state='ko';S.timer=70;resetAttackState();
 }
 function prepSeq(){
  const GAP=1.5,LY=PT+13;
@@ -5398,7 +5398,7 @@ function callFoul(off,vic,opt){
 function gFric(){return 0.988;}
 // pase para mi jugador: al pie o al hueco segun la jugada, con la fuerza justa para que llegue
 function feedUser(p,q){
-  const f=gFric(),k=1-f,atk=sideOf(q.team)?-1:1,run=q.vx*atk,er=(1-ANe(p,'pas'))*1.2;
+  const f=gFric(),k=1-f,atk=sideOf(q.team)?-1:1,run=q.vx*atk,through=run>2.5*MS,er=((1-ANe(p,'pas'))*1.2+(through?(1-passTiming(p))*0.9:0));
   const aim=(hueco)=>{const va=(hueco?7:9)*MS;let tx=q.x,ty=q.y,sp=0;
     for(let i=0;i<6;i++){const d=Math.hypot(tx-p.x,ty-p.y);sp=clamp(va+d*k,14*MS,hueco?34*MS:31*MS);
       const T=Math.min(180,Math.log(sp/Math.max(3*MS,sp-d*k))/-Math.log(f));// va real en destino aunque el tope recorte
@@ -5412,12 +5412,12 @@ function feedUser(p,q){
 }
 function doPass(p,q,pf){
  if(S.fk&&S.fk.taker===p)S.fk=null;
- const er=(1-(0.12+0.88*ANe(p,'pas')))*2.2*(p.gk?0.5:1),d0=Math.hypot(q.x-p.x,q.y-p.y);
+ const atk=sideOf(p.team)?-1:1,through=q.role>=9&&(q.vx||0)*atk>1.2*MS,timing=through?passTiming(p):1,er=((1-(0.12+0.88*ANe(p,'pas')))*2.2+(through?(1-timing)*1.0:0))*(p.gk?0.5:1),d0=Math.hypot(q.x-p.x,q.y-p.y);
  const sp=clamp(6*MS+d0*(1-gFric()),11*MS,24*MS)*(pf||1),T=clamp(d0/sp*1.15,0,70);
  const tx=q.x+q.vx*T*0.8+(Math.random()-.5)*er,ty=q.y+q.vy*T*0.8+(Math.random()-.5)*er;
  if(q.isUser&&!q.gk)feedUser(p,q);else{kick(p,tx,ty,sp,0);ball.target=q;}
   if(p.isUser)stats.passes++;
- ts[p.team].passes++;p.mpa=(p.mpa||0)+1;if((q.x-p.x)*(sideOf(p.team)?-1:1)<0)ts[p.team].backPasses++;
+ ts[p.team].passes++;p.mpa=(p.mpa||0)+1;if((q.x-p.x)*(sideOf(p.team)?-1:1)<0)ts[p.team].backPasses++;ATKST.stale[p.team]++;
 }
 // saque largo del portero: busca un compañero libre en campo propio/medio y el balón cae un poco antes de él
 function clearKick(k){
@@ -5428,7 +5428,7 @@ function clearKick(k){
   let free=10;for(const o of players)if(o.team!==k.team)free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));
   const rr=roleOf(q.team,q.role);let sc=free*4-Math.abs(d-35)+Math.random()*20;
   if(rr==='st_target')sc+=45;else if(rr==='st_poacher'||rr==='st_mobile')sc+=18;else if(/^w_/.test(rr))sc+=26;
-  if(q.isUser&&inp.callT>0)sc+=30+35*trust;
+  if(q.isUser&&inp.callT>0&&q.x*atk<CX*atk)sc+=30+35*trust;
   if(sc>bs){bs=sc;best=q;}
  }
  const tx=best?best.x:k.x+atk*35,ty=best?best.y:4+Math.random()*60,D=Math.hypot(tx-k.x,ty-k.y)||1,d=clamp(D*0.82,15,40);
@@ -5485,6 +5485,23 @@ function forwardContext(p){
 }
 let _boxPass=false;
 const PCH=[0,0],PNEED=[6,6];
+const ATKST={state:['pos','pos'],until:[0,0],zone:[0,0],stale:[0,0],lastTeam:-1};
+function resetAttackState(){ATKST.state=['pos','pos'];ATKST.until=[0,0];ATKST.zone=[0,0];ATKST.stale=[0,0];ATKST.lastTeam=-1}
+function attackZoneOf(team,x){const own=sideOf(team)?GRX:GLX,atk=own===GLX?1:-1;return clamp(Math.floor(((x-own)*atk)/35),0,2)}
+function updateAttackState(){
+ const o=ball.owner,team=o?o.team:-1;if(team<0)return;
+ const last=ATKST.lastTeam;
+ if(team!==last){
+  if(last>=0){ATKST.state[last]='pos';ATKST.until[last]=0}
+  const atk=sideOf(team)?-1:1,line=ball.x*atk;let behind=0;
+  for(const q of players)if(q.team!==team&&!q.gk&&!q.subOut&&q.x*atk>line)behind++;
+  if(behind<6){ATKST.state[team]='counter';ATKST.until[team]=S.t+300+((Math.random()*60)|0)}else{ATKST.state[team]='pos';ATKST.until[team]=0}
+  ATKST.zone[team]=attackZoneOf(team,o.x);ATKST.stale[team]=0;ATKST.lastTeam=team;return;
+ }
+ if(ATKST.state[team]==='counter'&&S.t>=ATKST.until[team]){ATKST.state[team]='pos';ATKST.until[team]=0}
+ const z=attackZoneOf(team,ball.x);if(z>ATKST.zone[team]){ATKST.zone[team]=z;ATKST.stale[team]=0}
+}
+function isCounter(team){return ATKST.state[team]==='counter'&&ATKST.until[team]>S.t}
 function buildProfile(team){
  const t=TAC[team]||{},style=t.style||'mixto';let sum=0,n=0;
  for(const q of players)if(q.team===team&&!q.subOut&&q.sq){sum+=(q.sq.ovr||65);n++}
@@ -5496,12 +5513,13 @@ function callTrust(){
  const coach=clamp(S.mister||0,0,100),grl=clamp((U&&U.sq&&U.sq.ovr)||60,40,99);
  return clamp(0.55*(coach/100)+0.45*((grl-40)/59),0,1);
 }
+function passTiming(p){return clamp(0.35+0.9*ANe(p,'pas')+0.55*ANe(p,'vis'),0,1)}
 function aiPass(p,force){
  const atk=sideOf(p.team)?-1:1,ownG=sideOf(p.team)?GRX:GLX,ctx=forwardContext(p),attackHalf=ctx.attackHalf;let best=null,bs=-1e9,bestFwd=null,bsF=-1e9;
  const pressed=!!nearestOpp(p,3),inOwn=Math.abs(p.x-ownG)<28,bld=Math.abs(p.x-ownG)<45&&!nearestOpp(p,1.8),prN=players.filter(o=>o.team!==p.team&&!o.gk&&Math.hypot(o.x-p.x,o.y-p.y)<8).length,vis=ANe(p,'vis'),tac=TAC[p.team],men=tac.men,pres=tac.pres,style=sitOf(p.team)===2?'directo':tac.style,width=tac.width,role=roleOf(p.team,p.role),transition=ball.lastKick&&ball.lastKick.team!==p.team;// salida de balon paciente;
- const defBuild=/^(cb_|fb_|wb)/.test(role)&&p.x*atk<CX*atk+10,trust=inp.callT>0?callTrust():0;
+ const defBuild=/^(cb_|fb_|wb)/.test(role)&&p.x*atk<CX*atk+10,trust=inp.callT>0?callTrust():0,counter=isCounter(p.team),stale=ATKST.stale[p.team]>=6,staleProg=Math.min(1,Math.max(0,(ATKST.stale[p.team]-5)/6));
  if(transition){PCH[p.team]=0;PNEED[p.team]=5+(Math.random()*5|0)}
- const chainOn=style==='corto'&&PCH[p.team]<PNEED[p.team];// toque corto: paciencia antes de abrir
+ const chainOn=style==='corto'&&!counter&&!stale&&PCH[p.team]<PNEED[p.team];// toque corto: paciencia antes de abrir
  const gX=sideOf(p.team)?GLX:GRX,wingZ=(atk>0?p.x>82:p.x<23)&&(p.y<12||p.y>56);// banda cerca del fondo
  const canBack=force||!attackHalf||bld||chainOn||wingZ||(!!ctx.pressAhead&&ctx.spaceAhead<3);
  const farGoal=Math.hypot((sideOf(p.team)?GLX:GRX)-p.x,GYM-p.y)>22;
@@ -5512,9 +5530,8 @@ function aiPass(p,force){
   let lane=99;for(const o of players)if(o.team!==p.team){const t=((o.x-p.x)*dx+(o.y-p.y)*dy)/(d*d);if(t<0.14||t>1)continue;lane=Math.min(lane,segD(o.x,o.y,p.x,p.y,q.x,q.y));}
   if(lane<0.8)continue;
   let tight=0;for(const o of players)if(o.team!==p.team&&!o.gk&&Math.hypot(o.x-q.x,o.y-q.y)<5)tight++;
-  if(!force&&!q.isUser&&!q.gk&&dx*atk>3&&tight>=2)continue;// pase suicida: receptor tapado por 2 o mas
   let free=8;for(const o of players)if(o.team!==p.team)free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));
-  const fwd=dx*atk;
+  const fwd=dx*atk,qr=roleOf(p.team,q.role),runFwd=Math.max(0,(q.vx||0)*atk/MS);
   const userCall=q.isUser&&inp.callT>0&&q.x*atk<CX*atk;
   if(defBuild&&pressed&&!transition&&fwd>2){const minFree=userCall?2.4-0.9*trust:3.0,minLane=userCall?1.8-0.6*trust:2.0;if(free<minFree||lane<minLane)continue;}
   // adelante vale, pero con tope: no siempre el mas adelantado
@@ -5524,12 +5541,28 @@ function aiPass(p,force){
   if(fwd>6&&free>2.5)s+=6+Math.max(0,men)*8;
   if(transition&&fwd>3&&free>2)s+=9+(pres===0?7:0);
   if(q.role>=9&&fwd>2&&free>2)s+=5+Math.max(0,men)*6;
-  if(style==='corto')s-=Math.max(0,d-15)*1.6;
-  else if(style==='directo')s+=free>3?Math.min(fwd,13)*1.7:-6;// vertical solo si hay espacio; si no, temporiza
-  else if(style==='largo')s+=(d>18?12:0)+(q.role>=9?10:0)-(d<9?8:0);
-  else s+=Math.min(fwd,10)*1.1;
-  if(style==='corto'&&chainOn){if(fwd>5&&!(free>6&&!tight))s-=22;if(Math.abs(fwd)<5&&free>2.5)s+=10;}
-  if(style==='mixto'&&fwd>8&&free>5&&lane>2.5)s+=10;// filtracion a la espalda
+  if(!counter){
+   if(style==='corto'){
+    s-=Math.max(0,d-15)*(stale?0.8:1.6);
+    if(d<18&&free>3.5&&lane>2.2)s+=5;
+    if(Math.abs(fwd)<=4&&d>10)s+=4;
+    if((p.y-GYM)*(q.y-GYM)<0&&Math.abs(p.y-GYM)>10&&Math.abs(q.y-GYM)>10&&lane>2.5&&free>3.5)s+=7;
+   }else if(style==='directo'){
+    s+=free>3?Math.min(fwd,13)*1.7:-6;
+    if(fwd>4&&free>4.5&&lane>2.5)s+=16;else if(fwd<=4&&d<15)s+=6;
+   }else if(style==='largo'){
+    s+=(d>18?12:0)+(q.role>=9?10:0)-(d<9?8:0);
+    if(d>20)s+=8;if(q.role>=9)s+=8;if(/^w_/.test(qr))s+=5;
+   }else{
+    s+=Math.min(fwd,10)*1.1;
+    if(d<18&&fwd<=3&&free>3)s+=4;
+    if(q.role>=9&&runFwd>0.9&&fwd>5&&free>3.2&&lane>1.8){const timing=clamp(0.35+0.9*ANe(p,'pas')+0.55*ANe(p,'vis'),0,1);s+=(14+18*Math.min(1,runFwd/4))*timing;}
+   }
+   if(style==='corto'&&chainOn){if(fwd>5&&!(free>6&&!tight))s-=22;if(Math.abs(fwd)<5&&free>2.5)s+=10;}
+   if(style==='corto'&&stale){if(fwd>4&&free>3&&lane>1.5)s+=12+18*staleProg;if(Math.abs(q.y-GYM)>17&&free>3&&lane>1.5)s+=10+12*staleProg;}
+   if(style==='mixto'&&fwd>8&&free>5&&lane>2.5)s+=10;// filtracion a la espalda
+  }
+  if(counter&&fwd>4&&free>2.5&&lane>1.2&&runFwd>0.8){s=s*1.7+22+Math.min(40,runFwd*4);if(q.isUser)s+=60;}
   if(wingZ){
    const dgq=Math.hypot(gX-q.x,GYM-q.y);
    if(dgq<18&&Math.abs(q.y-GYM)<20&&free>2)s+=26;// centro al area
@@ -5538,7 +5571,6 @@ function aiPass(p,force){
   }
   if(width==='ancha'&&Math.abs(q.y-GYM)>14)s+=6;else if(width==='estrecha'&&Math.abs(q.y-GYM)<8)s+=4;
   if(farGoal&&attackHalf&&Math.abs(q.y-GYM)>18)s+=10;// lejos del area: abrir a banda
-  const qr=roleOf(p.team,q.role);
   if(qr==='st_target'&&d>12)s+=6;else if(qr==='st_poacher'&&fwd>3)s+=4;else if(qr==='st_mobile'&&fwd>2&&free>3)s+=4;
   if(qr==='w_classic'&&Math.abs(q.y-GYM)>14)s+=5;else if(qr==='w_inverted'&&Math.abs(q.y-GYM)<10)s+=4;
   if((qr==='cm_b2b'||qr==='dm_b2b'||qr==='am_shadow')&&fwd>1.5)s+=3;
@@ -5553,6 +5585,7 @@ function aiPass(p,force){
   if(q.gk)s+=(pressed&&inOwn)?-8:-55;
   if(defBuild){if(pressed&&!transition){if(fwd<=2)s+=12;if(q.gk)s+=18;}else if(!transition&&fwd>2&&q.role>=5&&q.role<=8&&free>4&&lane>2)s+=14;}
   if(q.isUser){s+=10;if(inp.callT>0)s+=70+(q.x*atk<CX*atk?20+45*trust:0);}
+  if(tight>=2&&!q.gk){if(q.isUser&&inp.callT>0)s-=45*(1-trust);else s-=65;}
   if(_boxPass&&Math.hypot((sideOf(p.team)?GLX:GRX)-q.x,GYM-q.y)<18&&Math.abs(q.y-GYM)<20&&free>2.5&&fwd>-1)s+=28;
   if(fwd>=-0.6&&s>bsF){bsF=s;bestFwd=q;}
   if(s>bs){bs=s;best=q;}
@@ -6468,6 +6501,7 @@ function stepPlay(){
  for(let t=0;t<2;t++){const n=TAC[t].pres===0?1:TAC[t].pres===1?2:3;chasers[t]=players.filter(p=>p.team===t&&!p.gk&&!p.isUser).sort((a,b)=>Math.hypot(a.x-ball.x,a.y-ball.y)-Math.hypot(b.x-ball.x,b.y-ball.y)).slice(0,n);}
  if(S.frz){if(--S.frzT<=0)S.frz=false;else{U.x=S.frzP[0];U.y=S.frzP[1];U.vx=U.vy=0;}}
  markTaken.clear();
+ updateAttackState();
  if(U.team>=0&&!U.subOut)userControl();
  for(const p of players){if(S.frz&&!p.gk&&!p.isUser)continue;if(p.wall){p.vx=p.vy=0;continue;}aiMove(p);}
  applyStamina();
@@ -7340,7 +7374,7 @@ const API={
  audioInit(){try{auInit();}catch(e){}},
  resize(w){W=w;},
  PEN:pen,PENP:penp,PENK:penk,FPEN:fpen,favRole:favoriteRole,roleWeights:ROLE_WEIGHTS,FORMS:Object.keys(FORMTAB),FORMTAB,FORMPOS:Object.fromEntries(Object.keys(FORMTAB).map(k=>[k,FORMTAB[k].pos])),
- debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get subs(){return subs;},get clockT(){return clockT;},get TPM(){return TPM;},freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver}
+ debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get subs(){return subs;},get clockT(){return clockT;},get TPM(){return TPM;},get ATKST(){return ATKST;},freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver}
 };
 Object.assign(API,{
 bind(el){cv=el;g=cv.getContext('2d');g.imageSmoothingEnabled=false;},
