@@ -74,7 +74,13 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #pv footer{display:flex;gap:6px;padding:8px 10px;background:#0c0f17e8;border-top:3px solid #ffd21f;pointer-events:auto;animation:mUp .45s ease-out backwards}
 #pv footer button{border:0;border-radius:0;height:36px;padding:0 16px;background:#1b2232;color:#fff;font:italic 900 12px system-ui;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}#pv footer button:active{transform:scale(.95)}
 #pv footer #go{flex:1;background:#ffd21f;color:#14100a;font-size:15px}
-#pv footer input{width:130px;min-width:0;height:36px;box-sizing:border-box;border:0;border-left:4px solid #ffd21f;background:#1b2232;color:#fff;font:700 16px system-ui;padding:0 8px;user-select:text;-webkit-user-select:text}
+#pv footer input{width:130px;min-width:0;height:36px;box-sizing:border-box;border:0;border-left:4px solid #ffd21f;background:#1b2232;color:#fff;font:700 16px system-ui;padding:0 8px;user-select:text;-webkit-user-select:text}#pv header small{display:block;font:800 9px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f;text-shadow:1px 1px 0 #000}
+#pv .pvbtns{position:absolute;right:max(10px,var(--sr));bottom:max(10px,var(--sy));display:flex;align-items:center;gap:5px;pointer-events:auto;z-index:2}
+#pv .pvbtns button{width:32px;height:32px;padding:0;border-radius:50%;background:#0c0f17e8;border:1px solid #ffffff42;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #000a;cursor:pointer}
+#pv .pvbtns button:active{transform:scale(.92)}
+#pv .pvbtns button svg{width:15px;height:15px;display:block}
+#pv .pvbtns #go{width:38px;height:38px;background:#ffd21f;color:#14100a;border-color:#ffd21f}
+#pv .pvbtns #go svg{width:17px;height:17px}
 #pad{position:absolute;inset:0;pointer-events:none;z-index:3}#pad>*{pointer-events:auto;touch-action:none;position:absolute}
 #joy{left:14px;bottom:14px;width:104px;height:104px;border-radius:50%;background:#0006;border:2px solid #fff5}#joy i{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:#fffc;pointer-events:none}
 #joyzone{left:0;bottom:0;width:56%;height:78%;z-index:0;touch-action:none}#joy{pointer-events:none;z-index:1}
@@ -2229,37 +2235,45 @@ function buildPit(C){
   const team=C.home||{c1:'#315f9a',c2:'#ffffff',a:'CURVA'},h1=team.c1,h2=team.c2||'#ffffff',code=String(team.a||team.n||'CURVA').slice(0,4).toUpperCase();
   const track=['empoli','arezzo','verona','carrarese','avellino','palermo'].includes(C.stadiumId);
   const trackCol=['verona','carrarese'].includes(C.stadiumId)?'#2f5d94':'#a8463a';
-  const standStart=track?4.2:0.8,rows=track?8:10,rowD=1.2,height=Y(68)-Y(0),endRng=rng((C.seed||1)+211);
+  const standStart=track?5.2:3.0,rows=track?8:9,rowD=1.2,standH=HH,endRng=rng((C.seed||1)+211);
   for(const e of [{gx:0,dir:-1},{gx:105,dir:1}]){
    const gx=e.gx,dir=e.dir;
    if(track){
     const xa=gx+dir*0.35,xb=gx+dir*standStart;
-    R(c,X(Math.min(xa,xb)),Y(0),Math.abs(X(xb)-X(xa)),height,trackCol);
-    for(let d=0.8;d<standStart;d+=0.8){const x=gx+dir*d;R(c,X(x),Y(0),1,height,'rgba(255,255,255,.5)');}
+    R(c,X(Math.min(xa,xb)),0,Math.abs(X(xb)-X(xa)),standH,trackCol);
+    for(let d=0.8;d<standStart;d+=0.8){const x=gx+dir*d;R(c,X(x),0,1,standH,'rgba(255,255,255,.5)');}
    }
+   // margen de césped, valla perimetral y vallas publicitarias antes de la grada
+   if(!track){const ax=gx+dir*0.22,ab=gx+dir*(standStart-0.35);R(c,X(Math.min(ax,ab)),0,Math.abs(X(ab)-X(ax)),standH,'rgba(20,39,26,.52)')}
+   const fenceD=track?Math.max(3.7,standStart-0.75):1.5,fenceX=gx+dir*fenceD,fbg=[mix(h1,'#000000',.18),'#24489c',mix(h2,'#000000',.32),'#1d7a46'];
+   R(c,X(fenceX)-1,0,2,standH,'#dbe2ec');
+   for(let y=0.8,bi=0;y<68+MG-2.4;y+=4.2,bi++){
+    const y2=Math.min(y+3.6,68+MG-2.4);R(c,X(fenceX)-1,Y(y),3,Y(y2)-Y(y)-1,fbg[bi%4]);R(c,X(fenceX)-1,Y(y),3,1,'rgba(255,255,255,.42)');
+   }
+   for(let y=1.5;y<68+MG;y+=2.8)R(c,X(fenceX)-1,Y(y),3,2,'#919cab');
    for(let i=0;i<rows;i++){
     const d0=standStart+i*rowD,d1=d0+rowD;
     const xa=gx+dir*d0,xb=gx+dir*d1,xlo=Math.min(xa,xb),xhi=Math.max(xa,xb);
     const base=i%2?mix(h1,'#000000',.38):mix(h1,'#000000',.57);
-    R(c,X(xlo),Y(0),X(xhi)-X(xlo)+1,height,base);
-    for(let y=0.35;y<67.8;y+=0.6){
+    R(c,X(xlo),0,X(xhi)-X(xlo)+1,standH,base);
+    for(let y=0.35;y<68+MG-0.2;y+=0.6){
      const rr=endRng(),cc=rr<.5?h1:rr<.72?h2:rr<.88?mix(h1,'#000000',.18):'#e8e8e8';
      R(c,X(xlo+0.12+endRng()*(xhi-xlo-0.24)),Y(y+endRng()*0.12),3,2,cc);
     }
-    R(c,X(xlo),Y(0),1,height,'rgba(0,0,0,.22)');
+    R(c,X(xlo),0,1,standH,'rgba(0,0,0,.22)');
    }
    const far=gx+dir*(standStart+rows*rowD);
-   R(c,X(far)-1,Y(0),2,height,'#111622');
+   R(c,X(far)-1,0,2,standH,'#111622');
    const xNear=gx+dir*standStart;
-   for(let y=6;y<68;y+=9)R(c,X(Math.min(xNear,far)),Y(y),Math.abs(X(far)-X(xNear)),1,'rgba(0,0,0,.18)');
+   for(let y=6;y<68+MG;y+=9)R(c,X(Math.min(xNear,far)),Y(y),Math.abs(X(far)-X(xNear)),1,'rgba(0,0,0,.18)');
    const bd0=standStart+2*rowD,bd1=bd0+1.9;
    const bxa=gx+dir*bd0,bxb=gx+dir*bd1,bx0=Math.min(bxa,bxb),bx1=Math.max(bxa,bxb);
    R(c,X(bx0),Y(13),X(bx1)-X(bx0),Y(55)-Y(13),h2);
    R(c,X(bx0),Y(13),X(bx1)-X(bx0),1,'rgba(0,0,0,.35)');R(c,X(bx0),Y(55),X(bx1)-X(bx0),1,'rgba(0,0,0,.35)');
    R(c,X(bx0),Y(24),X(bx1)-X(bx0),1,h1);R(c,X(bx0),Y(44),X(bx1)-X(bx0),1,h1);
-   const sc=4,tw=code.length*4*sc,th=8*sc,tc=document.createElement('canvas');tc.width=tw+2;tc.height=th+2;const tq=tc.getContext('2d');
+   const sc=2.2,tw=code.length*4*sc,th=8*sc,tc=document.createElement('canvas');tc.width=tw+2;tc.height=th+2;const tq=tc.getContext('2d');
    txt(tq,code,1,1,'#000',sc);txt(tq,code,0,0,h1,sc);
-   c.save();c.translate(X((bx0+bx1)/2)+th/2,Y(34)-tw/2);c.rotate(Math.PI/2);c.drawImage(tc,0,0);c.restore();
+   c.save();c.globalAlpha=.92;c.translate(X((bx0+bx1)/2)+th/2,Y(34)-tw/2);c.rotate(Math.PI/2-.16);c.drawImage(tc,0,0);c.restore();
   }
  }
 }
@@ -2316,6 +2330,22 @@ function buildStand(C){
   R(x,d0-2,54,dw+4,3,'#7fa3c8');R(x,d0-2,54,dw+4,1,'#bcd8f0');R(x,d0+1,71,dw-2,2,'#5a4630');
  });
  standC=c;
+}
+/* la grada tapa el exterior: rellena los huecos transparentes del fondo con una grada alta */
+function solidStandBack(C){
+ if(!standC)return;
+ const ctx=standC.getContext('2d'),w=standC.width,h=standC.height,img=ctx.getImageData(0,0,w,h),d=img.data;
+ const hc=(C.home&&C.home.c1)||'#315f9a',hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+ const c1=hex(mix(hc,'#000000',.76)),c2=hex(mix(hc,'#000000',.67)),cd=hex(mix(hc,'#000000',.91)),cl=hex(mix(hc,'#ffffff',.18));
+ for(let y=0;y<h;y++){
+  const line=y%8===0,base=(y/8|0)%2?c1:c2;
+  for(let x=0;x<w;x++){
+   const i=(y*w+x)*4;if(d[i+3]>18)continue;
+   const seat=((x*13+y*29)%41===0)||((x*7+y*17)%59===0),c=line?cd:(seat?cl:base);
+   d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;
+  }
+ }
+ ctx.putImageData(img,0,0);
 }
 function buildCrowd(C){
  crowd=[];const r=rng(99),Wt=S.weather,night=S.time==='noche';
@@ -5238,6 +5268,7 @@ function buildAll(){
   a=mk(900,100);nearC=a[0];nearLondon(a[1],rng(C.seed+1),pLit);
  }
  if(C.stadiumId==='entella')buildStandEntella(C);else if(C.stadiumId==='vicenza')buildStandVicenza(C);else if(C.stadiumId==='empoli')buildStandEmpoli(C);else if(C.stadiumId==='catanzaro')buildStandCatanzaro(C);else if(C.stadiumId==='padova')buildStandPadova(C);else if(C.stadiumId==='juvestabia')buildStandJuveStabia(C);else if(C.stadiumId==='arezzo')buildStandArezzo(C);else if(C.stadiumId==='cremonese')buildStandCremonese(C);else if(C.stadiumId==='verona')buildStandVerona(C);else if(C.stadiumId==='cesena')buildStandCesena(C);else if(C.stadiumId==='sampdoria')buildStandSampdoria(C);else if(C.stadiumId==='benevento')buildStandBenevento(C);else if(C.stadiumId==='pisa')buildStandPisa(C);else if(C.stadiumId==='suedtirol')buildStandSuedtirol(C);else if(C.stadiumId==='carrarese')buildStandCarrarese(C);else if(C.stadiumId==='avellino')buildStandAvellino(C);else if(C.stadiumId==='ascoli')buildStandAscoli(C);else if(C.stadiumId==='mantova')buildStandMantova(C);else if(C.stadiumId==='modena')buildStandModena(C);else if(C.stadiumId==='palermo')buildStandPalermo(C);else buildStand(C);
+ solidStandBack(C);
  buildPit(C);buildCrowd(C);buildSubs(C);
  if(C.stadiumId==='entella')buildAerialEntella(C);else if(C.stadiumId==='vicenza')buildAerialVicenza(C);else if(C.stadiumId==='empoli')buildAerialEmpoli(C);else if(C.stadiumId==='catanzaro')buildAerialCatanzaro(C);else if(C.stadiumId==='padova')buildAerialPadova(C);else if(C.stadiumId==='juvestabia')buildAerialJuveStabia(C);else if(C.stadiumId==='arezzo')buildAerialArezzo(C);else if(C.stadiumId==='cremonese')buildAerialCremonese(C);else if(C.stadiumId==='verona')buildAerialVerona(C);else if(C.stadiumId==='cesena')buildAerialCesena(C);else if(C.stadiumId==='sampdoria')buildAerialSampdoria(C);else if(C.stadiumId==='benevento')buildAerialBenevento(C);else if(C.stadiumId==='pisa')buildAerialPisa(C);else if(C.stadiumId==='suedtirol')buildAerialSuedtirol(C);else if(C.stadiumId==='carrarese')buildAerialCarrarese(C);else if(C.stadiumId==='avellino')buildAerialAvellino(C);else if(C.stadiumId==='ascoli')buildAerialAscoli(C);else if(C.stadiumId==='mantova')buildAerialMantova(C);else if(C.stadiumId==='modena')buildAerialModena(C);else if(C.stadiumId==='palermo')buildAerialPalermo(C);else buildAerial(C);
 }
@@ -9328,20 +9359,17 @@ function preMatch(){
  const amb=matchAmbience(n[2],n[3],S.round||0,null,n[2]===CLUB[S.club]);
  const st=(clubOf(n[2])&&clubOf(n[2]).stad)||STADS[n[2]]||amb.stadium;
  const etiqueta=/^Stadio\b|^Estadio\b/i.test(st)?st:'Estadio '+st;
- const fmt=x=>Number(x).toLocaleString('de-DE');
  const mods=amb.mods.map(([k,v])=>`${k} ${v>0?'+':''}${Number.isInteger(v)?v:v.toFixed(1)}%`).join(' · ');
  const estrellas='★'.repeat(amb.pressure)+'☆'.repeat(5-amb.pressure);
- const ambiente=amb.hostile?' · <b style="color:#ff6b4a">Ambiente hostil: la grada aprieta</b>':amb.homeBoost?' · <b style="color:#7ee787">La grada empuja: energía extra</b>':'';
  cancelAnimationFrame(praf);F=null;
  M={h:n[2],a:n[3],home:n[2]==CLUB[S.club],gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6.2,bench:Math.max(0,benchMin())};
  screen('match');$('ov').classList.remove('on');$('match').classList.add('pv');$('mh').innerHTML='';$('mp').className='';$('mp').innerHTML='';
  const cfg=cfgMatch(),H_=cfg.C.home,A_=cfg.C.away;
  const escudo=t=>`<i style="background:linear-gradient(135deg,${t.c1} 0 52%,${t.c2||'#fff'} 52% 68%,${t.c1} 68%)"></i>`;
  $('pitch').innerHTML=`<canvas id="mc" width="375" height="180"></canvas><div id="pv">
-<header><p>${n[0]} · ${n[1]} · Calentamiento · ${M.bench?'Empiezas de suplente':'Eres titular'}</p><h1>${teamLogo(n[2],38,42)}<span>${tn(n[2])}</span><em>VS</em><span>${tn(n[3])}</span>${teamLogo(n[3],38,42)}</h1>
-<p>${etiqueta} · ${fmt(amb.count)} espectadores (${amb.pct}%) ${chipClima(climaDe(n[2],n[4],n[1]))}</p>
-<p title="Cálculo: base 60%${mods?' · '+mods:''}">Presión de la grada: ${estrellas} (${amb.pressure}/5)${ambiente}</p></header>
-<footer><button id="x">Volver</button><button id="kit">${esFrio()?'Elige tu ropa':'Equipación'}</button><button id="ctl">Controles</button><button id="go">Jugar</button></footer></div>`;
+<header><small>Calentamiento · ${M.bench?'Suplente':'Titular'}</small><h1>${teamLogo(n[2],38,42)}<span>${tn(n[2])}</span><em>VS</em><span>${tn(n[3])}</span>${teamLogo(n[3],38,42)}</h1>
+<p title="Presión de la grada: ${estrellas} (${amb.pressure}/5)${mods?' · '+mods:''}">${etiqueta} · ${chipClima(climaDe(n[2],n[4],n[1]))}</p></header>
+<div class="pvbtns"><button id="x" title="Volver" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button id="kit" title="${esFrio()?'Elige tu ropa':'Equipación'}" aria-label="${esFrio()?'Elige tu ropa':'Equipación'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3L4 5.5 2.5 9l3.2 1.2L7 8v13h10V8l1.3 2.2L21.5 9 20 5.5 15.5 3c-.5 1.5-1.9 2.5-3.5 2.5S9 4.5 8.5 3z"/></svg></button><button id="ctl" title="Controles" aria-label="Controles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01"/></svg></button><button id="go" title="Jugar" aria-label="Jugar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></div>`;
  MOTOR.bind($('mc'));MOTOR.audioInit();MOTOR.inMatch(true);MOTOR.setup(cfg);MOTOR.setUser(cfg.userT,userSlot());fitMc();MOTOR.warmup();MOTOR.frame(0,true);
  let last=0,acc=0;const warm=ts=>{if(!$('pv')||!$('match').classList.contains('on'))return;praf=requestAnimationFrame(warm);const dt=Math.min(100,last?ts-last:16);last=ts;acc+=dt*.06;const k=Math.min(6,acc|0);acc-=k;MOTOR.frame(k,true)};
  praf=requestAnimationFrame(warm);
