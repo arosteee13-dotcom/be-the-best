@@ -7948,7 +7948,7 @@ const kits=`<div class="teameq">${kitCards}</div>${K.ok?'':'<p class="mut">El cl
 return part==='kit'?`<div class="ci">${kits}</div>`:`<div class="ci">${body}</div>`};
 // zonas de la Serie B: ascenso directo, playoff, playout y descenso
 const ZONE=i=>S&&S.div==='A'?lgZA(i):lgZB(i);
-let tm;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
+let tm;function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 function screen(id){q('.sc').forEach(e=>e.classList.toggle('on',e.id==id));fit()}
 $('toOffers').onclick=()=>{NM=$('n0').value.trim()||NM;design()};
 function open_(html,c,cls){$('ovbox').className='box'+(cls?' '+cls:'');$('ovbox').innerHTML=html;$('ovbox').style.setProperty('--ac',c.c);$('ov').classList.add('on')}
@@ -9171,7 +9171,7 @@ const tbOf=n=>D.TB.find(t=>t[0]==n);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const ink=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11>150?'#111':'#fff'};
 let M,F=null,praf=0,halfOpen=false;
-function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
+function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 const GEN=['Rossi','Russo','Bianchi','Romano','Greco','Conti','Ricci','Marino','Bruno','Gallo','Costa','Fontana','Caruso','Ferri','Leone','Longo','Serra','Vitale','Sala','Testa','Moro','Villa'];
 const POS451=['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','MCO'];
 /* táctica por club: formación, profundidad defensiva (%) y construcción (alto = directo y vertical, normal = mixto, bajo = corto) */
