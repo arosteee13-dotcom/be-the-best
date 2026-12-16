@@ -8831,6 +8831,30 @@ function endMatch(){S.state="end";auWhistle("end");if(window.__onEnd)window.__on
 </script>
 <script>
 const COACH_LOOKS={
+ 'Ruben Amorim':{s:1,h:1,st:7,b:6,bc:1,f:0,nat:'Portugal',age:41},
+ 'Ivan Jurić':{s:1,h:2,st:7,b:6,bc:2,f:4,nat:'Croacia',age:51},
+ 'Paolo Vanoli':{s:1,h:1,st:7,b:6,bc:1,f:2,nat:'Italia',age:54},
+ 'Gian Piero Gasperini':{s:1,h:2,st:7,b:0,bc:null,f:2,nat:'Italia',age:68},
+ 'Maurizio Sarri':{s:1,h:2,st:7,b:7,bc:2,f:4,nat:'Italia',age:67},
+ 'Raffaele Palladino':{s:1,h:1,st:7,b:7,bc:1,f:0,nat:'Italia',age:42},
+ 'Fabio Pisacane':{s:1,h:1,st:2,b:6,bc:1,f:0,nat:'Italia',age:40},
+ 'Cesc Fàbregas':{s:1,h:1,st:7,b:7,bc:1,f:0,nat:'España',age:39},
+ 'Massimiliano Alvini':{s:1,h:2,st:13,b:0,bc:null,f:4,nat:'Italia',age:56},
+ 'Daniele De Rossi':{s:1,h:2,st:7,b:6,bc:2,f:4,nat:'Italia',age:43},
+ 'Cristian Chivu':{s:1,h:1,st:2,b:7,bc:1,f:0,nat:'Rumanía',age:46},
+ 'Luciano Spalletti':{s:1,h:2,st:13,b:6,bc:2,f:4,nat:'Italia',age:67},
+ 'Alberto Gilardino':{s:1,h:1,st:7,b:7,bc:1,f:0,nat:'Italia',age:44},
+ 'Gennaro Gattuso':{s:1,h:1,st:7,b:6,bc:1,f:4,nat:'Italia',age:48},
+ 'Massimiliano Allegri':{s:1,h:2,st:7,b:0,bc:null,f:2,nat:'Italia',age:59},
+ 'Ignazio Abate':{s:0,h:3,st:14,b:7,bc:3,f:0,nat:'Italia',age:40},
+ 'Kosta Runjaić':{s:0,h:2,st:13,b:7,bc:2,f:4,nat:'Alemania',age:55},
+ 'Eusebio Di Francesco':{s:1,h:2,st:7,b:7,bc:2,f:2,nat:'Italia',age:57},
+ "Roberto D'Aversa":{s:1,h:1,st:13,b:7,bc:1,f:4,nat:'Italia',age:51},
+ 'Giovanni Stroppa':{s:1,h:2,st:13,b:7,bc:2,f:4,nat:'Italia',age:58},
+ 'Emilio Longo':{s:1,h:2,st:7,b:7,bc:2,f:0,nat:'Italia',age:53},
+ 'Ivan Tisci':{s:1,h:1,st:13,b:7,bc:1,f:0,nat:'Italia',age:52},
+ 'Andrea Mandorlini':{s:1,h:2,st:7,b:0,bc:null,f:2,nat:'Italia',age:66},
+ 'Eugenio Corini':{s:1,h:2,st:7,b:0,bc:null,f:0,nat:'Italia',age:56},
  'Marco Baroni':{s:1,h:4,st:0,b:7,bc:4},
  'Fabrizio Castori':{s:0,h:4,st:0,b:7,bc:4},
  'Davide Dionigi':{s:1,h:4,st:1,b:7,bc:4},
@@ -8939,13 +8963,14 @@ $('no').onclick=()=>$('ov').classList.remove('on');$('si').onclick=()=>{$('ov').
 function openTeam(c){
  const idx=D.CL.indexOf(c),tname=CLUB[idx]||c.n,tac=tacOfClub(tname),form=tac.form,sq=squadOf(tname),pl=team(tname).players;
  const ft=(MOTOR.FORMTAB[form]||MOTOR.FORMTAB['4-4-2']).f,avg=pl.length?Math.round(pl.reduce((s,p)=>s+(p.age||0),0)/pl.length):0;
- const clas=(c.pos&&c.pts!=null)?`${c.pos}.º · ${c.pts} pts`:'—';
+ const clas=(c.pos&&c.pts!=null)?`${c.pos}.º · ${c.pts} pts`:'—',ck=COACH_LOOKS[c.coach]||{};
  const info=`<em>Ficha del club</em>
 <div class="sqm-kv"><span>Liga</span><b>${lgName()} · ${seasonLbl()}</b></div>
 <div class="sqm-kv"><span>Ciudad</span><b>${c.city}</b></div>
 <div class="sqm-kv"><span>Región</span><b>${c.reg}</b></div>
 <div class="sqm-kv"><span>Estadio</span><b>${c.stad}</b></div>
 <div class="sqm-kv"><span>Míster</span><b class="sqm-coach">${coachAv(c.coach,22)}${c.coach}${c.cnote?' ('+c.cnote+')':''}</b></div>
+${ck.nat?`<div class="sqm-kv"><span>País / edad</span><b>${esc(ck.nat)} · ${ck.age} años</b></div>`:''}
 <div class="sqm-kv"><span>Rol</span><b>${c.role}</b></div>
 <div class="sqm-kv"><span>Objetivo</span><b>${c.ch}</b></div>
 <div class="sqm-kv"><span>Sueldo</span><b>${c.pay}</b></div>
@@ -9221,7 +9246,7 @@ function lgPlan(){
  return{season,A,B,upC,A2,B2,C2};
 }
 /* ---------- club del jugador ---------- */
-const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Antonio Conte',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'},Roma:{city:'Roma',reg:'Lazio',coach:'Gian Piero Gasperini',stad:'Stadio Olimpico'},Milan:{city:'Milán',reg:'Lombardía',coach:'Massimiliano Allegri',stad:'San Siro'},Atalanta:{city:'Bérgamo',reg:'Lombardía',coach:'Ivan Jurić',stad:'New Balance Arena'},Como:{city:'Como',reg:'Lombardía',coach:'Cesc Fàbregas',stad:'Stadio Giuseppe Sinigaglia'},Lazio:{city:'Roma',reg:'Lazio',coach:'Maurizio Sarri',stad:'Stadio Olimpico'},Fiorentina:{city:'Florencia',reg:'Toscana',coach:'Stefano Pioli',stad:'Stadio Artemio Franchi'},Bologna:{city:'Bolonia',reg:'Emilia-Romaña',coach:'Vincenzo Italiano',stad:"Stadio Renato Dall'Ara"},Torino:{city:'Turín',reg:'Piamonte',coach:'Marco Baroni',stad:'Stadio Olimpico Grande Torino'},Udinese:{city:'Údine',reg:'Friuli-Venecia Julia',coach:'Kosta Runjaić',stad:'Bluenergy Stadium'},Sassuolo:{city:'Sassuolo',reg:'Emilia-Romaña',coach:'Fabio Grosso',stad:'Mapei Stadium – Città del Tricolore'},Cagliari:{city:'Cagliari',reg:'Cerdeña',coach:'Fabio Pisacane',stad:'Unipol Domus'},Parma:{city:'Parma',reg:'Emilia-Romaña',coach:'Carlos Cuesta',stad:'Stadio Ennio Tardini'},Monza:{city:'Monza',reg:'Lombardía',coach:'Matteo Bianco',stad:'Stadio Brianteo'},Genoa:{city:'Génova',reg:'Liguria',coach:'Daniele De Rossi',stad:'Stadio Luigi Ferraris'},Sampdoria:{city:'Génova',reg:'Liguria',coach:"Luca D'Angelo",stad:'Stadio Luigi Ferraris'},Venezia:{city:'Venecia',reg:'Véneto',coach:'Eusebio Di Francesco',stad:'Stadio Pier Luigi Penzo'},Lecce:{city:'Lecce',reg:'Puglia',coach:'Marco Giampaolo',stad:'Stadio Via del Mare'},Frosinone:{city:'Frosinone',reg:'Lazio',coach:'Massimo Donati',stad:'Stadio Benito Stirpe'},Catania:{city:'Catania',reg:'Sicilia',coach:'Emilio Longo',stad:'Stadio Angelo Massimino'},'Union Brescia':{city:'Brescia',reg:'Lombardía',coach:'Eugenio Corini',stad:'Stadio Mario Rigamonti'},Ravenna:{city:'Rávena',reg:'Emilia-Romaña',coach:'Andrea Mandorlini',stad:'Stadio Bruno Benelli'},Potenza:{city:'Potenza',reg:'Basilicata',coach:'Ivan Tisci',stad:'Stadio Alfredo Viviani'}};
+const A_CLUB_META={Inter:{city:'Milán',reg:'Lombardía',coach:'Cristian Chivu',stad:'Giuseppe Meazza'},Napoli:{city:'Nápoles',reg:'Campania',coach:'Massimiliano Allegri',stad:'Stadio Diego Armando Maradona'},Juventus:{city:'Turín',reg:'Piamonte',coach:'Luciano Spalletti',stad:'Allianz Stadium'},Roma:{city:'Roma',reg:'Lazio',coach:'Gian Piero Gasperini',stad:'Stadio Olimpico'},Milan:{city:'Milán',reg:'Lombardía',coach:'Ruben Amorim',stad:'San Siro'},Atalanta:{city:'Bérgamo',reg:'Lombardía',coach:'Maurizio Sarri',stad:'New Balance Arena'},Como:{city:'Como',reg:'Lombardía',coach:'Cesc Fàbregas',stad:'Stadio Giuseppe Sinigaglia'},Lazio:{city:'Roma',reg:'Lazio',coach:'Gennaro Gattuso',stad:'Stadio Olimpico'},Fiorentina:{city:'Florencia',reg:'Toscana',coach:'Paolo Vanoli',stad:'Stadio Artemio Franchi'},Bologna:{city:'Bolonia',reg:'Emilia-Romaña',coach:'Raffaele Palladino',stad:"Stadio Renato Dall'Ara"},Torino:{city:'Turín',reg:'Piamonte',coach:'Ignazio Abate',stad:'Stadio Olimpico Grande Torino'},Udinese:{city:'Údine',reg:'Friuli-Venecia Julia',coach:'Kosta Runjaić',stad:'Bluenergy Stadium'},Sassuolo:{city:'Sassuolo',reg:'Emilia-Romaña',coach:"Roberto D'Aversa",stad:'Mapei Stadium – Città del Tricolore'},Cagliari:{city:'Cagliari',reg:'Cerdeña',coach:'Fabio Pisacane',stad:'Unipol Domus'},Parma:{city:'Parma',reg:'Emilia-Romaña',coach:'Alberto Gilardino',stad:'Stadio Ennio Tardini'},Monza:{city:'Monza',reg:'Lombardía',coach:'Ivan Jurić',stad:'Stadio Brianteo'},Genoa:{city:'Génova',reg:'Liguria',coach:'Daniele De Rossi',stad:'Stadio Luigi Ferraris'},Sampdoria:{city:'Génova',reg:'Liguria',coach:"Luca D'Angelo",stad:'Stadio Luigi Ferraris'},Venezia:{city:'Venecia',reg:'Véneto',coach:'Giovanni Stroppa',stad:'Stadio Pier Luigi Penzo'},Lecce:{city:'Lecce',reg:'Puglia',coach:'Eusebio Di Francesco',stad:'Stadio Via del Mare'},Frosinone:{city:'Frosinone',reg:'Lazio',coach:'Massimiliano Alvini',stad:'Stadio Benito Stirpe'},Catania:{city:'Catania',reg:'Sicilia',coach:'Emilio Longo',stad:'Stadio Angelo Massimino'},'Union Brescia':{city:'Brescia',reg:'Lombardía',coach:'Eugenio Corini',stad:'Stadio Mario Rigamonti'},Ravenna:{city:'Rávena',reg:'Emilia-Romaña',coach:'Andrea Mandorlini',stad:'Stadio Bruno Benelli'},Potenza:{city:'Potenza',reg:'Basilicata',coach:'Ivan Tisci',stad:'Stadio Alfredo Viviani'}};
 function ensureClubEntry(name){
  let i=CLUB.indexOf(name);if(i>=0)return i;
  const g=LGREG[name]||{},k=KITS[name],sd=STAD_DATA[name]||{},col=k?k[0]:(g.col||'#3a6ea5'),c2=k?k[1]:'#ffffff',inA=lgTeams('A').includes(name),meta=A_CLUB_META[name]||{};
