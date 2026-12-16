@@ -826,6 +826,623 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.seoN .legacyRow .team{display:flex;align-items:center;gap:4px;min-width:0}
 #ovbox.seoN .legacyRow .team strong{font-style:italic;font-weight:900;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ovbox.seoN .legacyRow em{font-style:normal;text-align:right;font-weight:800;color:#ffd21f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<style id="pagebox-css">
+
+#offers .of footer button,.pagebox .ans button{border:0;border-radius:0;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:1px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s,filter .15s}
+
+#offers .of footer button:hover,.pagebox .ans button:hover{filter:brightness(1.25);transform:translateY(-2px)}
+#offers .of footer button:active,.pagebox .ans button:active{transform:scale(.95)}
+
+.pagebox .nums button{border:0;border-radius:0;background:#1b2232;color:#fff;font-style:italic;font-weight:900;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.pagebox .nums button:hover{background:#ffd21f;color:#14100a}
+.pagebox .pz .bts button{flex:auto;padding:12px 8px;margin:0;white-space:nowrap;font-size:11px;letter-spacing:.5px}
+
+.pagebox{translate:0 18px;scale:.96;transition:translate .25s cubic-bezier(.2,.8,.3,1),scale .25s}
+#ov.on .pagebox{translate:0 0;scale:1}
+
+@media(prefers-reduced-motion:reduce){#ov,.pagebox{transition:none}}
+.pagebox .pk .br{align-items:center;gap:6px;margin:5px 0}
+.pagebox .pk .br button{height:24px;width:26px;padding:0;background:#1b2232;color:#fff;border:0;font:900 14px system-ui;cursor:pointer}
+.pagebox .pk .br button:disabled{opacity:.3}
+.pagebox.mprev.mav.wide{width:600px}
+
+.pagebox.mprev.mpost{width:700px}
+
+.pagebox.mprev.mpost .mpb{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+
+.pagebox.mprev.mpost .mpb{overflow-y:auto}
+
+.pagebox.mprev.mhalf{width:520px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+
+.pagebox.mprev.mav{width:420px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+
+.pagebox.mav .mpb{display:block;grid-template-columns:none;flex:1;min-height:0;padding:10px 14px;overflow-y:auto;overscroll-behavior:contain}
+
+.pagebox.sqm{width:760px;max-height:370px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+
+.pagebox.sqm .sqm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px 8px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f;flex:none}
+
+.pagebox.sqm .sqm-h .sqm-id{display:flex;align-items:center;gap:8px;min-width:0}
+
+.pagebox.sqm .sqm-h .sqsh{width:34px;height:38px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+
+.pagebox.sqm .sqm-h small{display:block;font:800 8.5px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.sqm .sqm-h h2{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.05}
+
+.pagebox.sqm .sqm-h button{flex:none;width:26px;height:26px;background:#0c0f17;color:#fff;font:900 16px system-ui;line-height:1;border:1px solid #3a4358;cursor:pointer}
+
+.pagebox.sqm .sqm-b{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:10px;padding:10px 12px;overflow:hidden}
+
+.pagebox.sqm .sqm-l{background:#141a28;border:1px solid #282f42;padding:10px;overflow-y:auto;min-height:0}
+
+.pagebox.sqm .sqm-l em{display:block;margin:0 0 8px;font:900 italic 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.sqm .sqm-kv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff12;font-size:11px}
+
+.pagebox.sqm .sqm-kv span{color:#969aa6;font-size:9px;text-transform:uppercase;font-weight:800;flex:none}
+
+.pagebox.sqm .sqm-kv b{text-align:right;font-weight:800;color:#e6e9f2;min-width:0;overflow-wrap:anywhere}
+
+.pagebox.sqm .sqm-kv b .cav{vertical-align:middle;margin-right:5px}
+
+.pagebox.sqm .sqm-coach{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+
+.pagebox.sqm .sqm-r{display:flex;flex-direction:column;min-width:0;min-height:0}
+
+.pagebox.sqm .sqm-tabs{display:flex;gap:6px;flex:none;margin-bottom:6px}
+
+.pagebox.sqm .sqm-tabs button{height:28px;padding:0 14px;border:0;border-radius:0;background:#1b2232;color:#fff;font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer}
+
+.pagebox.sqm .sqm-tabs button.on{background:#ffd21f;color:#14100a}
+
+.pagebox.sqm .sqm-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+
+.pagebox.sqm .sqm-top3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:330px;margin:0 auto 8px}
+
+.pagebox.sqm .sqm-top3>div{background:#141a28;border:1px solid #282f42;padding:5px 8px;text-align:center}
+
+.pagebox.sqm .sqm-top3 span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
+
+.pagebox.sqm .sqm-top3 b{display:block;font:italic 900 12px system-ui;color:#ffd21f;text-transform:uppercase}
+
+.pagebox.sqm .sqpitch{position:relative;width:100%;max-width:330px;aspect-ratio:375/220;background:#1e5d31;border:1px solid #ffffff30;overflow:hidden;margin:0 auto 8px}
+
+.pagebox.sqm .sqpitchbg{position:absolute;inset:0;width:100%;height:100%}
+
+.pagebox.sqm .sqn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:60px;text-align:center}
+
+.pagebox.sqm .sqn .sqf{position:relative;width:30px;height:30px}
+.pagebox.sqm .sqn .sqf img{width:30px;height:30px;image-rendering:pixelated;border-radius:50%;background:#141a28;border:1px solid #ffffff80;box-shadow:0 2px 5px #0008}
+
+.pagebox.sqm .sqn .sqf i{position:absolute;right:-4px;bottom:-1px;min-width:14px;height:14px;border-radius:50%;background:#ffd21f;color:#14100a;font:900 8px system-ui;font-style:normal;line-height:14px;text-align:center;box-shadow:0 1px 3px #0008}
+
+.pagebox.sqm .sqn b{font:900 7px system-ui;color:#fff;text-shadow:0 1px 2px #000;line-height:1.05;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.pagebox.sqm .sqm-xi{display:flex;flex-direction:column;gap:2px}
+
+.pagebox.sqm .sqxrow{display:grid;grid-template-columns:22px 30px 1fr 26px;gap:6px;align-items:center;padding:3px 6px;background:#141a28;border-left:2px solid var(--ac);font-size:10px}
+
+.pagebox.sqm .sqxrow i{font-style:normal;font-weight:900;color:#ffd21f;text-align:center}
+
+.pagebox.sqm .sqxrow span{font-size:8px;font-weight:900;color:#969aa6;text-transform:uppercase}
+
+.pagebox.sqm .sqxrow b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.sqm .sqxrow em{font-style:normal;font-weight:900;color:#cfd8ea;text-align:right}
+
+.pagebox.sqm .pg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+
+.pagebox.sqm .sqm-kits{display:flex;justify-content:center;gap:18px;padding:4px 0 2px}
+
+.pagebox.sqm .sqm-kits figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+
+.pagebox.sqm .sqm-kits img{width:92px;height:190px;image-rendering:pixelated;background:#141a28;border:1px solid #282f42;padding:4px}
+
+.pagebox.sqm .sqm-kits figcaption{font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.sqm .sqm-stad{display:flex;flex-direction:column;gap:8px}
+
+.pagebox.sqm .sqm-stadview{position:relative;width:100%;max-width:360px;aspect-ratio:480/257;margin:0 auto;overflow:hidden;border:1px solid #282f42;background:#0c1528}
+.pagebox.sqm .sqm-stadimg{position:absolute;left:-8.33%;top:-6.42%;width:116.67%;height:auto;image-rendering:pixelated;display:block}
+
+.pagebox.sqm .sqm-stadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:380px;margin:0 auto}
+
+.pagebox.sqm .sqm-stadgrid>div{background:#141a28;border:1px solid #282f42;padding:5px 8px}
+
+.pagebox.sqm .sqm-stadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
+
+.pagebox.sqm .sqm-stadgrid b{display:block;font:italic 900 12px system-ui;color:#ffd21f}
+
+.pagebox.sqm .sqm-stadgrid .stars{letter-spacing:1px;color:#ffd21f}
+
+.pagebox.mprev{width:760px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
+
+.pagebox.adv{width:300px;max-height:280px;padding:14px 16px;gap:6px;background:#101218;border:1px solid #343b4d}
+
+.pagebox.adv h1{margin:0;font:900 italic 18px system-ui;letter-spacing:1px;text-transform:uppercase}
+
+.pagebox.adv .advsub{margin:0;font-size:11px;color:#969aa6}
+
+.pagebox.adv .advlist{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin-top:2px}
+
+.pagebox.adv .advday{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding:3px 8px;background:#171b26;border-left:2px solid var(--ac);font-size:11px;color:#dfe4ee;animation:advDay .32s cubic-bezier(.2,.75,.25,1) both}
+
+.pagebox.adv .advbar{height:5px;background:#2a2c33;overflow:hidden;margin-top:4px;flex:none}
+
+.pagebox.adv .advbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .08s linear}
+
+.pagebox.mcal{width:700px;max-height:352px}
+
+.pagebox.fismedic .mpb{display:block;padding:11px 13px 13px;overflow-y:auto;overscroll-behavior:contain}
+
+.pagebox.mprev.mav.fismedic{width:540px;max-height:min(410px,calc(100% - 26px))}
+.pagebox.seo{width:min(96vw,800px);max-width:none;padding:12px 14px}
+.pagebox.seo h1{margin:0 0 8px;font-size:18px}
+
+.pagebox.ofm{height:min(370px,calc(100% - 6px));max-height:none;padding:0;gap:0;overflow:hidden;background:#0b0e16;border:1px solid #343b4d;border-radius:0}
+
+.pagebox.ofm .ofmh{position:relative;flex:none;padding:8px 16px 7px;overflow:hidden;background:linear-gradient(105deg,#0c0f17 0 68%,#1b2232 0);border-bottom:2px solid #232b40}
+
+.pagebox.ofm .ofmh>div{position:relative;z-index:1}
+
+.pagebox.ofm .ofmh h1{margin:0;font:900 italic 24px/1 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 #000}
+
+.pagebox.ofm .ofmh small{display:block;margin-top:3px;font-size:10.5px;color:#a6adbd}
+
+.pagebox.ofm .ofmh::after{content:'';position:absolute;right:72px;top:6px;bottom:6px;width:200px;z-index:0;background:linear-gradient(105deg,#0000 0 20px,#fff 0 32px,#0000 0 38px,#ffd21f 0 66px,#0000 0 72px,#1b2232 0);clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+
+.pagebox.ofm .ofmh>button{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;background:#0c0f17;color:#fff;border:1px solid #3a4358;font:900 17px system-ui;line-height:1;cursor:pointer}
+
+.pagebox.ofm.ofmnarrow .ofmh::after{display:none}
+
+.pagebox.ofm .ofmb{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:8px 14px 12px}
+
+.pagebox.ofm .cards{flex:1;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:stretch;gap:10px}
+
+.pagebox.ofm .of{flex:0 0 240px;width:240px;display:flex;flex-direction:column;overflow:hidden;background:#141a28;border:0;border-radius:0;padding:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));animation:mUp .45s cubic-bezier(.2,.8,.3,1) backwards}
+
+.pagebox.ofm .of header{position:relative;display:flex;align-items:center;gap:8px;padding:7px 32px 7px 10px;background:linear-gradient(105deg,var(--c) 0 76%,#fff 0 79%,var(--c) 0 81%,#ffd21f 0 85%,var(--c) 0);border-bottom:3px solid #ffd21f}
+
+.pagebox.ofm .of header i{width:36px;height:40px;flex:none;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center}
+
+.pagebox.ofm .of header div{min-width:0}
+
+.pagebox.ofm .of header b{display:block;font:900 italic 14.5px system-ui;letter-spacing:.4px;text-transform:uppercase;text-shadow:2px 2px 0 #0006;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.ofm .of header small{display:flex;align-items:center;min-width:0;font-weight:700;font-size:9.5px;text-shadow:1px 1px 0 #0008;white-space:nowrap}
+
+.pagebox.ofm .of header small .ofcity{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.ofm .of header small span:last-child{flex:none;margin-left:3px}
+
+.pagebox.ofm .of header .oflg{position:absolute;right:6px;bottom:5px;width:23px;height:26px;padding:2px;background:#fff;border:0;border-radius:4px;box-shadow:0 1px 3px #0007;cursor:pointer;z-index:2}
+
+.pagebox.ofm .oflgmark{position:relative;display:block;width:100%;height:100%}
+
+.pagebox.ofm .oflgtip{display:none;position:absolute;right:0;top:100%;margin-top:5px;padding:3px 7px;background:#0c0f17;border:1px solid #ffd21f;color:#fff;font:800 9px system-ui;white-space:nowrap;box-shadow:0 2px 6px #0008;z-index:5}
+
+.pagebox.ofm .oflg.on .oflgtip{display:block}
+
+.pagebox.ofm .of .in{flex:1;padding:3px 8px;display:flex;flex-direction:column;justify-content:space-around}
+
+.pagebox.ofm .kv{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;font-size:11px;font-weight:700;line-height:1.2;padding:2px 0;border-bottom:1px solid #ffffff12}
+
+.pagebox.ofm .kv .ki{display:flex;justify-content:center}
+
+.pagebox.ofm .kv .ki svg{width:18px;height:18px;fill:#ffd21f}
+
+.pagebox.ofm .pay2{display:grid;grid-template-columns:1.12fr .88fr;background:#0c0f17;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);margin-top:2px}
+
+.pagebox.ofm .pay2>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px 10px}
+
+.pagebox.ofm .pay2>div+div{border-left:1px solid #ffffff1c}
+
+.pagebox.ofm .pay2 span{font:900 italic 7.5px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#969aa6;white-space:nowrap}
+
+.pagebox.ofm .pay2 b{font:900 italic 15px system-ui;color:#ffd21f;line-height:1.15;white-space:nowrap}
+
+.pagebox.ofm .of footer{display:flex;gap:6px;padding:4px 10px 8px}
+
+.pagebox.ofm .of footer button{flex:1;padding:9px 0;border:0;border-radius:0;background:var(--c);color:#fff;font:italic 900 10px system-ui;letter-spacing:.6px;text-transform:uppercase;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);cursor:pointer}
+
+.pagebox.ofm .of footer .btn.sec{background:#1b2232}
+
+.pagebox.ofm .of footer #offcancel{font-size:9px;letter-spacing:.2px}
+
+.pagebox.ofm .rnwrap{flex:1;min-height:0;display:flex;gap:12px;justify-content:center}
+
+.pagebox.ofm .rnpanel{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:#141a28;border:1px solid #282f42;border-left:3px solid var(--ac);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+
+.pagebox.ofm .rnpanel h3{margin:0;font:900 italic 15px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.ofm .rnpanel .rnlead{margin:0;font-size:11px;line-height:1.4;color:#cfd4e2}
+
+.pagebox.ofm .rnpanel .rnmsg{flex:1;margin:0;padding:8px 10px;background:#0c0f17;border-left:3px solid #ffffff22;font-size:11.5px;line-height:1.4;color:#fff}
+
+.pagebox.ofm .rnpanel .rnactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+
+.pagebox.ofm .rnpanel .btn{width:100%;padding:9px 10px;border:0;border-radius:0;background:var(--ac);color:#fff;font:italic 900 10px system-ui;letter-spacing:.6px;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);cursor:pointer}
+
+.pagebox.ofm .rnpanel .btn.sec{background:#1b2232}
+
+.pagebox.ofm .rnpanel .btn:disabled{opacity:.45;cursor:default}
+
+.pagebox.ofm .ofmempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#141a28;padding:18px}
+
+.pagebox.ofm .ofmempty b{font:900 italic 15px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.ofm .ofmempty p{max-width:430px;margin:0;font-size:11px;line-height:1.45;color:#a6adbd}
+
+
+/* ===== FIN DE TEMPORADA Y PRETEMPORADA ===== */
+.pagebox.seoN{width:min(96vw,830px);max-height:360px;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;background:#101218;border:1px solid #343b4d}
+
+.pagebox.seoN .seoHead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 7px 18px;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px);border-bottom:2px solid #ffd21f}
+
+.pagebox.seoN .seoHid{display:flex;align-items:center;gap:9px;min-width:0}
+
+.pagebox.seoN .seoHid>div{min-width:0}
+
+.pagebox.seoN .seoHead small{display:block;font:800 8px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+
+.pagebox.seoN .seoHead h1{margin:2px 0 0;font:900 italic 19px system-ui;letter-spacing:1px;text-transform:uppercase;line-height:1.02;white-space:nowrap}
+
+.pagebox.seoN .seoHead h1 span{color:#ffd21f}
+
+.pagebox.seoN .seoHbadge{flex:none;padding:5px 12px;background:#ffd21f;color:#14100a;font:900 italic 10px system-ui;letter-spacing:.8px;text-transform:uppercase;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+
+.pagebox.seoN .seoTabs{flex:none;display:flex;gap:5px;padding:7px 12px 0;background:#0c0f17;overflow-x:auto;scrollbar-width:none}
+
+.pagebox.seoN .seoTabs::-webkit-scrollbar{display:none}
+
+.pagebox.seoN .seoTabs button{flex:none;height:26px;padding:0 13px;background:#1b2232;color:#fff;font:italic 900 9px system-ui;letter-spacing:.8px;text-transform:uppercase;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);cursor:pointer}
+
+.pagebox.seoN .seoTabs button.on{background:#ffd21f;color:#14100a}
+
+.pagebox.seoN .seoBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 12px}
+
+.pagebox.seoN .seoFoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid #2a2b31;background:#0c0f17;font-size:10px;color:#cfd4e2}
+
+.pagebox.seoN .seoFoot .btn{font-size:11px;padding:7px 18px;border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);font-style:italic;text-transform:uppercase;letter-spacing:.8px}
+
+.pagebox.seoN .seoGrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.pagebox.seoN .seoCard{background:#141a28;border:1px solid #2a2b31;padding:8px 10px;min-width:0}
+
+.pagebox.seoN .seoCard h3{margin:0 0 6px;font:800 9px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .seoSubH{margin-top:9px!important;padding-top:7px;border-top:1px solid #ffffff12}
+
+.pagebox.seoN .seoBig{display:flex;align-items:baseline;gap:8px;line-height:1}
+
+.pagebox.seoN .seoBig b{font:900 italic 34px system-ui;color:#ffd21f}
+
+.pagebox.seoN .seoBig span{font-size:11px;color:#9aa3b8}
+
+.pagebox.seoN .seoOut{margin:5px 0 7px;font-size:11px;line-height:1.3;color:#cfd4e2}
+
+.pagebox.seoN .seoObj{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px}
+
+.pagebox.seoN .seoObj small{font:700 8px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .seoObj b{font-weight:800}
+
+.pagebox.seoN .seoObj i{font-style:normal;font-weight:800;font-size:9px;padding:2px 7px;border-radius:99px}
+
+.pagebox.seoN .seoBoard{display:grid;grid-template-columns:1fr auto;gap:3px 7px;align-items:center;margin-top:7px}
+
+.pagebox.seoN .seoBoard small{grid-column:1/3;font:700 8px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .seoBoard span{position:relative;height:5px;background:#ffffff14;border-radius:3px;overflow:hidden}
+
+.pagebox.seoN .seoBoard u{position:absolute;inset:0 auto 0 0;background:#ffffff40}
+
+.pagebox.seoN .seoBoard s{position:absolute;inset:0 auto 0 0;text-decoration:none;opacity:.9}
+
+.pagebox.seoN .seoBoard b{font-size:10px}
+
+.pagebox.seoN .seoNote{margin:8px 0 0;font-size:9.5px;line-height:1.3;color:#969aa6}
+
+.pagebox.seoN .seoWarn{margin:5px 0 0;font-size:9.5px;line-height:1.3;color:#ef4444}
+
+.pagebox.seoN .seoTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+
+.pagebox.seoN .seoTile{background:#0c0f17;border:1px solid #262e40;padding:5px 4px;text-align:center;min-width:0}
+
+.pagebox.seoN .seoTile span{display:block;font:700 7.5px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8;white-space:nowrap}
+
+.pagebox.seoN .seoTile b{display:block;margin-top:1px;font:900 italic 16px system-ui;color:#fff}
+
+.pagebox.seoN .seoLines{display:flex;flex-direction:column;gap:5px;font-size:10.5px;line-height:1.3}
+
+.pagebox.seoN .seoLines p{margin:0}
+
+.pagebox.seoN .seoLines b{display:block;font:700 8px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .seoCompetition{font-size:10.5px}
+
+.pagebox.seoN .seoSrow{display:grid;grid-template-columns:18px 28px minmax(0,1fr) 28px 24px;gap:4px;align-items:center;padding:3px 4px;border-bottom:1px solid #ffffff0d;font-size:10px}
+
+.pagebox.seoN .seoSrow.team{grid-template-columns:18px 26px minmax(0,1.1fr) minmax(0,.9fr) 27px 24px}
+
+.pagebox.seoN .seoSrow.seoShead{font:700 7.5px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#9aa3b8;background:#0c0f17;border-bottom:1px solid #2a2b31}
+
+.pagebox.seoN .seoSrow b{font-style:normal;color:#969aa6;text-align:center}
+
+.pagebox.seoN .seoSrow .seop{font-size:8px;font-weight:800;color:#9aa3b8;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .seoSrow .seon{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .seoSrow .seon small{font-size:8px;color:#ffd21f;font-weight:800}
+
+.pagebox.seoN .seoSrow .seotm{font-size:8.5px;color:#969aa6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .seoSrow em,.pagebox.seoN .seoSrow i{font-style:normal;font-weight:900;text-align:center;color:#fff}
+
+.pagebox.seoN .seoSrow i{color:#9aa3b8}
+
+.pagebox.seoN .seoSrow.me{background:#ffd21f1c;box-shadow:inset 3px 0 #ffd21f}
+
+.pagebox.seoN .seoClubLine{margin:0 0 5px;font-size:10px;color:#cfd4e2}
+
+.pagebox.seoN .seoTable{background:#141a28;border:1px solid #2a2b31}
+
+.pagebox.seoN .seoTable .cmp-row{display:grid;grid-template-columns:32px minmax(0,1fr) repeat(8,37px);align-items:center;column-gap:2px;min-height:28px;padding:3px 8px;border-left:3px solid var(--z,transparent);border-bottom:1px solid #ffffff0d;font-size:11px}
+
+.pagebox.seoN .seoTable .cmp-row.cmp-th{position:sticky;top:0;z-index:2;background:#0c0f17;border-bottom:2px solid #ffd21f;border-left-color:transparent;color:#ffd21f;font:italic 900 9px system-ui;letter-spacing:1px;text-transform:uppercase;min-height:30px}
+
+.pagebox.seoN .seoTable .cmp-row>i,.pagebox.seoN .seoTable .cmp-row>b{font-style:normal;text-align:center}
+
+.pagebox.seoN .seoTable .cmp-row .rk{color:#969aa6}
+
+.pagebox.seoN .seoTable .cmp-row .ctm{display:flex;align-items:center;gap:6px;min-width:0}
+
+.pagebox.seoN .seoTable .cmp-row .ctm strong{font-style:italic;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .seoTable .cmp-row .pt{color:#ffd21f;font:italic 900 13px system-ui}
+
+.pagebox.seoN .seoTable .cmp-row.me{background:var(--ac);border-left-color:var(--on-ac,#fff);color:var(--on-ac,#fff)}
+
+.pagebox.seoN .seoTable .cmp-row.me .ctm strong,.pagebox.seoN .seoTable .cmp-row.me .pt,.pagebox.seoN .seoTable .cmp-row.me .rk{color:var(--on-ac,#fff)}
+
+.pagebox.seoN .seoTable .cmp-row:nth-child(even):not(.cmp-th){background:#ffffff05}
+
+.pagebox.seoN .seoTable .cmp-row.me:nth-child(even){background:var(--ac)}
+
+.pagebox.seoN .seoCompHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 5px;padding:7px 10px;background:#141a28;border-left:3px solid #ffd21f}
+
+.pagebox.seoN .seoCompHead:not(:first-child){margin-top:14px}
+
+.pagebox.seoN .seoCompHead h2{margin:0;font:900 italic 14px system-ui;text-transform:uppercase;letter-spacing:1px}
+
+.pagebox.seoN .seoCompHead span{font-size:9px;color:#969aa6;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+
+.pagebox.seoN .seoChamp{margin:7px 0 0;font-size:11px}
+
+.pagebox.seoN .seoChamp b{color:#ffd21f}
+
+.pagebox.seoN .seoM{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:5px 7px;background:#0c0f17;border-left:2px solid var(--ac);font-size:10.5px}
+
+.pagebox.seoN .seoM span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .seoM span:last-of-type{text-align:right}
+
+.pagebox.seoN .seoM b{font:900 italic 13px system-ui}
+
+.pagebox.seoN .seoM em{font-style:normal;font-size:9px;color:#969aa6}
+
+.pagebox.seoN .seoTie{display:flex;flex-direction:column;gap:2px}
+
+.pagebox.seoN .seoLegs{padding:0 6px 2px 9px;font-size:8px;color:#969aa6;line-height:1.25}
+
+.pagebox.seoN .mktHead{background:linear-gradient(105deg,#ffd21f 0 7px,#fff 7px 9px,#1b2232 9px)}
+
+.pagebox.seoN .mktIntro{margin:0 0 7px;font-size:10.5px;line-height:1.35;color:#cfd4e2}
+
+.pagebox.seoN .mktInfo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+
+.pagebox.seoN .mktC{background:#141a28;border:1px solid #2a2b31;padding:6px 8px;min-width:0}
+
+.pagebox.seoN .mktC small{display:block;font:700 7.5px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .mktC b{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .mktC span{display:block;margin-top:2px;font-size:9px;line-height:1.25;color:#969aa6}
+
+.pagebox.seoN .mktGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+.pagebox.seoN .mktc{background:#141a28;border:1px solid #2a2b31;border-left:3px solid var(--ac);padding:7px 8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+
+.pagebox.seoN .mktc.best{border-left-color:#ffd21f;background:linear-gradient(115deg,#ffd21f14,#141a28 42%)}
+
+.pagebox.seoN .mktch{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:7px}
+
+.pagebox.seoN .mktch .lg{flex:none}
+
+.pagebox.seoN .mktcn{min-width:0;display:flex;flex-direction:column;line-height:1.15}
+
+.pagebox.seoN .mktcn small{font-size:7.5px;letter-spacing:.1px;color:#9aa3b8;font-weight:800;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .mktcn small i{font-style:normal;background:#ffd21f;color:#14100a;padding:1px 3px;margin-left:3px;border-radius:2px;font-size:6.5px}
+
+.pagebox.seoN .mktcn small i:not(.best){background:#2b3550;color:#cfd8ea}
+
+.pagebox.seoN .mktcn b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .mktcn span{font-size:9px;color:#969aa6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .mktch em{font-style:normal;font:900 italic 13px system-ui;text-align:right;line-height:1;white-space:nowrap}
+
+.pagebox.seoN .mktch em small{display:block;font:600 7.5px system-ui;color:#9aa3b8}
+
+.pagebox.seoN .mktck{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px;padding-top:5px;border-top:1px solid #ffffff10}
+
+.pagebox.seoN .mktck span{font-size:9.5px;font-weight:800;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+
+.pagebox.seoN .mktck i{display:block;font-style:normal;font-size:7px;letter-spacing:.35px;text-transform:uppercase;color:#9aa3b8;font-weight:800}
+
+.pagebox.seoN .mktcm{font-size:8.5px;color:#969aa6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .mktca{display:flex;gap:5px;justify-content:flex-end;margin-top:1px}
+
+.pagebox.seoN .mktca button{background:var(--ac);color:var(--on-ac,#fff);font:800 9px system-ui;letter-spacing:.5px;text-transform:uppercase;padding:5px 10px;border-radius:0;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+
+.pagebox.seoN .mktca button.sec{background:#20283a;color:#fff}
+
+.pagebox.seoN .mktca button[disabled]{opacity:.32;cursor:default}
+
+.pagebox.seoN .mktWarn{color:#ffd21f;font-weight:800}
+
+.pagebox.seoN .seoEmpty{margin:10px 0}
+
+@media(max-width:700px){.pagebox.seoN .seoGrid2,.pagebox.seoN .mktGrid{grid-template-columns:1fr}
+.pagebox.seoN .mktInfo{grid-template-columns:1fr}}
+
+.pagebox.seoN .seoX{flex:none;width:26px;height:26px;background:#0c0f17;color:#fff;font:900 16px system-ui;line-height:1;border:1px solid #3a4358;cursor:pointer}
+
+.pagebox.seoN.legacy{width:min(96vw,860px);max-height:370px}
+
+.pagebox.seoN .legHero{display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(110deg,#1c2436 0,#141a28 58%,#30260d 100%);border-color:#433916;margin-bottom:8px}
+
+.pagebox.seoN .legHeroId{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+
+.pagebox.seoN .legHeroId>div{min-width:0}
+
+.pagebox.seoN .legHeroId small{display:block;font:700 7.5px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .legHeroId b{display:block;font:900 italic 20px system-ui;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .legHeroId span{display:block;font-size:9.5px;color:#cfd4e2;margin-top:2px}
+
+.pagebox.seoN .legHeroStats{display:flex;gap:6px;flex:none}
+
+.pagebox.seoN .legHeroStats>div{min-width:58px;text-align:center;padding:4px 7px;background:#0c0f17;border:1px solid #343b4d}
+
+.pagebox.seoN .legHeroStats b{display:block;font:900 italic 19px system-ui;line-height:1;color:#ffd21f}
+
+.pagebox.seoN .legHeroStats small{display:block;margin-top:2px;font:700 7px system-ui;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8}
+
+.pagebox.seoN .legacyHonors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+
+.pagebox.seoN .legacyHonor{display:flex;align-items:center;gap:6px;padding:5px 7px;background:#0c0f17;border:1px solid #262e40;min-width:0}
+
+.pagebox.seoN .legacyHonor b{font:900 italic 17px system-ui;color:#ffd21f;min-width:22px;text-align:center;line-height:1}
+
+.pagebox.seoN .legacyHonor span{font:700 8px system-ui;line-height:1.2;color:#cfd4e2;text-transform:uppercase;letter-spacing:.3px}
+
+.pagebox.seoN .legacyHonor.off{opacity:.42}
+
+.pagebox.seoN .legacyClubs{display:flex;flex-wrap:wrap;gap:4px}
+
+.pagebox.seoN .legacyClub{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;background:#0c0f17;border:1px solid #262e40;font-size:9px;min-width:0}
+
+.pagebox.seoN .legacyClub.on{border-color:#ffd21f;background:#ffd21f14}
+
+.pagebox.seoN .legacyClub b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .legacyTable{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+
+.pagebox.seoN .legacyRow{display:grid;grid-template-columns:58px minmax(0,1.35fr) 28px 32px 28px 28px 28px 36px 68px;gap:4px;align-items:center;min-height:28px;padding:3px 6px;background:#0c0f17;border-left:3px solid transparent;font-size:9.5px}
+
+.pagebox.seoN .legacyRow.h{background:#171b26;color:#9aa3b8;font:700 7px system-ui;letter-spacing:.4px;text-transform:uppercase;border-bottom:2px solid #ffd21f;min-height:26px}
+
+.pagebox.seoN .legacyRow.current{background:linear-gradient(90deg,#ffd21f1c,#0c0f17);border-left-color:#ffd21f}
+
+.pagebox.seoN .legacyRow>b{font-size:8.5px;color:#cfd4e2}
+
+.pagebox.seoN .legacyRow>i{font-style:normal;text-align:center;color:#cfd4e2}
+
+.pagebox.seoN .legacyRow .team{display:flex;align-items:center;gap:4px;min-width:0}
+
+.pagebox.seoN .legacyRow .team strong{font-style:italic;font-weight:900;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pagebox.seoN .legacyRow em{font-style:normal;text-align:right;font-weight:800;color:#ffd21f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* calendario completo con el diseño de las tarjetas */
+#calendar #myc{width:620px}
+#calendar .cr{height:34px;margin-bottom:4px;padding-right:14px;background:#141a28;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.5px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+
+#calendar .cr:nth-child(odd){background:#1b2232}
+#calendar .cr>*:first-child{height:100%;display:flex;align-items:center;justify-content:center;padding:0;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 0 9px,#0c0f17 0);color:#fff;font-size:14px;padding-left:8px}
+
+#calendar .cr em{width:22px;height:18px;line-height:18px;text-align:center;background:#0c0f17;color:#fff;font:900 italic 10px/18px system-ui;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+#calendar .cr em.l{background:#ffd21f;color:#14100a}
+
+#calendar .cr.h{height:30px;background:#0c0f17;border-bottom:3px solid #ffd21f;font-size:10px;letter-spacing:1.5px;color:#ffd21f;clip-path:none}
+#calendar .cr.h>*:first-child{background:none;font-size:10px}
+
+#calendar .cr.h button{border:0;border-radius:0;background:#ffd21f;color:#14100a;font:900 italic 10px system-ui;letter-spacing:1px;text-transform:uppercase;padding:5px 0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);justify-self:end;width:130px;padding:5px 8px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+
+#calendar .cr.nxt{background:linear-gradient(105deg,var(--ac) 0 72%,#fff 0 74%,var(--ac) 0 76%,#ffd21f 0 80%,var(--ac) 0);text-shadow:1px 1px 0 #0008}
+#calendar .cr.nxt em{text-shadow:none}
+/* ===== PÁGINAS DE SECCIÓN Y NAVEGACIÓN ===== */
+#profile,#team,#calendar,#cardpage,#settings{background:#080b12}
+#cardpage .pagebox{flex:1;min-height:0;width:auto;max-width:none;max-height:none;height:auto;margin:0;padding:0;gap:0;border:0;border-radius:0;background:#101218;display:flex;flex-direction:column;overflow:hidden;translate:none;scale:1}
+#cardpage .pagebox.mprev{width:auto;max-width:none;max-height:none}
+#cardpage .pagebox.ofm{width:auto;max-width:none;max-height:none;height:auto}
+#cardpage .pagebox.seoN{width:auto;max-width:none;max-height:none}
+#cardpage .pagebox.fismedic{width:auto;max-width:none;max-height:none}
+#profile .mtop,#team .mtop,#calendar .mtop,#settings .mtop{margin:-6px calc(-1 * var(--sr)) 0 calc(-1 * var(--sx));padding-left:var(--sx);padding-right:var(--sr);height:54px;border-radius:0;border-bottom:3px solid #ffd21f;background:linear-gradient(105deg,var(--ac) 0 68%,#fff 0 69.5%,var(--ac) 0 70.5%,#ffd21f 0 73%,var(--ac) 0 74%);gap:8px;animation:mUp .45s cubic-bezier(.2,.8,.3,1) backwards}
+#profile .mtop h1,#team .mtop h1,#calendar .mtop h1,#settings .mtop h1{color:var(--on-ac,#fff);font-style:italic;text-shadow:2px 2px 0 #0008}
+#profile .mtop small,#team .mtop small,#calendar .mtop small,#settings .mtop small{color:var(--on-ac,#fff);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:1px;font-size:9px}
+#profile .mtop button,#team .mtop button,#calendar .mtop button,#settings .mtop button{border:0;border-radius:0;background:#1b2232;color:#fff;font:italic 900 11px system-ui;letter-spacing:1px;text-transform:uppercase;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);height:32px;padding:0 18px;transition:transform .15s,background-color .15s}
+#profile .mtop #profback,#team .mtop #teamback,#calendar .mtop #calback,#settings .mtop #setback{background:#ffd21f;color:#14100a}
+#profile .mtop button:active,#team .mtop button:active,#calendar .mtop button:active{transform:scale(.95)}
+#profile .box,#team .box{background:#141a28;border:0;border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));animation:mUp .45s cubic-bezier(.2,.8,.3,1) backwards}
+#profile #v1 .pvh{display:none}
+#profile #v1{padding-top:6px}
+.nws .mpb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.nwsMain{display:flex;flex-direction:column;gap:8px}
+.nwsPic{width:100%;aspect-ratio:16/9;overflow:hidden;background:#0c0f17;border:1px solid #282f42}
+.nwsPic img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.nwsMain h2{margin:0;font:900 italic 17px system-ui;letter-spacing:.4px;text-transform:uppercase}
+.nwsMain p{margin:0;font-size:11.5px;line-height:1.45;color:#cfd4e2}
+.nwsList{display:flex;flex-direction:column;gap:4px}
+.nwsItem{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 8px;background:#0c0f17;border-left:3px solid var(--ac);cursor:pointer}
+.nwsItem:hover{background:#1b2232}
+.nwsItem b{font:900 italic 10.5px system-ui;line-height:1.2;text-transform:uppercase}
+.nwsItem small{font-size:9.5px;line-height:1.3;color:#969aa6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.nws .mpb{grid-template-columns:1fr}}
+
+/* ===== AJUSTES Y GUARDADO ===== */
+#v0extra>#ajc{grid-column:span 5;grid-row:1}
+#ajc .ajmid{gap:0;padding:4px 10px 8px}
+#ajc .ajicon{width:44px;height:44px;border-radius:50%;background:#1b2a44;display:flex;align-items:center;justify-content:center;margin-bottom:3px}
+#ajc .ajicon svg{width:26px;height:26px}
+#ajc .ajmid b{font-size:24px;line-height:1}
+#ajc .ajmid small{font-size:10px;color:#969aa6}
+#ajc .ajmid em{font-style:normal;font-size:10px;line-height:1.2;color:#ffd21f;font-weight:800;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ajc .ajgo{flex:none;margin-top:8px;font:900 italic 9px system-ui;letter-spacing:.7px;text-transform:uppercase;color:#14100a;background:#ffd21f;padding:4px 16px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#settings .setwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding-top:6px;overflow:hidden}
+#settings .setcol{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#settings .setbox{background:#141a28;border:1px solid #2a2b31;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+#settings .setbox h3{margin:0;font:900 italic 11px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f;display:flex;align-items:center;gap:6px}
+#settings .setbox h3:after{content:"";height:1px;flex:1;background:#ffffff18}
+#settings .setrow{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:5px 0;border-top:1px solid #ffffff10}
+#settings .setbox .setrow:first-of-type{border-top:0}
+#settings .setrow b{display:block;font-size:11px}
+#settings .setrow small{display:block;color:#969aa6;font-size:9.5px;line-height:1.25}
+#settings .setrow>div{min-width:0}
+#settings .setrow>button{flex:none}
+#settings .setnote{font-size:9.5px;line-height:1.35;color:#969aa6;margin:0}
+#settings .switch{width:92px;height:30px;border:1px solid #3a4358;background:#0c0f17;display:flex;align-items:center;gap:6px;padding:3px 6px;cursor:pointer;color:#fff;font:900 italic 9px system-ui;text-transform:uppercase}
+#settings .switch i{width:16px;height:16px;border-radius:50%;background:#555;flex:none;transition:background .15s}
+#settings .switch.on{background:#173b2a;border-color:#3fbf6f}
+#settings .switch.on i{background:#3fbf6f}
+#settings .switch span{flex:1;text-align:left}
+#settings .saveInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#settings .saveInfo>div{background:#0c0f17;border:1px solid #262e40;padding:5px 7px;min-width:0}
+#settings .saveInfo small{display:block;font-size:7.5px;letter-spacing:.4px;text-transform:uppercase;color:#9aa3b8;font-weight:800}
+#settings .saveInfo b{display:block;margin-top:1px;font:900 italic 11px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#settings .setrow .btn{padding:7px 12px;font-size:10px;border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);font-style:italic;text-transform:uppercase;letter-spacing:.5px;font-weight:900;white-space:nowrap}
+#settings .setrow .btn.sec{background:#1b2232}
+#settings .setrow .btn.danger{background:#ef4444;color:#fff}
+#settings .setrow .btn.danger.armed{background:#b91c1c}
+#settings .saveState{margin:0;font-size:9.5px;color:#3fbf6f;font-weight:800;min-height:13px}
+@media(max-width:700px){#settings .setwrap{grid-template-columns:1fr;overflow-y:auto}}
+
 </style></head><body><div id="st">
 <div class="sc" id="menu"><canvas id="cv_cover" width="390" height="187"></canvas><div class="mname"><span class="sh" id="mcrest"></span><div><b id="mwho"></b><small id="mwhod"></small></div></div><div class="mside"><h1>Build your<em>legacy</em></h1><button class="mi" id="mnew"><b id="mnewt">Nueva partida</b><span id="mnewd">Tres ofertas y una carrera por delante</span></button><button class="mi" id="mload"><b>Continuar</b><span id="mloadi"></span></button><button class="mi" id="mtrain"><b>Ciudad deportiva</b><span id="mtraind">Amistosos, penaltis y faltas</span></button><button class="mi" id="medit"><b>Editor</b><span>Plantillas y equipos</span></button></div></div>
 <div class="sc" id="design"><header class="mtop"><div><h1>Tu jugador</h1><small id="dsub"></small></div><span class="sp"></span><button class="dsel" id="dposn" aria-label="Posición"></button><button class="dsel" id="dnac" aria-label="Nacionalidad"></button><button class="dsel" id="dstat" aria-label="Atributos"></button><button id="dback">Volver</button><button id="dok">Ver las 3 ofertas</button></header><div class="box dbox" id="dbody"></div></div>
@@ -835,11 +1452,12 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <div class="sc" id="call"><aside class="cag"><div class="ctag"><i class="ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M6 2l4 1 1 5-2 2q2 4 5 5l2-2 5 1 1 4q-1 4-5 4Q8 21 3 7q0-4 3-5z"/></svg></i>Llamada entrante</div><canvas id="cv_marco" width="32" height="40" aria-hidden="true"></canvas><div class="cname"><b>Marco</b><span>Tu representante</span></div></aside><div class="cmain"><h1>Tres ofertas <em>sobre la mesa</em></h1><p>"Chaval, tengo tres ofertas de la Serie B. Las tres están abajo del todo: quien fiche por ellas va a tener que pelear. Míralas con calma."</p><label for="n0">Tu nombre y apellido</label><input class="nm" id="n0" maxlength="22" placeholder="Escríbelo aquí" autocomplete="off"><div class="cbtns"><button class="btn sec" id="callback">Volver al menú</button><button class="btn" id="toOffers">Diseñar mi jugador</button></div></div></div>
 <div class="sc" id="offers"><div><h1>Elige tu club</h1><div class="mut">Sueldo y rol son parte del juego, no datos reales</div><button id="oback">Volver</button></div><div class="cards" id="cards"></div></div>
 <div class="sc" id="pres"><div class="art" id="pa"></div><div class="box ask" style="padding:7px 10px"><div class="who"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><div><small>Periodista · Sky Sport</small><p id="pq"></p></div></div><div class="ans iv"><button data-an="0" style="--t:#4ea8de"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Humilde</small><span>Vengo a trabajar y a ayudar</span></button><button data-an="1" style="--t:#3fbf6f"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6q-1 6-8 9-7-3-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compromiso</small><span>Nos vamos a salvar juntos</span></button><button data-an="2" style="--t:#f59e0b"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Ambicioso</small><span>Este equipo me queda pequeño pronto</span></button></div></div></div>
-<div class="sc" id="home"><nav class="hb"><button id="cr" aria-label="Inicio"></button><div class="hn"><b id="cn"></b><small><span id="day"></span> · <span id="jn"></span></small></div><button id="back" data-t="0">Atrás<svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M10 0v11L0 5.5z" fill="#111"/></svg></button><button id="adv">Avanzar</button></nav>
+<div class="sc" id="home">
+<nav class="hb"><button id="cr" aria-label="Inicio"></button><div class="hn"><b id="cn"></b><small><span id="day"></span> · <span id="jn"></span></small></div><button id="back" data-t="0">Atrás<svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M10 0v11L0 5.5z" fill="#111"/></svg></button><button id="adv">Avanzar</button></nav>
 <div class="view" id="v0">
 <div class="v0page" id="v0main">
 <div class="cd k" id="nxm" title="Ver previa del próximo partido"></div>
-<div class="cd k" id="news"><div id="art"></div><div class="cap"><h2 id="nt"></h2><p id="np"></p></div></div>
+<div class="cd k" id="news" role="button" tabindex="0" title="Ver noticias"><div id="art"></div><div class="cap"><h2 id="nt"></h2><p id="np"></p></div></div>
 <div class="cd k" id="tbc"><h3>Clasificación</h3><div class="scroll" id="tb"></div></div>
 <div class="cd r" id="mts"></div>
 <button class="cd r" id="fc" data-t="1"><h3>Seguidores</h3><div class="mid"><b id="fans"></b><small>Ver tu jugador</small></div></button>
@@ -849,12 +1467,46 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <div class="v0page v0extra" id="v0extra">
 <button class="cd r" id="medc" title="Centro médico"><h3>Centro médico</h3><div class="mid medmid" id="medcard"></div></button>
 <button class="cd r" id="legc" title="Legado"><h3>Legado</h3><div class="mid legmid" id="legcard"></div></button>
+<button class="cd r" id="ajc" title="Ajustes y guardado"><h3>Ajustes</h3><div class="mid ajmid" id="ajcard"></div></button>
 </div>
 </div>
-<div class="view two" id="v1"><div class="box"><div class="pvh"><h1>Perfil</h1><small id="pdors"></small></div><div class="pvbody"><div id="pav" title="Cambiar aspecto"></div><div class="pvdata"><div class="pvid"><h1 id="pn"></h1><div class="mut" id="pinfo"></div><div class="pvgrl" id="pgrl2"></div></div><div class="pvact"><button class="btn sec" id="aspecto">Aspecto</button><button class="btn sec" id="ropa">Equipación</button></div><div id="attr"></div></div></div></div><div class="box"><div class="pvh"><h1>Estado</h1><small id="pst"></small></div><div id="bars"></div></div><div class="box" id="ct"></div></div>
-<div class="view" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
-<div class="view" id="v3"><div id="bars2"></div><div id="bars3"></div></div>
-<div class="view" id="v4" style="grid-template-rows:100%;padding-top:6px"><div class="scroll" id="myc"></div></div></div>
+</div>
+<div class="sc" id="profile">
+<header class="mtop"><div><h1>Perfil</h1><small id="profsub"></small></div><span class="sp"></span><button id="profback">Atrás</button></header>
+<div class="view two on" id="v1"><div class="box"><div class="pvh"><h1>Perfil</h1><small id="pdors"></small></div><div class="pvbody"><div id="pav" title="Cambiar aspecto"></div><div class="pvdata"><div class="pvid"><h1 id="pn"></h1><div class="mut" id="pinfo"></div><div class="pvgrl" id="pgrl2"></div></div><div class="pvact"><button class="btn sec" id="aspecto">Aspecto</button><button class="btn sec" id="ropa">Equipación</button></div><div id="attr"></div></div></div></div><div class="box"><div class="pvh"><h1>Estado</h1><small id="pst"></small></div><div id="bars"></div></div><div class="box" id="ct"></div></div>
+</div>
+<div class="sc" id="team">
+<header class="mtop"><div><h1>Equipo</h1><small id="teamsub"></small></div><span class="sp"></span><button id="teamback">Atrás</button></header>
+<div class="view on" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
+</div>
+<div class="sc" id="calendar">
+<header class="mtop"><div><h1>Calendario</h1><small id="calsub"></small></div><span class="sp"></span><button id="calback">Atrás</button></header>
+<div class="view on" id="v4" style="grid-template-rows:100%"><div class="scroll" id="myc"></div></div>
+</div>
+<div class="sc" id="settings">
+<header class="mtop"><div><h1>Ajustes</h1><small id="setssub">Sonido y guardado</small></div><span class="sp"></span><button id="setback">Atrás</button></header>
+<div class="setwrap">
+ <div class="setcol">
+  <section class="setbox"><h3>Sonido</h3>
+   <div class="setrow"><div><b>Sonido del juego</b><small>Ambiente, música y efectos de partido</small></div><button class="switch" id="setSound" aria-pressed="true"><i></i><span>Activado</span></button></div>
+   <p class="setnote">El sonido se inicia con tu primera interacción. Si lo desactivas, la preferencia se guarda en este navegador.</p>
+  </section>
+ </div>
+ <div class="setcol">
+  <section class="setbox"><h3>Guardado</h3>
+   <div class="saveInfo" id="saveSummary"></div>
+   <div class="setrow"><div><b>Guardar ahora</b><small>La partida ya se guarda automáticamente</small></div><button class="btn" id="saveNow">Guardar</button></div>
+   <div class="setrow"><div><b>Descargar partida</b><small>Copia de seguridad en un archivo .json</small></div><button class="btn sec" id="saveExp">Exportar</button></div>
+   <div class="setrow"><div><b>Importar partida</b><small>Sustituye la carrera actual por la del archivo</small></div><button class="btn sec" id="saveImp">Importar</button></div>
+   <input type="file" id="saveFile" accept=".json,application/json" hidden>
+   <div class="setrow danger"><div><b>Borrar partida</b><small>Elimina la carrera guardada en este navegador</small></div><button class="btn danger" id="saveDel">Borrar</button></div>
+   <p class="saveState" id="saveState"></p>
+  </section>
+ </div>
+</div>
+</div>
+
+<div class="sc" id="cardpage"><div class="box pagebox" id="cardpageBody"></div></div>
 <div class="sc" id="match"><div id="mh"></div><div class="mw"><div id="pitch"></div><div id="mp"></div></div></div>
 <div class="ov" id="ov"><div class="box" id="ovbox"></div></div><div id="toast"></div></div>
 <script src="js/data/clubs.js"></script>
@@ -8212,6 +8864,13 @@ let tm;function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No
 function screen(id){q('.sc').forEach(e=>e.classList.toggle('on',e.id==id));fit()}
 $('toOffers').onclick=()=>{NM=$('n0').value.trim()||NM;design()};
 function open_(html,c,cls){$('ovbox').className='box'+(cls?' '+cls:'');$('ovbox').innerHTML=html;$('ovbox').style.setProperty('--ac',c.c);$('ov').classList.add('on')}
+const isPage=()=>$('cardpage').classList.contains('on');
+function openCard_(html,c,cls){$('ov').classList.remove('on');$('cardpageBody').className='box pagebox'+(cls?' '+cls:'');$('cardpageBody').innerHTML=html;$('cardpageBody').style.setProperty('--ac',c.c);screen('cardpage')}
+function openSection_(html,c,cls,page){if(page)openCard_(html,c,cls);else open_(html,c,cls)}
+function closeLayer(){if($('ov').classList.contains('on'))$('ov').classList.remove('on');else if(isPage())screen('home')}
+function openProfileScreen(){paintProfile();screen('profile')}
+function openTeamScreen(){const c=D.CL[S.club];$('teamsub').textContent=tn(c.n);paintTeam(c);screen('team')}
+function openCalendarScreen(){const c=D.CL[S.club];$('calsub').textContent=tn(c.n)+' · '+lgName();myCal(false);screen('calendar')}
 function buildOffers(){$('cards').innerHTML=D.CL.slice(0,3).map((c,i)=>`<section class="of box" style="--c:${c.c};animation-delay:${i*.08}s"><header><i>${crest(c,32)}</i><div><b>${tn(c.n)}</b><small>${c.city} · Temporada 2026/27</small></div><button class="oflg" type="button" aria-label="Ver división: Serie B" aria-expanded="false"><span class="oflgmark">${lgLogoOf('B')}</span><span class="oflgtip">Serie B</span></button></header><div class="in">
 <div class="kv"><span class="ki" title="Ciudad" aria-label="Ciudad"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>${c.reg}</div><div class="kv"><span class="ki" title="Míster" aria-label="Míster"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.9 3.1-7 7-7s7 3.1 7 7z"/></svg></span>${c.coach}${c.cnote?' ('+c.cnote+')':''}</div><div class="kv"><span class="ki" title="Estadio" aria-label="Estadio"><svg viewBox="0 0 24 24"><path d="M2 19h20v2H2zM4 17c0-6 3.6-10 8-10s8 4 8 10h-3c0-4-2-7-5-7s-5 3-5 7z"/></svg></span>${c.stad}</div><div class="kv"><span class="ki" title="Tu rol" aria-label="Tu rol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></span>${c.role}</div><div class="kv"><span class="ki" title="Objetivo" aria-label="Objetivo"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zM7 4h11l-3 4 3 4H7z"/></svg></span>${c.ch}</div><div class="pay"><span>Sueldo</span><b>${payK(c.pay)}</b></div></div>
 <footer><button class="btn sec" data-sq="${i}">Plantilla</button><button class="btn" data-go="${i}">Firmar</button></footer></section>`).join('');
@@ -8996,17 +9655,20 @@ function offPaint(){
  if($('offl')){const nm=win?wlist.slice(0,3).map(o=>o.n):S.pre?[S.pre.n]:slist.slice(0,3).map(o=>o.n);$('offl').innerHTML=nm.map(x=>lgClubLogo(x,20,22)).join('')}
  $('offn').textContent=n;$('offs').textContent=win?'Traspasos y cesiones':S.pre?'Fichaje acordado':n?(n===1?'Ver oferta':'Ver ofertas'):'Sin ofertas';
 }
-function openOffers(){
+function openOffers(page){
  const c=D.CL[S.club],list=(S.offers||[]).filter(o=>o.s===(S.season||0)),count=S.pre?1:list.length,cols=Math.min(3,count);
  const sub=S.pre?'Fichaje acordado. Se hará efectivo al acabar la temporada.':count?'Si aceptas una oferta, el fichaje se hará efectivo al acabar la temporada.':'Ahora mismo no tienes ofertas de otros clubes.';
  const body=count?`<div class="cards">${S.pre?lgOfferBigCard(S.pre,0,true):list.map((o,i)=>lgOfferBigCard(o,i,false)).join('')}</div>`:`<div class="ofmempty"><b>Sin ofertas ahora mismo</b><p>Si tu míster, tu afición y la directiva están contentos, irán llegando durante la temporada.</p></div>`;
  const h=`<div class="ofmh"><div><h1>Ofertas</h1><small>${sub}</small></div><button id="offclose" aria-label="Cerrar">×</button></div><div class="ofmb">${body}</div>`;
- open_(h,c,'ofm');$('ovbox').classList.toggle('ofmnarrow',!!S.pre||count<3);$('ovbox').style.width='min(96vw,'+(S.pre?460:cols===3?772:cols===2?530:500)+'px)';
- $('offclose').onclick=()=>$('ov').classList.remove('on');
- lgBindLeagueTips('#ovbox.ofm');
- q('#ovbox.ofm [data-go]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.go],my=lgPlayerValue(),fee=o.fee!=null?o.fee:lgFeeAmount(o.n,o.d,o.s!=null?o.s:(S.season||0),my);S.pre={n:o.n,d:o.d,pay:o.pay,until:o.until,s:o.s,fee,myval:my};S.renew=null;save();$('ov').classList.remove('on');offPaint();ctPaint()});
- q('#ovbox.ofm [data-sq]').forEach(b=>b.onclick=()=>{const o=b.dataset.sq==='pre'?S.pre:list[+b.dataset.sq];window.__offerBack=true;openTeam(lgOfferClub(o.n,o.d,o))});
- if($('offcancel'))$('offcancel').onclick=()=>{S.pre=null;save();$('ov').classList.remove('on');offPaint();ctPaint()};
+ const root=page?'#cardpageBody':'#ovbox';
+ openSection_(h,c,'ofm',page);
+ const box=$(page?'cardpageBody':'ovbox');
+ box.classList.toggle('ofmnarrow',!!S.pre||count<3);if(!page)box.style.width='min(96vw,'+(S.pre?460:cols===3?772:cols===2?530:500)+'px)';
+ $('offclose').onclick=closeLayer;
+ lgBindLeagueTips(root);
+ q(root+' [data-go]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.go],my=lgPlayerValue(),fee=o.fee!=null?o.fee:lgFeeAmount(o.n,o.d,o.s!=null?o.s:(S.season||0),my);S.pre={n:o.n,d:o.d,pay:o.pay,until:o.until,s:o.s,fee,myval:my};S.renew=null;save();closeLayer();offPaint();ctPaint()});
+ q(root+' [data-sq]').forEach(b=>b.onclick=()=>{const o=b.dataset.sq==='pre'?S.pre:list[+b.dataset.sq];window.__offerBack=page?false:true;openTeam(lgOfferClub(o.n,o.d,o))});
+ if($('offcancel'))$('offcancel').onclick=()=>{S.pre=null;save();closeLayer();offPaint();ctPaint()};
 }
 function lgWinterOpen(){return !!(S&&S.done&&S.win&&S.win.k===((S.season)||0)&&!S.win.done&&!S.loan&&!S.pre&&(S.round||0)>=21&&(S.round||0)<=23)}
 function lgBuildWinterOffers(){
@@ -9028,15 +9690,17 @@ function lgWinterCheck(){
  save();
  if(!S.win.shown){S.win.shown=true;save();winterModal()}
 }
-function winterModal(){
+function winterModal(page){
  const W=S&&S.win;if(!W||!lgWinterOpen())return;
  const c=D.CL[S.club],list=W.offers,count=list.length;
  const h=`<div class="ofmh"><div><h1>Mercado de invierno</h1><small>Traspasos y cesiones. El cambio es inmediato; las cesiones duran hasta final de temporada.</small></div><button id="winclose" aria-label="Cerrar">×</button></div><div class="ofmb"><div class="cards">${list.map((o,i)=>lgOfferBigCard(o,i,false)).join('')}</div></div>`;
- open_(h,c,'ofm');$('ovbox').classList.toggle('ofmnarrow',count<3);$('ovbox').style.width='min(96vw,'+(count>=3?772:count===2?530:500)+'px)';
- $('winclose').onclick=()=>{$('ov').classList.remove('on');offPaint()};
- lgBindLeagueTips('#ovbox.ofm');
- q('#ovbox.ofm [data-sq]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.sq];window.__offerBack=()=>winterModal();openTeam(lgOfferClub(o.n,o.d,o))});
- q('#ovbox.ofm [data-go]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.go];lgMidMove(o)});
+ const root=page?'#cardpageBody':'#ovbox';
+ openSection_(h,c,'ofm',page);
+ const box=$(page?'cardpageBody':'ovbox');box.classList.toggle('ofmnarrow',count<3);if(!page)box.style.width='min(96vw,'+(count>=3?772:count===2?530:500)+'px)';
+ $('winclose').onclick=()=>{closeLayer();offPaint()};
+ lgBindLeagueTips(root);
+ q(root+' [data-sq]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.sq];window.__offerBack=page?false:()=>winterModal();openTeam(lgOfferClub(o.n,o.d,o))});
+ q(root+' [data-go]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.go];lgMidMove(o)});
 }
 function lgMidMove(o){
  const k=S.season||0,old=CLUB[S.club],oldIdx=S.club,oldPay=D.CL[oldIdx].pay,oldDur=DUR[oldIdx],loan=o.kind==='loan';
@@ -9049,9 +9713,18 @@ function lgMidMove(o){
 }
 function lgLoanReturn(plan){const L=S.loan;if(!L)return;S.loan=null;S.pre=null;lgAdvance(plan,L.parent,{loanReturn:true,pay:L.parentPay,dur:L.parentDur})}
 
-if($('offc'))$('offc').onclick=()=>{if(lgWinterOpen())winterModal();else openOffers()};
-if($('medc'))$('medc').onclick=()=>centroMedico();
-if($('legc'))$('legc').onclick=()=>legado();
+if($('offc'))$('offc').onclick=()=>{if(lgWinterOpen())winterModal(true);else openOffers(true)};
+if($('medc'))$('medc').onclick=()=>centroMedico(null,true);
+if($('legc'))$('legc').onclick=()=>legado(true);
+if($('news'))$('news').onclick=()=>openNewsPage();
+if($('ajc'))$('ajc').onclick=openSettingsScreen;
+$('setback').onclick=()=>screen('home');
+$('setSound').onclick=()=>setSound(!soundMuted());
+$('saveNow').onclick=manualSave;
+$('saveExp').onclick=exportCareer;
+$('saveImp').onclick=()=>$('saveFile').click();
+$('saveFile').onchange=()=>{const f=$('saveFile').files[0];$('saveFile').value='';if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){toast('Ese archivo no es una partida válida');return}if(!validCareerData(d)){toast('Ese archivo no es una partida válida');return}askImportCareer(d)};r.onerror=()=>toast('Ese archivo no es una partida válida');r.readAsText(f)};
+$('saveDel').onclick=()=>{const b=$('saveDel');if(!delArmed){delArmed=1;b.classList.add('armed');b.textContent='Toca otra vez';setTimeout(()=>{delArmed=0;if($('saveDel')){b.classList.remove('armed');b.textContent='Borrar'}},2500);return}try{localStorage.removeItem(KEY);localStorage.removeItem(SAVE_TS_KEY)}catch(e){}S=null;delArmed=0;b.classList.remove('armed');b.textContent='Borrar';menu()};
 
 function migrate(){if(S){lgEnsure();lgApply();fisEnsure()}if(S&&S.pos==='SD'){S.pos='DC';save()}if(S&&S.match&&!S.res&&!S.match.sv){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
 // SALA DE PRENSA
@@ -9245,6 +9918,7 @@ function reactionNews(l){
  return items.length?items:[['coach',`El ${tn(c.n)} pasa página`,`El equipo ya está pensando en el siguiente partido.`]];
 }
 function superNews(s){const extra=s.et?' tras prórroga':'',pen=s.ph!=null?` (${s.ph}-${s.pa} pen.)`:'';return ['super',`Supercoppa Italiana: ${cupName(s.win)} campeón`,`${cupName(s.h)} ${s.gh}-${s.ga} ${cupName(s.a)}${extra}${pen}. El campeón de Serie A y el campeón de Coppa Italia se vieron las caras el 22 de diciembre a las ${s.time||'21:00'} en ${s.venue}.`]}
+let CURNEWS=null;
 function paintDay(){const l=S.last,nx=fix(),recent=l&&S.day-(l.day||mday(D.CL[S.club].nx[0]))<2;
 let n,special=false;
 if(S.supercoppa&&S.day>=S.supercoppa.date&&!S.superNews){n=superNews(S.supercoppa);S.superNews=1;save();special=true;}
@@ -9256,14 +9930,27 @@ if(!special){
   else{const r=reactionNews(l);n=r[S.news%r.length];}
  }else{const all=news();n=all[S.news%all.length]||all[0];}
 }
-$('art').innerHTML=pixArt(n[0],null,true);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');$('day').textContent=dayTxt(S.day);
+CURNEWS=n;$('art').innerHTML=pixArt(n[0],null,true);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');$('day').textContent=dayTxt(S.day);
 const cont=S.match&&S.match.r==(S.round||0);
 $('adv').textContent=!nx?'Final de temporada':S.day>=mday(nx)?(fi?'Cumplir lesión':S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Ver convocatoria':'Jugar partido'):'Avanzar';
 $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;$('jn').textContent=`Jornada ${Math.min(38,1+(S.round||0))}`;
 const ffis=fisEnsure(),fl=Math.round(ffis.load),fr=fisRisk(),fdias=fi?Math.max(1,fi.until-S.day):0;
 $('pst').textContent=fi?'Lesionado':fl>=70?'Cargado':'Disponible';
 $('bars').innerHTML=[['Míster',S.mister],['Afición',S.aficion],['Carga',fl],['Riesgo',fr]].map(bar).join('')+`<button class="fisnote${fi?' bad':''}"><b>${esc(fi?fi.n:'Sin molestias')}</b><small>${fi?`${fdias} ${fdias===1?'día':'días'} de baja · Parte médico`:(fr>=58?'Carga alta · Parte médico':'Apto para jugar · Parte médico')}</small></button>`;
-$('bars2').innerHTML=[['Sueldo',payK(D.CL[S.club].pay)],['Hasta',DUR[S.club]],['Rol',D.CL[S.club].role.split(':')[0]]].map(([k,v])=>`<div class="ctr"><span>${k}</span><b>${v}</b></div>`).join('')+[...$('bars').children].slice(0,3).map(e=>e.outerHTML).join('');$('bars3').innerHTML=[...$('bars').children].slice(0,4).map(e=>e.outerHTML).join('');const fn=$('bars').querySelector('.fisnote');if(fn)fn.onclick=parteMedico;paintMedCard();paintLegacyCard()}
+const fn=$('bars').querySelector('.fisnote');if(fn)fn.onclick=parteMedico;paintMedCard();paintLegacyCard();paintAjustesCard()}
+
+function openNewsPage(item){
+ if(!S||!D.CL[S.club])return;
+ const c=D.CL[S.club],all=news(),main=item||CURNEWS||all[0];if(!main)return;
+ const seen=new Set([main[1]]),rest=all.filter(x=>{if(seen.has(x[1]))return false;seen.add(x[1]);return true}).slice(0,8);
+ const h=`<div class="mph"><div><small>Actualidad · ${esc(tn(c.n))} · ${esc(dayTxt(S.day))}</small><h2>Noticias</h2></div><button id="nwsx" aria-label="Cerrar">×</button></div>
+ <div class="mpb"><div class="mpleft"><article class="mpsc nwsMain"><div class="nwsPic">${pixArt(main[0],null,true)}</div><h2>${esc(main[1])}</h2><p>${esc(main[2])}</p></article></div>
+ <div class="mpright"><div class="mpsc"><h3>Más titulares</h3><div class="nwsList">${rest.map((x,i)=>`<button class="nwsItem" data-news="${i}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')||'<p class="mut">No hay más noticias por ahora.</p>'}</div></div></div></div>`;
+ openCard_(h,c,'mprev nws');
+ $('nwsx').onclick=closeLayer;
+ q('#cardpageBody [data-news]').forEach(b=>b.onclick=()=>openNewsPage(rest[+b.dataset.news]));
+}
+
 const DUR=['jun 2028','jun 2028','jun 2029'];
 const bar=([n,v])=>`<div class="br" data-n="${n}"><span>${n}</span><u><i style="width:${v}%"></i></u><b>${v}</b></div>`;
 function paintProfile(){
@@ -9274,7 +9961,7 @@ function paintProfile(){
  const kit=[c.c,c.c2],lk=ropaPartido(S.look)||S.look,grl=Math.round(ATTRS.reduce((s,[,k])=>s+ATT[k],0)/ATTRS.length);
  $('pn').textContent=pname();
  $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;
- $('pgrl2').innerHTML=`GRL <b>${grl}</b>`;$('pdors').textContent=lgName();
+ $('pgrl2').innerHTML=`GRL <b>${grl}</b>`;$('pdors').textContent=lgName();if($('profsub'))$('profsub').textContent=tn(c.n)+' · '+lgName();
  let cv=$('pav').querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.width=32;cv.height=66;$('pav').appendChild(cv)}
  const x=cv.getContext('2d');x.clearRect(0,0,32,66);x.save();x.translate(0,5);
  PJ.draw(x,PJ.look(lk,{kit:{c1:kit[0],c2:kit[1],short:'#f4f4f4',sock:kit[0]},num:myNum(),numColor:ink(kit[0])}),{back:false});x.restore();
@@ -9309,13 +9996,14 @@ function medSesion(kind){
  if(inj&&red){const antes=Math.max(1,inj.until-S.day),aplicar=Math.min(antes,red);inj.until-=aplicar;inj.days=Math.max(1,inj.until-S.day);if(inj.until<=S.day){f.inj=null;msg+=' Te has recuperado y vuelves a estar disponible.'}else msg+=` ${aplicar} ${aplicar===1?'día':'días'} menos de baja.`}
  f.ses=S.day;save();paintDay();centroMedico(msg);
 }
-function centroMedico(msg){
+function centroMedico(msg,page){
  if(!S||!D.CL[S.club])return;
+ if(typeof page!=='boolean')page=isPage();
  const c=D.CL[S.club],f=fisEnsure(),inj=fisInj(),load=Math.round(f.load),risk=fisRisk(),riskLbl=fisRiskLabel(risk),done=f.ses===S.day,d=inj?Math.max(1,inj.until-S.day):0;
  const warn='<svg viewBox="0 0 24 24"><path d="M12 2L1.5 21h21z" fill="#ff4a3a"/><path d="M12 8v6M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
  const ok='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#3fbf6f"/><path d="M8.5 11.5l2.2 2.2 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const dis=done?' disabled':'';
- open_(`<div class="mph"><div><small>Estado físico · ${esc(tn(c.n))}</small><h2>Centro médico</h2></div><button id="medx" aria-label="Cerrar">×</button></div><div class="mpb"><div class="fism">
+ openSection_(`<div class="mph"><div><small>Estado físico · ${esc(tn(c.n))}</small><h2>Centro médico</h2></div><button id="medx" aria-label="Cerrar">×</button></div><div class="mpb"><div class="fism">
   <div class="fismhero${inj?'':' ok'}"><i>${inj?warn:ok}</i><div><b>${esc(inj?inj.n:'Sin molestias')}</b><small>${inj?`${d} ${d===1?'día':'días'} de baja · vuelve el ${fechaLarga(inj.until)}`:'Apto para jugar y entrenar'}</small></div><span class="fismbadge${inj?' bad':''}">${inj?'Baja':'Disponible'}</span></div>
   <div class="fismgrid"><div><small>Carga física</small><b>${load}</b><span>${load<35?'Fresco':load<65?'En forma':load<85?'Cargado':'Al límite'}</span></div><div><small>Riesgo</small><b>${riskLbl}</b><span>${inj?'Recuperación':risk+'/100'}</span></div><div><small>Sesión de hoy</small><b>${done?'Hecha':'Pendiente'}</b><span>${done?'Vuelve mañana':'Una por día'}</span></div></div>
   <div class="medex"><h3>Ejercicios de recuperación</h3><p>Elige una sesión al día. Reduce la carga acumulada y, si estás lesionado, acelera el alta.</p>
@@ -9327,9 +10015,9 @@ function centroMedico(msg){
   </div>
   ${done?'<div class="meddone">Ya has completado la sesión de hoy. Vuelve mañana para seguir recuperándote.</div>':''}
   ${msg?`<div class="medmsg">${esc(msg)}</div>`:''}
- </div></div>`,c,'mprev mav fismedic');
- $('medx').onclick=()=>$('ov').classList.remove('on');
- q('#ovbox [data-med]').forEach(b=>b.onclick=()=>medSesion(b.dataset.med));
+ </div></div>`,c,'mprev mav fismedic',page);
+ $('medx').onclick=closeLayer;
+ q((page?'#cardpageBody':'#ovbox')+' [data-med]').forEach(b=>b.onclick=()=>medSesion(b.dataset.med));
 }
 function legacyData(){
  const hist=(S.hist||[]).slice(),u=lgSeasonUserStats(),tbl=table(),me=CLUB[S.club],idx=tbl.findIndex(r=>r.n===me),row=idx>=0?tbl[idx]:{},pos=idx>=0?idx+1:null;
@@ -9355,14 +10043,51 @@ function paintLegacyCard(){
  const trophy='<svg viewBox="0 0 24 24"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="#ffd21f"/><path d="M7 5H4v2a4 4 0 0 0 4 4M17 5h3v2a4 4 0 0 1-4 4" fill="none" stroke="#ffd21f" stroke-width="2"/><path d="M11 12h2v5h-2zM7 19h10v2H7z" fill="#ffd21f"/></svg>';
  $('legcard').innerHTML=`<span class="legicon">${trophy}</span><b>${big}</b><small>${lab}</small><em>${em}</em><span class="legob">Ver legado</span>`;
 }
-function legado(){
+const SAVE_TS_KEY='carrera_serieb_v1_saved';
+const soundMuted=()=>{try{return localStorage.getItem('ciudadfc_sound')==='0'}catch(e){return false}};
+let setStateT=0,pendingImport=null,delArmed=0;
+function paintAjustesCard(){
+ if(!$('ajcard'))return;
+ const muted=soundMuted(),gear='<svg viewBox="0 0 24 24"><path d="M19.4 13a7.9 7.9 0 000-2l2.1-1.6-2-3.5-2.5 1a7.8 7.8 0 00-1.7-1L15 3h-4l-.3 2.9a7.8 7.8 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.8 7.8 0 001.7 1L11 21h4l.3-2.9a7.8 7.8 0 001.7-1l2.5 1 2-3.5z" fill="#9cc4ff"/><circle cx="12" cy="12" r="2.8" fill="#1b2a44"/></svg>';
+ $('ajcard').innerHTML=`<span class="ajicon">${gear}</span><b>Sonido</b><small>${muted?'Silenciado':'Activado'}</small><em>Guardado y copias</em><span class="ajgo">Configurar</span>`;
+}
+function saveStateMsg(t){const e=$('saveState');if(!e)return;e.textContent=t;clearTimeout(setStateT);setStateT=setTimeout(()=>{if($('saveState'))$('saveState').textContent='Guardado automático activo.'},2600)}
+function paintSettings(){
+ if(!S||!D.CL[S.club]||!$('saveSummary'))return;
+ const c=D.CL[S.club],manual=(()=>{try{return +localStorage.getItem(SAVE_TS_KEY)||0}catch(e){return 0}})();
+ const fmt=manual?new Date(manual).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Sin guardado manual';
+ const rows=[['Jugador',pname()],['Club',tn(c.n)],['Temporada',seasonLbl()],['Jornada',(S.round||0)+1],['Guardado manual',fmt],['Estado','Automático activo']];
+ $('saveSummary').innerHTML=rows.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
+ $('setssub').textContent=pname()+' · '+tn(c.n);
+ const muted=soundMuted(),sw=$('setSound');if(sw){sw.classList.toggle('on',!muted);sw.setAttribute('aria-pressed',String(!muted));const sp=sw.querySelector('span');if(sp)sp.textContent=muted?'Silenciado':'Activado'}
+ $('saveState').textContent='Guardado automático activo.';
+}
+function setSound(muted){try{localStorage.setItem('ciudadfc_sound',muted?'0':'1')}catch(e){};if(window.MOTOR&&MOTOR.mute)MOTOR.mute(!!muted);paintAjustesCard();paintSettings()}
+function manualSave(){const ts=Date.now();try{localStorage.setItem(SAVE_TS_KEY,String(ts))}catch(e){}save();paintSettings();saveStateMsg('Partida guardada correctamente.')}
+function exportCareer(){
+ if(!S)return;
+ const slug=String(pname()).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'partida';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`build-your-legacy-${slug}-${seasonLbl().replace('/','-')}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);saveStateMsg('Partida exportada como archivo .json.');
+}
+function validCareerData(o){return !!(o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.name==='string'&&o.name.trim()&&Number.isInteger(o.club)&&o.club>=0&&o.club<D.CL.length&&typeof o.day==='number'&&isFinite(o.day)&&typeof o.done==='boolean')}
+function askImportCareer(data){
+ pendingImport=data;const c=D.CL[S.club],d=D.CL[data.club];
+ open_(`<div class="mph"><div><small>Guardado</small><h2>Importar partida</h2></div><button id="impX" aria-label="Cerrar">×</button></div>
+ <div class="mpb"><div class="mpleft"><div class="mpsc"><h3>Se sustituirá tu carrera actual</h3><p style="margin:0;font-size:11px;line-height:1.45;color:#cfd4e2">Archivo: <b>${esc(data.name)}</b> · ${esc(tn(d.n))} · temporada ${esc(2026+((data.season||0)))}/${String(2027+((data.season||0))).slice(2)}.</p><p style="margin:6px 0 0;font-size:10px;color:#969aa6">Si quieres conservar tu partida actual, cancela y expórtala antes. La importación sustituirá por completo la carrera guardada.</p></div></div></div>
+ <div class="mpfoot"><button id="impNo">Cancelar</button><button class="btn" id="impYes">Importar</button></div>`,c,'mprev mav');
+ $('impX').onclick=$('impNo').onclick=()=>{$('ov').classList.remove('on');pendingImport=null};
+ $('impYes').onclick=()=>{const obj=pendingImport;pendingImport=null;if(!obj)return;$('ov').classList.remove('on');try{localStorage.setItem(KEY,JSON.stringify(obj))}catch(e){}S=obj;load();paintAjustesCard()};
+}
+function openSettingsScreen(){paintAjustesCard();paintSettings();screen('settings')}
+
+function legado(page){
  if(!S||!D.CL[S.club])return;
  const c=D.CL[S.club],d=legacyData(),sl=s=>{const y=2026+s;return y+'/'+String(y+1).slice(2)};
  const tile=(l,v)=>`<div class="seoTile"><span>${l}</span><b>${v}</b></div>`,honor=(n,v)=>`<div class="legacyHonor${v?'':' off'}"><b>${v}</b><span>${n}</span></div>`;
  const honors=honor('Ligas',d.titles)+honor('Coppa Italia',d.cups)+honor('Supercoppa',d.superc)+honor('Ascensos',d.up)+(d.down?honor('Descensos',d.down):'');
  const rows=d.rows.map(e=>{const cur=!!e.current,st=e.st||{},pj=cur?d.u.pj:(e.pj!=null?e.pj:st.pj),g=cur?d.u.g:(e.g!=null?e.g:st.g),a=cur?d.u.a:(e.a!=null?e.a:st.a),avg=cur?(S.rtN?S.rtS/S.rtN:null):(e.rtN?e.rtS/e.rtN:null),res=cur?'En curso':(+e.pos===1?'Campeón':(e.res&&OBJ_RES[e.res]?OBJ_RES[e.res]:'—'));
   return `<div class="legacyRow${cur?' current':''}"><b>${sl(e.s)}</b><span class="team">${lgClubLogo(e.club,16,18)}<strong>${esc(tn(e.club))}</strong></span><i>${e.div==='A'?'A':'B'}</i><i>${e.pos?e.pos+'º':'—'}</i><i>${pj!=null?pj:'—'}</i><i>${g!=null?g:'—'}</i><i>${a!=null?a:'—'}</i><i>${avg!=null?avg.toFixed(1):'—'}</i><em>${res}</em></div>`}).join('');
- open_(`<div class="seoHead"><div class="seoHid">${crest(c,30)}<div><small>${esc(pname())} · ${esc(myPos())} · ${d.age} años</small><h1>Legado</h1></div></div><div class="seoHbadge">${d.temporadas} ${d.temporadas===1?'temporada':'temporadas'}</div><button id="legx" class="seoX" aria-label="Cerrar">×</button></div>
+ openSection_(`<div class="seoHead"><div class="seoHid">${crest(c,30)}<div><small>${esc(pname())} · ${esc(myPos())} · ${d.age} años</small><h1>Legado</h1></div></div><div class="seoHbadge">${d.temporadas} ${d.temporadas===1?'temporada':'temporadas'}</div><button id="legx" class="seoX" aria-label="Cerrar">×</button></div>
  <div class="seoBody">
   <section class="seoCard legHero"><div class="legHeroId">${crest(c,36)}<div><small>Jugador</small><b>${esc(pname())}</b><span>${esc(myPos())} · ${esc(FL[myNat()][1])} · ${d.age} años</span></div></div><div class="legHeroStats"><div><b>${d.temporadas}</b><small>Temporadas</small></div><div><b>${d.titles}</b><small>Títulos</small></div><div><b>${d.clubs.length}</b><small>Clubes</small></div></div></section>
   <div class="seoGrid2">
@@ -9370,8 +10095,8 @@ function legado(){
    <section class="seoCard"><h3>Palmarés</h3><div class="legacyHonors">${honors}</div><p class="seoNote">${d.titles||d.cups||d.superc||d.up?'Los títulos y ascensos se confirman al cerrar cada temporada.':'Todavía no has levantado ningún título. La carrera sigue en marcha.'}</p></section>
   </div>
   <section class="seoCard" style="margin-top:8px"><h3>Temporada a temporada</h3><div class="legacyTable"><div class="legacyRow h"><b>Año</b><span class="team">Club</span><i>Div</i><i>Pos</i><i>PJ</i><i>G</i><i>A</i><i>Nota</i><em>Resultado</em></div>${rows}</div></section>
- </div>`,c,'seoN legacy');
- $('legx').onclick=()=>$('ov').classList.remove('on');
+ </div>`,c,'seoN legacy',page);
+ $('legx').onclick=closeLayer;
 }
 function formOfTeam(team,n=5){const a=[];for(const rd of (S.res||[]))for(const m of (rd||[])){if(m[0]!==team&&m[1]!==team)continue;const gf=m[0]===team?m[2]:m[3],ga=m[0]===team?m[3]:m[2];a.push(gf>ga?'G':gf===ga?'E':'P')}return a.slice(-n)}
 function leagueCalOpen(j){
@@ -9383,7 +10108,7 @@ function leagueCalOpen(j){
  <div class="mpfoot"><button id="mpreview">Volver a la previa</button></div>`,c,'mprev mcal');
  $('mcprev').onclick=()=>leagueCalOpen(start-1);$('mcnext').onclick=()=>leagueCalOpen(start+1);$('mpreview').onclick=matchPreview;$('mcx').onclick=()=>$('ov').classList.remove('on');
 }
-function matchPreview(){
+function matchPreview(page){
  const c=D.CL[S.club],mine=CLUB[S.club],n=fix();if(!n){toast('Temporada terminada');return}
  const home=n[2],away=n[3],tbl=table(),prox=1+(S.round||0),w=climaDe(home,n[4],n[1]);
  const amb=matchAmbience(home,away,S.round||0,w,home===mine);
@@ -9408,7 +10133,7 @@ function matchPreview(){
  const teamBox=(t,r)=>{const cc=coachOf(t);return `<div class="mptm">${badge(t)}<b>${tn(t)}</b><small>${r?r.pos+'.º · '+r.pts+' pts':'Sin datos'}</small>${cc?`<small class="mpcoach">${coachAv(cc,18)}${cc}</small>`:''}</div>`};
  const st=S.tit?'Titular':'Suplente',susp=S.susp>0?`<span>Sancionado${S.susp>1?' ('+S.susp+' partidos)':''}</span>`:'';
  const stars='★'.repeat(amb.pressure)+'☆'.repeat(5-amb.pressure);
- open_(`<div class="mph"><div><small>Jornada ${prox} · ${n[0]} · ${n[1]}</small><h2>${tn(home)}<em>vs</em>${tn(away)}</h2></div><button id="mpx" aria-label="Cerrar">×</button></div>
+ openSection_(`<div class="mph"><div><small>Jornada ${prox} · ${n[0]} · ${n[1]}</small><h2>${tn(home)}<em>vs</em>${tn(away)}</h2></div><button id="mpx" aria-label="Cerrar">×</button></div>
  <div class="mpb">
   <div class="mpleft">
    <div class="mpteams">${teamBox(home,rh)}<div class="mpvs">VS</div>${teamBox(away,ra)}</div>
@@ -9423,8 +10148,8 @@ function matchPreview(){
    <div class="mpyou"><b>Tu situación</b><span>${st}</span>${susp}<span>Míster ${S.mister}%</span><span>Afición ${S.aficion}%</span><span>Presión: ${stars}</span><span>Objetivo: ${c.ch}</span>${S.match&&S.match.r===(S.round||0)?'<span>Partido en pausa</span>':''}</div>
   </div>
  </div>
- <div class="mpfoot"><button id="mpcal">Ver calendario</button></div>`,c,'mprev');
- $('mpx').onclick=()=>$('ov').classList.remove('on');$('mpcal').onclick=()=>leagueCalOpen();
+ <div class="mpfoot"><button id="mpcal">Ver calendario</button></div>`,c,'mprev',page);
+ $('mpx').onclick=closeLayer;$('mpcal').onclick=openCalendarScreen;
 }
 let teamTab='club';
 function paintTeam(c){const box=$('sq');if(!clubInfo(c,'club')){box.innerHTML=squad(c,true);return}
@@ -9499,9 +10224,12 @@ paintTeam(c);
 const[pm,pr]=c.role.split(': '),sem=parseInt(c.pay.replace('.','')),meses=Math.round((Date.UTC(+DUR[S.club].slice(-4),5,30)-fecha(S.day))/2629800000);
 lgTick();ctPaint();offPaint();
 paintDay();paintProfile();tab(0);requestAnimationFrame(()=>{const m=$('tb').querySelector('.me');$('tb').scrollTop=m.offsetTop-$('tb').offsetTop-$('tb').clientHeight+m.offsetHeight*2})}
-function tab(i){$('adv').style.display=i?'none':'';q('.view').forEach((v,k)=>v.classList.toggle('on',k==i));q('#home [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==i));if(i===1)paintProfile()}
+function tab(i){if(i===1){openProfileScreen();return}if(i===2){openTeamScreen();return}if(i===4){openCalendarScreen();return}if(isPage())screen('home');$('adv').style.display='';q('#home [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t=='0'));screen('home')}
 q('#home [data-t]').forEach(b=>b.onclick=()=>tab(+b.dataset.t));$('tbc').onclick=compOpen;$('compback').onclick=()=>{$('compLogo').innerHTML='';screen('home')};
 $('cr').onclick=()=>tab(0);
+$('profback').onclick=()=>screen('home');$('teamback').onclick=()=>screen('home');$('calback').onclick=()=>screen('home');
+$('news').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openNewsPage()}};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('ov').classList.contains('on')){$('ov').classList.remove('on');return}if(isPage()||['profile','team','calendar','settings'].some(id=>$(id).classList.contains('on')))screen('home')});
 let advancing=false;
 function advanceDays(nx){
  if(advancing)return;
@@ -9530,8 +10258,8 @@ const rows=CAL.jornadas.map((ms,k)=>{const[h,a]=ms.map(m=>m.map(nom)).find(m=>m.
 if(hist)rows.reverse();
 $('myc').innerHTML=`<div class="cr h"><span>J</span><span></span><span>Competición</span><span></span><span></span><span>Equipo</span><button id="hst">${hist?'Calendario':'Historial'}</button></div>`+(rows.map(({j,h,a,r})=>{const home=h==mine,rv=home?a:h,id=IDS[D.TB.findIndex(t=>t[0]==rv)];return `<div class="cr${j==prox?' nxt':''}"><span>${j}</span>${flag}<span>${lgName()}</span><em class="${home?'l':''}">${home?'L':'F'}</em>${logo(id,24,24,'<svg width="24" height="24" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<span>${tn(rv)}</span><b>${r?r[2]+'-'+r[3]:''}</b></div>`}).join('')||`<div class="mid"><small>${hist?'Aún no has jugado ningún partido':'No quedan partidos'}</small></div>`);
 $('hst').onclick=()=>myCal(!hist);$('myc').scrollTop=0}
-$('mts').onclick=()=>{tab(4);myCal(false)};
-$('nxm').onclick=matchPreview;
+$('mts').onclick=()=>tab(4);
+$('nxm').onclick=()=>matchPreview(true);
 if($('v0'))$('v0').addEventListener('wheel',e=>{if(e.ctrlKey)return;const sc=e.target.closest&&e.target.closest('.scroll');if(sc&&sc.scrollHeight>sc.clientHeight+2){const top=sc.scrollTop<=0,bot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;if(!((e.deltaY<0&&top)||(e.deltaY>0&&bot)))return}if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();$('v0').scrollLeft+=e.deltaY}},{passive:false});
 // PARTIDO (motor en pixel art adaptado de Pixel Manager)
 const esc=t=>String(t).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
