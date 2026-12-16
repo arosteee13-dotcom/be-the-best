@@ -36,7 +36,7 @@ function pesos(r,w){const t=w.reduce((a,b)=>a+b,0);let x=r()*t;for(let i=0;i<w.l
 function genCara(nac,seed){
  const N=nacData(nac),r=rng(seed|0);
  const s=pesos(r,N.sk),L=s>=3?[0,2,4,4,8,8,9,10,12,12,5,11]:s===2?[0,1,6,6,7,10,11,2,8,12]:[0,0,1,1,2,3,5,6,6,7,7,11],st=L[(r()*L.length)|0];
- return {s,h:pesos(r,N.hr),st,b:r()<0.22?[1,2,3,5,6,7][(r()*6)|0]:0,f:pesos(r,[34,18,16,16,16])};
+ return {s,h:pesos(r,N.hr),st,b:r()<0.22?[1,2,3,5,6,7][(r()*6)|0]:0};
 }
 function caraOk(c){return c&&typeof c==='object'&&c.s>=0&&c.s<6&&c.h>=0&&c.h<9&&c.st>=0&&c.st<16&&(c.bc==null||(c.bc>=0&&c.bc<9));}
 function caraDe(p){return caraOk(p.cara)?p.cara:genCara(p.nac||'ENG',hash(p.n+'|'+(p.id||0)));}
@@ -47,7 +47,6 @@ function genNombre(nac,r){const N=nacData(nac);return INI[(r()*INI.length)|0]+' 
 const PEIN=['Corto','Raya','Rapado','Largo','Afro','Calvo','Rizos','Despeinado','Afro bajo','Trenzas','Afro alto','Flequillo','Rastas','Largo abierto','Caído al lado','Corto de lado'];
 const BARB=['Sin barba','Laterales','Perilla','Larga','Perilla corta','Candado','Lateral y bigote','Normal','Bigote'];
 const BARBORD=[0,7,1,2,4,8,3,5,6];
-const FORMAS=['Ovalada','Redonda','Alargada','Triangular','Cuadrada'];
 const F32=(function(){
 const BASE=(function(){
 const SK6=['#f6d5b8','#e8b78f','#c68a5d','#8d5a3b','#5d3a24','#3a2416'],HR6=['#14100c','#3b2a1c','#7a4a2a','#c9a24a','#b4b4b4','#b25a22','#fcf0e0','#fa75ca','#e8741c'];
@@ -57,9 +56,9 @@ const N=32;
 function newGrid(){return Array.from({length:N},()=>Array(N).fill(null));}
 function put(g,x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&x<N&&y>=0&&y<N&&c)g[y][x]=c;}
 function rect(g,x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)put(g,x+i,y+j,c);}
-/* formas de cara: W ancho máx, top/bot extremos, k redondez superior, tp estrechamiento de mandíbula, pw curva, en cuadratura del mentón */
-const SHP=[{W:9,top:3.5,bot:24.5,k:.98,tp:.34,pw:1.7,en:6},{W:9.8,top:3.8,bot:23.8,k:.98,tp:.16,pw:2.2,en:4.5},{W:8.2,top:2.8,bot:25.8,k:.98,tp:.3,pw:1.6,en:6},{W:9.8,top:3.5,bot:24.5,k:.85,tp:.64,pw:1.3,en:7},{W:9.3,top:3.5,bot:24.3,k:.9,tp:.1,pw:2,en:9}];
-let SHI=0;function setShape(i){SHI=(i>=0&&i<SHP.length)?i|0:0;}
+/* forma de cara única: ovalada */
+const SHP=[{W:9,top:3.5,bot:24.5,k:.98,tp:.34,pw:1.7,en:6}];
+let SHI=0;function setShape(i){SHI=0;}
 function headHW(y){
  const s=SHP[SHI];if(y<s.top||y>s.bot)return 0;
  if(y<=13){const t=(13-y)/(13-s.top);return s.W*Math.sqrt(Math.max(0,1-t*t*s.k));}
