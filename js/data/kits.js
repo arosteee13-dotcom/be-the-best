@@ -1,0 +1,138 @@
+/* Equipaciones base y detalladas por club. */
+const KITS={Inter:['#0066b3','#111114'],Napoli:['#1b8fd6','#ffffff'],Juventus:['#f2f2f2','#111114'],Roma:['#8e1f2f','#ffffff'],Milan:['#c8102e','#111114'],Atalanta:['#1e64b4','#111114'],Como:['#1e5aa8','#ffffff'],Lazio:['#8ecae6','#ffffff'],Fiorentina:['#5b2a86','#ffffff'],Bologna:['#8e1f2f','#1b2a55'],Torino:['#7a1c1c','#ffffff'],Udinese:['#111111','#ffffff'],Sassuolo:['#1e7a3c','#111111'],Cagliari:['#0d2240','#8e1f2f'],Parma:['#f2c200','#17408b'],Monza:['#c8102e','#ffffff'],Genoa:['#8e1f2f','#0d2240'],Venezia:['#111114','#f28c28'],Lecce:['#f2c200','#c8102e'],Frosinone:['#f2c200','#17408b'],Palermo:['#e58fb0','#111114'],Modena:['#f2c200','#123a7a'],Mantova:['#c4142f','#ffffff'],Ascoli:['#17181c','#ffffff'],Avellino:['#0b7a45','#ffffff'],Carrarese:['#3b9ad9','#f2d13a'],'Südtirol':['#d5202f','#ffffff'],Pisa:['#14264f','#111114'],Benevento:['#e6b000','#c4142f'],Sampdoria:['#1b55a8','#ffffff'],Cesena:['#ececef','#17181c'],'Hellas Verona':['#1d2f6f','#f2c200'],Cremonese:['#a11d33','#b9bcc2'],Arezzo:['#7b1431','#ffffff'],'Juve Stabia':['#e8bc10','#1d4fa0'],Catanzaro:['#c8102e','#f2c200'],Padova:['#e4e4e8','#c4142f'],Catania:['#d3202a','#17408b'],'Union Brescia':['#1e5aa8','#ffffff'],Ravenna:['#e8c21a','#c8102e'],Potenza:['#c8102e','#17408b']};
+const KIT3={Inter:{base:'#0066b3',home:{c1:'#0066b3',c2:'#111114',short:'#111114',sock:'#111114',d:2,ma:'#0066b3',m2:'#0066b3',cu:'#111114'},away:{c1:'#f4f4f4',c2:'#aeb9d6',short:'#f4f4f4',sock:'#f4f4f4',d:2,cu:'#1b2a5e'},third:{c1:'#7a7e85',c2:'#111114',short:'#111114',sock:'#111114',d:3,cu:'#1f6fb5'},gk:{c1:'#f2d21f',c2:'#e6a624',short:'#f2d21f',sock:'#f2d21f',d:6,cu:'#111114',long:1}},Napoli:{base:'#1b8fd6',home:{c1:'#1b8fd6',c2:'#ffffff',short:'#1b8fd6',sock:'#1b8fd6',cu:'#ffffff'},away:{c1:'#f4f4f4',c2:'#1b8fd6',short:'#f4f4f4',sock:'#f4f4f4',cu:'#1b8fd6'},third:{c1:'#d51f2b',c2:'#ffffff',short:'#d51f2b',sock:'#d51f2b',cu:'#ffffff'},gk:{c1:'#2f3b4c',c2:'#5fa8e0',short:'#2f3b4c',sock:'#2f3b4c',cu:'#5fa8e0',long:1}},Vicenza:{base:'#c02433',
+ home:{c1:'#c8202c',c2:'#ffffff',short:'#ffffff',sock:'#ffffff',d:2,ma:'#ffffff',cu:'#c8202c'},
+ away:{c1:'#15191e',c2:'#e0262f',short:'#15191e',sock:'#15191e'},
+ gk:{c1:'#f26a21',c2:'#ffffff',short:'#f26a21',sock:'#f26a21',long:1}},
+Empoli:{base:'#1357a6',
+ home:{c1:'#1b5fb0',c2:'#d9ee8a',short:'#17213a',sock:'#1b5fb0',fade:'#1d2436'},
+ away:{c1:'#e8e7e0',c2:'#2f7fd0',short:'#e8e7e0',sock:'#e8e7e0'},
+ gk:{c1:'#b51f30',c2:'#c9a24a',short:'#b51f30',sock:'#b51f30',sleeve:'#7a1a27',long:1}}};
+(()=>{const add=(n,h,a,g)=>{KIT3[n]={base:(KITS[n]||[])[0],home:h,away:a,gk:Object.assign({long:1},g)}};
+add('Palermo',{c1:'#e58fb0',c2:'#e58fb0',short:'#111114',sock:'#111114'},{c1:'#f2dd9a',c2:'#f0a35a',short:'#f2dd9a',sock:'#f2dd9a'},{c1:'#1f5fc0',c2:'#0e2a5e',short:'#1f5fc0',sock:'#1f5fc0'});
+add('Cremonese',{c1:'#c8202c',c2:'#9a9da3',short:'#c8202c',sock:'#c8202c',d:2},{c1:'#f4f4f4',c2:'#c8202c',short:'#f4f4f4',sock:'#f4f4f4'},{c1:'#1b4fb0',c2:'#0e2a5e',short:'#1b4fb0',sock:'#1b4fb0'});
+add('Pisa',{c1:'#14264f',c2:'#111114',short:'#111114',sock:'#14264f',d:2},{c1:'#b5532c',c2:'#14264f',short:'#b5532c',sock:'#b5532c'},{c1:'#4fe060',c2:'#1f9a3a',short:'#4fe060',sock:'#4fe060'});
+add('Modena',{c1:'#f2c200',c2:'#123a7a',short:'#123a7a',sock:'#f2c200'},{c1:'#1b2a55',c2:'#f2c200',short:'#1b2a55',sock:'#1b2a55'},{c1:'#d9c49a',c2:'#8c7b55',short:'#d9c49a',sock:'#d9c49a'});
+add('Hellas Verona',{c1:'#1d3f8f',c2:'#f2c200',short:'#1d3f8f',sock:'#1d3f8f',d:5},{c1:'#f2c200',c2:'#1d3f8f',short:'#f2c200',sock:'#f2c200'},{c1:'#2fcf4a',c2:'#1a8a30',short:'#2fcf4a',sock:'#2fcf4a'});
+add('Avellino',{c1:'#0b7a45',c2:'#ffffff',short:'#ffffff',sock:'#0b7a45'},{c1:'#f4f4f4',c2:'#0b7a45',short:'#f4f4f4',sock:'#f4f4f4'},{c1:'#2a7bd0',c2:'#ff8a1f',short:'#2a7bd0',sock:'#2a7bd0'})})();
+(()=>{const add=(n,h,a,g)=>{KIT3[n]={base:(KITS[n]||[])[0],home:h,away:a,gk:Object.assign({long:1},g)}},W='#f4f4f4',B='#1c1c20';
+const f=(c1,c2,x)=>Object.assign({c1,c2,short:c1,sock:c1},x||{});
+add('Padova',f(W,'#d0202c'),f('#d0202c',W),f('#1f9a4a','#0e5a2a'));
+add('Ascoli',f(W,'#111114',{short:'#111114',sock:W,d:2}),f(B,'#c9a24a'),f('#f5e11f','#b89a10'));
+add('Catanzaro',f('#d3202a','#f2c200'),f('#f2c200','#d3202a'),f('#2fcf4a','#1a8a30'));
+add('Benevento',f('#d3202a','#f2b400',{d:2}),f(W,'#d3202a'),f('#6fb0e8','#2a6fb0'));
+add('Mantova',f(W,'#c8202c',{d:2}),f('#8a2336','#d9b27a'),f('#2a8ad0','#0e4a8a'));
+add('Südtirol',f(W,'#d5202f',{d:3}),f(B,'#8a8d92'),f('#f26a21','#a8400c'));
+add('Cesena',f(W,'#111114',{sock:W}),f(B,'#c9a24a'),f('#d3202a','#7a1018'));
+add('Carrarese',f('#2f6fd0','#f2c200',{d:1,short:'#2f6fd0'}),f(W,'#2f6fd0'),f('#f26a21','#a8400c'));
+add('Juve Stabia',f('#f2c200','#14264f',{d:2,short:'#14264f',sock:'#f2c200'}),f(W,'#f2c200'),f('#f2701f','#a8400c'));
+add('Arezzo',f('#7a1f2b',W),f('#f1ead8','#7a1f2b'),f('#e0262f','#3b9ad9')),add('Sampdoria',f('#1f5fb0',W,{d:3,short:W,sock:'#1f5fb0'}),f(W,'#c8202c',{d:3,sock:W}),f('#4fbf5a','#1f7a2a'))})();
+KIT3.Juventus={base:'#f2f2f2',
+ home:{c1:'#f2f2f2',c2:'#111114',short:'#111114',sock:'#f2f2f2',d:2,ma:'#f2f2f2',m2:'#111114',cu:'#111114',sr:'#111114'},
+ away:{c1:'#f7b0c8',c2:'#111114',short:'#111114',sock:'#f7b0c8',cu:'#111114'},
+ third:{c1:'#111114',c2:'#c9a24a',short:'#111114',sock:'#111114',d:5,ma:'#111114',m2:'#111114',cu:'#c9a24a',sr:'#c9a24a'},
+ gk:{c1:'#f26a21',c2:'#111114',short:'#111114',sock:'#f26a21',cu:'#111114',long:1}};
+KIT3.Roma={base:'#8e1f2f',
+ home:{c1:'#8e1f2f',c2:'#f2b21f',short:'#8e1f2f',sock:'#8e1f2f',cu:'#f2b21f'},
+ away:{c1:'#f4f4f4',c2:'#8e1f2f',short:'#f4f4f4',sock:'#f4f4f4',cu:'#8e1f2f'},
+ third:{c1:'#12233f',c2:'#0a0a0c',short:'#0a0a0c',sock:'#0a0a0c',cu:'#0a0a0c'},
+ gk:{c1:'#19e66b',c2:'#0b3d22',short:'#19e66b',sock:'#19e66b',cu:'#0b3d22',long:1}};
+KIT3.Milan={base:'#c8102e',
+ home:{c1:'#c8102e',c2:'#111114',short:'#111114',sock:'#111114',d:2,ma:'#c8102e',m2:'#111114',cu:'#111114',sr:'#111114'},
+ away:{c1:'#f4f4f4',c2:'#c8102e',short:'#111114',sock:'#111114',cu:'#111114'},
+ third:{c1:'#111114',c2:'#f26b5e',short:'#111114',sock:'#111114',cu:'#f26b5e'},
+ gk:{c1:'#f2c200',c2:'#c9a24a',short:'#f2c200',sock:'#f2c200',d:7,ma:'#f2c200',m2:'#c9a24a',cu:'#c9a24a',sr:'#c9a24a',long:1}};
+KIT3.Atalanta={base:'#1e64b4',
+ home:{c1:'#1e64b4',c2:'#111114',short:'#111114',sock:'#111114',d:2,ma:'#1e64b4',m2:'#111114',cu:'#111114',sr:'#111114'},
+ away:{c1:'#f4f4f4',c2:'#1e64b4',short:'#111114',sock:'#f4f4f4',cu:'#111114'},
+ third:{c1:'#d8c3a5',c2:'#1e64b4',short:'#111114',sock:'#d8c3a5',cu:'#111114'},
+ gk:{c1:'#eaff00',c2:'#111114',short:'#eaff00',sock:'#eaff00',d:7,ma:'#eaff00',m2:'#111114',cu:'#111114',sr:'#111114',long:1}};
+KIT3.Como={base:'#1e5aa8',
+ home:{c1:'#1e5aa8',c2:'#ffffff',short:'#1e5aa8',sock:'#1e5aa8',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#1e5aa8',short:'#f4f4f4',sock:'#f4f4f4',cu:'#1e5aa8'},
+ gk:{c1:'#f2d21f',c2:'#111114',short:'#f2d21f',sock:'#f2d21f',cu:'#111114',long:1}};
+KIT3.Lazio={base:'#8ecae6',
+ home:{c1:'#8ecae6',c2:'#ffffff',short:'#ffffff',sock:'#ffffff',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#8ecae6',short:'#f4f4f4',sock:'#f4f4f4',cu:'#8ecae6'},
+ third:{c1:'#0d1b2e',c2:'#8ecae6',short:'#0d1b2e',sock:'#0d1b2e',cu:'#8ecae6'},
+ gk:{c1:'#19e66b',c2:'#0b3d22',short:'#19e66b',sock:'#19e66b',cu:'#0b3d22',long:1}};
+KIT3.Fiorentina={base:'#5b2a86',
+ home:{c1:'#5b2a86',c2:'#ffffff',short:'#5b2a86',sock:'#5b2a86',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#5b2a86',short:'#f4f4f4',sock:'#f4f4f4',cu:'#5b2a86'},
+ third:{c1:'#f4f4f4',c2:'#c8102e',short:'#f4f4f4',sock:'#f4f4f4',split:1,cu:'#c8102e'},
+ gk:{c1:'#f26a21',c2:'#111114',short:'#f26a21',sock:'#f26a21',cu:'#111114',long:1}};
+KIT3.Bologna={base:'#8e1f2f',
+ home:{c1:'#8e1f2f',c2:'#1b2a55',short:'#1b2a55',sock:'#1b2a55',d:2,ma:'#1b2a55',m2:'#1b2a55',cu:'#1b2a55',sr:'#1b2a55'},
+ away:{c1:'#f4f4f4',c2:'#c8102e',short:'#f4f4f4',sock:'#f4f4f4',d:8,ma:'#1b2a55',cu:'#c8102e'},
+ third:{c1:'#f0e6d0',c2:'#c8102e',short:'#1b2a55',sock:'#1b2a55',cu:'#c8102e'},
+ gk:{c1:'#3a3d45',c2:'#1a1b1e',short:'#3a3d45',sock:'#3a3d45',cu:'#1a1b1e',long:1}};
+KIT3.Torino={base:'#7a1c1c',
+ home:{c1:'#7a1c1c',c2:'#ffffff',short:'#7a1c1c',sock:'#7a1c1c',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#7a1c1c',short:'#f4f4f4',sock:'#f4f4f4',d:9,cu:'#7a1c1c'},
+ third:{c1:'#111827',c2:'#7fd4f0',short:'#111827',sock:'#111827',cu:'#7fd4f0'},
+ gk:{c1:'#2fbf5a',c2:'#116b32',short:'#2fbf5a',sock:'#2fbf5a',cu:'#116b32',long:1}};
+KIT3.Udinese={base:'#111111',
+ home:{c1:'#111111',c2:'#f4f4f4',short:'#111111',sock:'#111111',d:2,ma:'#111111',m2:'#111111',cu:'#f4f4f4',sr:'#111111'},
+ away:{c1:'#0b1f3a',c2:'#f4f4f4',short:'#0b1f3a',sock:'#0b1f3a',cu:'#f4f4f4'},
+ third:{c1:'#e8dcc0',c2:'#111111',short:'#e8dcc0',sock:'#e8dcc0',cu:'#111111'},
+ gk:{c1:'#5bc8f5',c2:'#0d5a82',short:'#5bc8f5',sock:'#5bc8f5',cu:'#0d5a82',long:1}};
+KIT3.Sassuolo={base:'#1e7a3c',
+ home:{c1:'#1e7a3c',c2:'#111111',short:'#111111',sock:'#111111',d:2,ma:'#111111',m2:'#111111',cu:'#ffffff',sr:'#111111'},
+ away:{c1:'#f4f4f4',c2:'#1e7a3c',short:'#111111',sock:'#111111',cu:'#1e7a3c'},
+ third:{c1:'#1f4fd1',c2:'#ffffff',short:'#1f4fd1',sock:'#1f4fd1',cu:'#ffffff'},
+ gk:{c1:'#f2d21f',c2:'#111111',short:'#f2d21f',sock:'#f2d21f',cu:'#111111',long:1}};
+KIT3.Cagliari={base:'#0d2240',
+ home:{c1:'#0d2240',c2:'#8e1f2f',short:'#0d2240',sock:'#0d2240',split:1,left:'#0d2240',right:'#8e1f2f',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#17408b',short:'#8e1f2f',sock:'#17408b',cu:'#8e1f2f'},
+ third:{c1:'#7b7168',c2:'#e5dfd5',short:'#4a443f',sock:'#7b7168',cu:'#e5dfd5'},
+ gk:{c1:'#d7ff1f',c2:'#111111',short:'#d7ff1f',sock:'#d7ff1f',cu:'#111111',long:1}};
+KIT3.Parma={base:'#f2c200',
+ home:{c1:'#f4f4f4',c2:'#111111',short:'#f4f4f4',sock:'#f4f4f4',d:10,ma:'#111111',m2:'#111111',cu:'#111111',sr:'#f4f4f4'},
+ away:{c1:'#f2c200',c2:'#17408b',short:'#17408b',sock:'#17408b',d:4,ma:'#f2c200',m2:'#17408b',cu:'#f2c200',sr:'#17408b'},
+ third:{c1:'#111114',c2:'#f04d9a',short:'#111114',sock:'#111114',cu:'#f04d9a'},
+ gk:{c1:'#f26a21',c2:'#1a1a1e',short:'#f26a21',sock:'#f26a21',d:7,cu:'#1a1a1e',long:1}};
+KIT3.Monza={base:'#c8102e',
+ home:{c1:'#c8102e',c2:'#ffffff',short:'#f4f4f4',sock:'#c8102e',d:11,ma:'#ffffff',m2:'#ffffff',cu:'#ffffff',sr:'#c8102e'},
+ away:{c1:'#f4f4f4',c2:'#c8102e',short:'#c8102e',sock:'#f4f4f4',d:11,ma:'#c8102e',m2:'#c8102e',cu:'#c8102e',sr:'#f4f4f4'},
+ third:{c1:'#111114',c2:'#c8102e',short:'#111114',sock:'#111114',cu:'#c8102e'},
+ gk:{c1:'#e6c21f',c2:'#111111',short:'#e6c21f',sock:'#e6c21f',cu:'#111111',long:1}};
+KIT3.Genoa={base:'#8e1f2f',
+ home:{c1:'#8e1f2f',c2:'#0d2240',short:'#f4f4f4',sock:'#0d2240',split:1,left:'#8e1f2f',right:'#0d2240',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#8e1f2f',short:'#f4f4f4',sock:'#f4f4f4',d:8,ma:'#0d2240',cu:'#8e1f2f'},
+ third:{c1:'#0d2240',c2:'#7a1c1c',short:'#0d2240',sock:'#0d2240',d:4,ma:'#0d2240',m2:'#7a1c1c',cu:'#7a1c1c',sr:'#0d2240'},
+ gk:{c1:'#f2d21f',c2:'#17408b',short:'#f2d21f',sock:'#f2d21f',d:8,ma:'#8e1f2f',cu:'#8e1f2f',long:1}};
+KIT3.Venezia={base:'#111114',
+ home:{c1:'#111114',c2:'#f28c28',short:'#111114',sock:'#111114',sleeve:'#1f8a4c',cu:'#f28c28'},
+ away:{c1:'#f4f4f4',c2:'#f28c28',short:'#f4f4f4',sock:'#f4f4f4',d:12,ma:'#111114',m2:'#1f8a4c',sleeve:'#f4f4f4',cu:'#f28c28'},
+ third:{c1:'#7a1c2a',c2:'#111111',short:'#111111',sock:'#7a1c2a',cu:'#111111'},
+ gk:{c1:'#f28c28',c2:'#111111',short:'#f28c28',sock:'#f28c28',sleeve:'#111111',cu:'#111111',long:1}};
+KIT3.Lecce={base:'#f2c200',
+ home:{c1:'#f2c200',c2:'#c8102e',short:'#f2c200',sock:'#f2c200',d:2,ma:'#c8102e',m2:'#c8102e',cu:'#c8102e',sr:'#f2c200'},
+ away:{c1:'#f4f4f4',c2:'#f2c200',short:'#f4f4f4',sock:'#f4f4f4',d:8,ma:'#c8102e',cu:'#c8102e'},
+ third:{c1:'#0b1f3a',c2:'#c9a24a',short:'#0b1f3a',sock:'#0b1f3a',cu:'#c9a24a'},
+ gk:{c1:'#7a3fb0',c2:'#111111',short:'#7a3fb0',sock:'#7a3fb0',cu:'#111111',long:1}};
+KIT3.Frosinone={base:'#f2c200',
+ home:{c1:'#f2c200',c2:'#17408b',short:'#17408b',sock:'#f2c200',cu:'#17408b'},
+ away:{c1:'#f4f4f4',c2:'#17408b',short:'#17408b',sock:'#f4f4f4',sleeve:'#f2c200',cu:'#f2c200'},
+ third:{c1:'#2a2a2e',c2:'#f2c200',short:'#111114',sock:'#111114',cu:'#f2c200'},
+ gk:{c1:'#0f5a3a',c2:'#111111',short:'#0f5a3a',sock:'#0f5a3a',cu:'#111111',long:1}};
+KIT3.Catania={base:'#d3202a',brand:'Erreà',
+ home:{c1:'#ff5a4f',c2:'#4fc3e8',short:'#f4f4f4',sock:'#f4f4f4',d:2,ma:'#ff5a4f',m2:'#4fc3e8',sleeve:'#ff5a4f',cu:'#111114'},
+ away:{c1:'#f4f4f4',c2:'#d9d9d9',short:'#34373c',sock:'#34373c',d:7,ma:'#34373c',m2:'#34373c',cu:'#34373c'},
+ third:{c1:'#111114',c2:'#282a2f',short:'#111114',sock:'#111114',d:14,ma:'#ff5a4f',m2:'#4fc3e8',sleeve:'#111114',cu:'#111114'},
+ gk:{c1:'#f2c200',c2:'#d9a600',short:'#f2c200',sock:'#f2c200',d:15,ma:'#f2c200',m2:'#f2c200',cu:'#d9a600',long:1}};
+KIT3['Union Brescia']={base:'#1e5aa8',brand:'Propia / In-House',
+ home:{c1:'#1e5aa8',c2:'#f4f4f4',short:'#1e5aa8',sock:'#1e5aa8',d:13,ma:'#1e5aa8',m2:'#1e5aa8',cu:'#f4f4f4'},
+ away:{c1:'#f4f4f4',c2:'#1e5aa8',short:'#1e5aa8',sock:'#f4f4f4',d:13,ma:'#f4f4f4',m2:'#f4f4f4',cu:'#1e5aa8'},
+ third:{c1:'#111114',c2:'#1b1e26',short:'#111114',sock:'#111114',d:14,ma:'#1e5aa8',m2:'#f4f4f4',sleeve:'#111114',cu:'#f4f4f4'},
+ gk:{c1:'#ff4fa3',c2:'#ff9cc8',short:'#ff4fa3',sock:'#ff4fa3',d:13,ma:'#ff4fa3',m2:'#ff4fa3',cu:'#ff9cc8',long:1}};
+KIT3.Ravenna={base:'#e8c21a',brand:'Nike',
+ home:{c1:'#5b1e2e',c2:'#d4af37',short:'#5b1e2e',sock:'#5b1e2e',cu:'#d4af37'},
+ away:{c1:'#f4f4f4',c2:'#d4af37',short:'#f4f4f4',sock:'#f4f4f4',cu:'#d4af37'},
+ third:{c1:'#111114',c2:'#3a3d42',short:'#111114',sock:'#111114',cu:'#3a3d42'},
+ gk:{c1:'#1e8a4a',c2:'#d4af37',short:'#1e8a4a',sock:'#1e8a4a',cu:'#d4af37',long:1}};
+KIT3.Potenza={base:'#c8102e',brand:'adidas',
+ home:{c1:'#c8102e',c2:'#17408b',short:'#f4f4f4',sock:'#f4f4f4',d:2,ma:'#c8102e',m2:'#17408b',sleeve:'#c8102e',cu:'#ffffff'},
+ away:{c1:'#f4f4f4',c2:'#17408b',short:'#17408b',sock:'#f4f4f4',d:2,ma:'#c8102e',m2:'#17408b',sleeve:'#17408b',cu:'#c8102e'},
+ third:{c1:'#111114',c2:'#c9c9c9',short:'#111114',sock:'#111114',d:2,ma:'#f4f4f4',m2:'#f4f4f4',sleeve:'#111114',cu:'#f4f4f4'},
+ gk:{c1:'#f26a21',c2:'#ffffff',short:'#f26a21',sock:'#ffffff',cu:'#ffffff',long:1}};
