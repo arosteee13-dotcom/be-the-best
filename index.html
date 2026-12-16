@@ -1463,7 +1463,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <div class="cd r" id="mts"></div>
 <button class="cd r" id="fc" data-t="1"><h3>Seguidores</h3><div class="mid"><b id="fans"></b><small>Ver tu jugador</small></div></button>
 <button class="cd r" data-t="2"><h3>Equipo</h3><div class="mid" id="tc"></div></button>
-<button class="cd r" id="offc"><h3>Ofertas</h3><div class="mid"><b id="offn">0</b><small id="offs">Sin ofertas</small></div><div id="offl" class="offl"></div></button>
+<button class="cd r" id="offc"><h3>Ofertas</h3><div class="mid"><b id="offn">0</b><small id="offs">Sin ofertas</small></div></button>
 </div>
 <div class="v0page v0extra" id="v0extra">
 <button class="cd r" id="medc" title="Centro médico"><h3>Centro médico</h3><div class="mid medmid" id="medcard"></div></button>
@@ -9658,7 +9658,6 @@ function offPaint(){
  if(!$('offn'))return;
  const win=lgWinterOpen(),wlist=win?S.win.offers:[],slist=(S.offers||[]).filter(o=>o.s===(S.season||0)),n=win?wlist.length:slist.length;
  const title=$('offc').querySelector('h3');if(title)title.textContent=win?'Mercado invierno':'Ofertas';
- if($('offl')){const nm=win?wlist.slice(0,3).map(o=>o.n):S.pre?[S.pre.n]:slist.slice(0,3).map(o=>o.n);$('offl').innerHTML=nm.map(x=>lgClubLogo(x,20,22)).join('')}
  $('offn').textContent=n;$('offs').textContent=win?'Traspasos y cesiones':S.pre?'Fichaje acordado':n?(n===1?'Ver oferta':'Ver ofertas'):'Sin ofertas';
 }
 function openOffers(page){
@@ -9938,7 +9937,7 @@ if(!special){
 }
 CURNEWS=n;$('art').innerHTML=pixArt(n[0],null,true);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');$('day').textContent=dayTxt(S.day);
 const cont=S.match&&S.match.r==(S.round||0);
-$('adv').textContent=!nx?'Final de temporada':S.day>=mday(nx)?(fi?'Cumplir lesión':S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Ver convocatoria':'Jugar partido'):'Avanzar';
+$('adv').textContent=!nx?'Final de temporada':S.day>=mday(nx)?(fi?'Cumplir lesión':S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Simular partido':'Jugar partido'):'Avanzar';
 $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;$('jn').textContent=`Jornada ${Math.min(38,1+(S.round||0))}`;
 const ffis=fisEnsure(),fl=Math.round(ffis.load),fr=fisRisk(),fdias=fi?Math.max(1,fi.until-S.day):0;
 $('pst').textContent=fi?'Lesionado':fl>=70?'Cargado':'Disponible';
@@ -10086,6 +10085,7 @@ function askImportCareer(data){
 }
 function openSettingsScreen(){paintAjustesCard();paintSettings();screen('settings')}
 
+let legTab='resumen';
 function legado(page){
  if(!S||!D.CL[S.club])return;
  const c=D.CL[S.club],d=legacyData(),sl=s=>{const y=2026+s;return y+'/'+String(y+1).slice(2)};
@@ -10093,15 +10093,18 @@ function legado(page){
  const honors=honor('Ligas',d.titles)+honor('Coppa Italia',d.cups)+honor('Supercoppa',d.superc)+honor('Ascensos',d.up)+(d.down?honor('Descensos',d.down):'');
  const rows=d.rows.map(e=>{const cur=!!e.current,st=e.st||{},pj=cur?d.u.pj:(e.pj!=null?e.pj:st.pj),g=cur?d.u.g:(e.g!=null?e.g:st.g),a=cur?d.u.a:(e.a!=null?e.a:st.a),avg=cur?(S.rtN?S.rtS/S.rtN:null):(e.rtN?e.rtS/e.rtN:null),res=cur?'En curso':(+e.pos===1?'Campeón':(e.res&&OBJ_RES[e.res]?OBJ_RES[e.res]:'—'));
   return `<div class="legacyRow${cur?' current':''}"><b>${sl(e.s)}</b><span class="team">${lgClubLogo(e.club,16,18)}<strong>${esc(tn(e.club))}</strong></span><i>${e.div==='A'?'A':'B'}</i><i>${e.pos?e.pos+'º':'—'}</i><i>${pj!=null?pj:'—'}</i><i>${g!=null?g:'—'}</i><i>${a!=null?a:'—'}</i><i>${avg!=null?avg.toFixed(1):'—'}</i><em>${res}</em></div>`}).join('');
+ const tab=(k,t)=>`<button type="button" data-leg="${k}"${legTab===k?' class="on"':''} role="tab" aria-selected="${legTab===k}">${t}</button>`;
+ const panel=(k,html)=>`<div class="legPanel" data-legpanel="${k}"${legTab===k?'':' style="display:none"'}>${html}</div>`;
  openSection_(`<div class="seoHead"><div class="seoHid">${crest(c,30)}<div><small>${esc(pname())} · ${esc(myPos())} · ${d.age} años</small><h1>Legado</h1></div></div><div class="seoHbadge">${d.temporadas} ${d.temporadas===1?'temporada':'temporadas'}</div><button id="legx" class="seoX" aria-label="Cerrar">×</button></div>
+ <div class="seoTabs" id="legTabs" role="tablist">${tab('resumen','Resumen')}${tab('palmares','Palmarés')}${tab('temporadas','Temporadas')}</div>
  <div class="seoBody">
-  <section class="seoCard legHero"><div class="legHeroId">${crest(c,36)}<div><small>Jugador</small><b>${esc(pname())}</b><span>${esc(myPos())} · ${esc(FL[myNat()][1])} · ${d.age} años</span></div></div><div class="legHeroStats"><div><b>${d.temporadas}</b><small>Temporadas</small></div><div><b>${d.titles}</b><small>Títulos</small></div><div><b>${d.clubs.length}</b><small>Clubes</small></div></div></section>
-  <div class="seoGrid2">
-   <section class="seoCard"><h3>Carrera</h3><div class="seoTiles">${tile('Partidos',d.pj)}${tile('Goles',d.g)}${tile('Asistencias',d.a)}${tile('Minutos',d.min)}${tile('Nota media',d.avg!=null?d.avg.toFixed(1):'—')}${tile('Amarillas',d.yc)}</div><h3 class="seoSubH">Clubes</h3><div class="legacyClubs">${d.clubs.map(n=>`<span class="legacyClub${n===CLUB[S.club]?' on':''}">${lgClubLogo(n,18,20)}<b>${esc(tn(n))}</b></span>`).join('')}</div>${d.missing?`<p class="seoNote">${d.missing} ${d.missing===1?'temporada anterior no guardaba':'temporadas anteriores no guardaban'} estadísticas individuales; sus partidos no se suman al total.</p>`:''}</section>
-   <section class="seoCard"><h3>Palmarés</h3><div class="legacyHonors">${honors}</div><p class="seoNote">${d.titles||d.cups||d.superc||d.up?'Los títulos y ascensos se confirman al cerrar cada temporada.':'Todavía no has levantado ningún título. La carrera sigue en marcha.'}</p></section>
-  </div>
-  <section class="seoCard" style="margin-top:8px"><h3>Temporada a temporada</h3><div class="legacyTable"><div class="legacyRow h"><b>Año</b><span class="team">Club</span><i>Div</i><i>Pos</i><i>PJ</i><i>G</i><i>A</i><i>Nota</i><em>Resultado</em></div>${rows}</div></section>
+  ${panel('resumen',`<section class="seoCard legHero"><div class="legHeroId">${crest(c,36)}<div><small>Jugador</small><b>${esc(pname())}</b><span>${esc(myPos())} · ${esc(FL[myNat()][1])} · ${d.age} años</span></div></div><div class="legHeroStats"><div><b>${d.temporadas}</b><small>Temporadas</small></div><div><b>${d.titles}</b><small>Títulos</small></div><div><b>${d.clubs.length}</b><small>Clubes</small></div></div></section>
+  <section class="seoCard" style="margin-top:8px"><h3>Carrera</h3><div class="seoTiles">${tile('Partidos',d.pj)}${tile('Goles',d.g)}${tile('Asistencias',d.a)}${tile('Minutos',d.min)}${tile('Nota media',d.avg!=null?d.avg.toFixed(1):'—')}${tile('Amarillas',d.yc)}</div><h3 class="seoSubH">Clubes</h3><div class="legacyClubs">${d.clubs.map(n=>`<span class="legacyClub${n===CLUB[S.club]?' on':''}">${lgClubLogo(n,18,20)}<b>${esc(tn(n))}</b></span>`).join('')}</div>${d.missing?`<p class="seoNote">${d.missing} ${d.missing===1?'temporada anterior no guardaba':'temporadas anteriores no guardaban'} estadísticas individuales; sus partidos no se suman al total.</p>`:''}</section>`)}
+  ${panel('palmares',`<section class="seoCard"><h3>Palmarés</h3><div class="legacyHonors">${honors}</div><p class="seoNote">${d.titles||d.cups||d.superc||d.up?'Los títulos y ascensos se confirman al cerrar cada temporada.':'Todavía no has levantado ningún título. La carrera sigue en marcha.'}</p></section>`)}
+  ${panel('temporadas',`<section class="seoCard"><h3>Temporada a temporada</h3><div class="legacyTable"><div class="legacyRow h"><b>Año</b><span class="team">Club</span><i>Div</i><i>Pos</i><i>PJ</i><i>G</i><i>A</i><i>Nota</i><em>Resultado</em></div>${rows}</div></section>`)}
  </div>`,c,'seoN legacy',page,'Legado','Tu carrera · '+tn(c.n));
+ const root=page?'#cardpageBody':'#ovbox';
+ q(root+' [data-leg]').forEach(b=>b.onclick=()=>{legTab=b.dataset.leg;q(root+' [data-leg]').forEach(x=>{const on=x.dataset.leg===legTab;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});q(root+' [data-legpanel]').forEach(p=>{p.style.display=p.dataset.legpanel===legTab?'':'none'})});
  $('legx').onclick=closeLayer;
 }
 function formOfTeam(team,n=5){const a=[];for(const rd of (S.res||[]))for(const m of (rd||[])){if(m[0]!==team&&m[1]!==team)continue;const gf=m[0]===team?m[2]:m[3],ga=m[0]===team?m[3]:m[2];a.push(gf>ga?'G':gf===ga?'E':'P')}return a.slice(-n)}
@@ -10257,7 +10260,7 @@ function advanceDays(nx){
  };
  tick();
 }
-$('adv').onclick=()=>{if(advancing)return;tab(0);const nx=fix();if(!nx){seasonEnd();return}if(S.day>=mday(nx)){if(fisInj()){injuryMatch();return}if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){suspended(true);return}preMatch();return}advanceDays(nx)};
+$('adv').onclick=()=>{if(advancing)return;tab(0);const nx=fix();if(!nx){seasonEnd();return}if(S.day>=mday(nx)){if(fisInj()){injuryMatch();return}if(S.susp>0){suspended();return}if(S.match&&S.match.r==(S.round||0)){startMatch(S.match);return}if(benchMin()<0){simNoCall();return}preMatch();return}advanceDays(nx)};
 
 function myCal(hist){const mine=CLUB[S.club],prox=1+(S.round||0),flag='<svg width="20" height="20" viewBox="0 0 20 20" style="border-radius:50%"><path fill="#1c8a4a" d="M0 0h7v20H0z"/><path fill="#fff" d="M7 0h6v20H7z"/><path fill="#d03a3a" d="M13 0h7v20h-7z"/></svg>';
 const rows=CAL.jornadas.map((ms,k)=>{const[h,a]=ms.map(m=>m.map(nom)).find(m=>m.includes(mine));return{j:k+1,h,a,r:((S.res||[])[k]||[]).find(x=>x[0]==h&&x[1]==a)}}).filter(m=>hist?m.r:m.j>=prox);
@@ -10551,13 +10554,22 @@ $('resume').onclick=()=>{close();F.paused=false;F.last=0};
 if($('skip'))$('skip').onclick=()=>{close();MOTOR.mute(true);window.__onEnd=null;MOTOR.skipAll();finish()};
 $('saveexit').onclick=()=>{close();F.over=true;cancelAnimationFrame(praf);MOTOR.inMatch(false);M.friendly&&!M.sp?menu():home()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&!F.over&&!F.paused&&$('match').classList.contains('on'))pauseMenu()});
+function simAbsence(n,opt){
+ opt=opt||{};const r=S.round||0,[gh,ga]=simOwn(n),res=gh>ga?'Victoria':gh<ga?'Derrota':'Empate';
+ S.res=[...(S.res||[]),simRound(r,[n[2],n[3],gh,ga])];S.day=mday(n);
+ S.last={res,rt:6,h:n[2],a:n[3],gh,ga,day:S.day,susp:!!opt.susp,noc:!!opt.noc,inj:!!opt.inj};S.round=r+1;
+ if(opt.noc)S.mister=Math.min(100,S.mister+1);else if(S.susp>0)S.susp=Math.max(0,(S.susp||0)-1);
+ if(res=='Victoria')S.aficion=Math.min(100,(S.aficion||0)+2);else if(res=='Derrota')S.aficion=Math.max(0,(S.aficion||0)-2);
+ save();return res;
+}
+function simNoCall(){const n=fix();if(!n){toast('Temporada terminada');return}simAbsence(n,{susp:true,noc:true});home();}
 function suspended(noc){const c=D.CL[S.club],n=fix();if(!n){toast('Temporada terminada');return}open_(`<h1>${noc?'Sin convocar':'Sancionado'}</h1><p class="mut">${tn(n[2])} - ${tn(n[3])} · ${n[0]} · ${n[1]}</p><p>${noc?'El míster no cuenta contigo para este partido. Sigue entrenando y ganarás su confianza.':'Te pierdes este partido por '+(S.suspWhy||'sanción')+'. Sanción pendiente: '+S.susp+(S.susp>1?' partidos':' partido')+' (este incluido); '+(S.susp>1?'después te quedarán '+(S.susp-1)+'.':'después podrás volver a jugar.')+' El equipo juega sin ti.'}</p><div class="ans"><button id="cumplir">${noc?'Ver resultado':'Cumplir sanción'}</button></div>`,c);
-$('cumplir').onclick=()=>{const r=S.round||0,[gh,ga]=simOwn(n),res=gh>ga?'Victoria':gh<ga?'Derrota':'Empate';S.res=[...(S.res||[]),simRound(r,[n[2],n[3],gh,ga])];S.day=mday(n);S.last={res,rt:6,h:n[2],a:n[3],gh,ga,day:S.day,susp:true,noc};S.round=r+1;if(noc)S.mister=Math.min(100,S.mister+1);else S.susp=Math.max(0,(S.susp||0)-1);if(res=='Victoria')S.aficion=Math.min(100,(S.aficion||0)+2);else if(res=='Derrota')S.aficion=Math.max(0,(S.aficion||0)-2);save();$('ov').classList.remove('on');home();toast(noc?res+' sin ti':'Sanción cumplida')}}
+$('cumplir').onclick=()=>{simAbsence(n,{susp:true,noc});$('ov').classList.remove('on');home()}}
 function injuryMatch(){
  const c=D.CL[S.club],n=fix(),inj=fisInj();if(!n||!inj){home();return}
  const dias=Math.max(1,inj.until-S.day),sanc=S.susp>0?` También cumples la sanción pendiente (${S.susp} ${S.susp===1?'partido':'partidos'}).`:'';
  open_(`<h1>Lesionado</h1><p class="mut">${tn(n[2])} - ${tn(n[3])} · ${n[0]} · ${n[1]}</p><p>Te pierdes este partido por <b>${esc(inj.n)}</b>. Quedan <b>${dias} ${dias===1?'día':'días'}</b> de baja; el alta está prevista para el ${fechaLarga(inj.until)}.${sanc}</p><p class="mut">El equipo juega sin ti. Mientras tanto, la carga física baja con los días de recuperación.</p><div class="ans"><button id="cumplir">Ver resultado</button></div>`,c);
- $('cumplir').onclick=()=>{const r=S.round||0,[gh,ga]=simOwn(n),res=gh>ga?'Victoria':gh<ga?'Derrota':'Empate';S.res=[...(S.res||[]),simRound(r,[n[2],n[3],gh,ga])];S.day=mday(n);S.last={res,rt:6,h:n[2],a:n[3],gh,ga,day:S.day,inj:true};S.round=r+1;if(S.susp>0)S.susp=Math.max(0,(S.susp||0)-1);if(res=='Victoria')S.aficion=Math.min(100,(S.aficion||0)+2);else if(res=='Derrota')S.aficion=Math.max(0,(S.aficion||0)-2);save();$('ov').classList.remove('on');home()}
+ $('cumplir').onclick=()=>{simAbsence(n,{inj:true});$('ov').classList.remove('on');home()}
 }
 function preMatch(){
  const c=D.CL[S.club],n=fix();
