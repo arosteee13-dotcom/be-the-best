@@ -8508,7 +8508,7 @@ function lgOfferBigCard(o,idx,pre){
    <div class="kv"><span class="ki" title="Contrato" aria-label="Contrato"><svg viewBox="0 0 24 24"><path d="M9 2h6v4H9zM7 5h2v2h6V5h2v17H7zM10 10h4v1.8h-4zM10 14h4v1.8h-4z"/></svg></span>${loan?'Cesión hasta':'Hasta'} ${esc(o.until)}</div>
    <div class="kv"><span class="ki" title="Tu rol" aria-label="Tu rol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></span>${esc(info.role)}</div>
    <div class="kv"><span class="ki" title="Objetivo" aria-label="Objetivo"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zM7 4h11l-3 4 3 4H7z"/></svg></span>${esc(info.obj)}</div>
-   <div class="pay2">${loan?'<div><span>Traspaso</span><b>Sin coste</b></div>':`<div><span>Valor de oferta</span><b>${lgMoney(fee)}</b></div>`}<div><span>Sueldo</span><b>${payK(o.pay)}</b></div></div>
+   <div class="pay2">${loan?'<div><span>Operación</span><b>Cesión</b></div>':fee?`<div><span>Valor de oferta</span><b>${lgMoney(fee)}</b></div>`:'<div><span>Traspaso</span><b>Sin coste</b></div>'}<div><span>Sueldo</span><b>${payK(o.pay)}</b></div></div>
   </div>
   <footer><button class="btn sec" data-sq="${pre?'pre':idx}">Plantilla</button>${pre?'<button class="btn" id="offcancel">Retirar acuerdo</button>':`<button class="btn" data-go="${idx}">${loan?'Aceptar':'Firmar'}</button>`}</footer>
  </section>`;
@@ -8615,6 +8615,7 @@ function lgBuildMarketOffers(plan,ctx){
  const myval=lgPlayerValue();let names=lgOffers(plan);
  if(!names.length&&!ctx.stayAllowed){names=plan.B2.filter(n=>n!==ctx.me).slice(0,3)}
  const arr=names.map(n=>lgOfferFromName(n,plan,myval));
+ if(ctx.exp)arr.forEach(o=>o.fee=0);
  arr.sort((a,b)=>(b.d==='A')-(a.d==='A')||b.fee-a.fee||lgSem(b.pay)-lgSem(a.pay));
  return arr;
 }
@@ -8686,7 +8687,7 @@ function lgMarketOfferCard(o,plan,idx,best,canReject,withActions){
  const compTxt=comp.count?`${comp.count} ${comp.scope}${comp.best?' · '+esc(comp.best.n)+' ('+comp.best.ovr+')':''}`:'Sin competencia';
  return `<div class="mktc${best?' best':''}">
   <div class="mktch">${lgClubLogo(o.n,34,38)}<div class="mktcn"><small>${lgDivLabel(o.d)}${place?' · '+place.pos+'º'+(place.from!==o.d?' '+lgDivLabel(place.from):''):''} ${badges.join('')}</small><b>${esc(tn(o.n))}</b><span>${esc(meta.city)}</span></div><em>${payK(o.pay)}<small>/semana</small></em></div>
-  <div class="mktck"><span><i>Oferta</i>${lgMoney(o.fee)}</span><span><i>Tu valor</i>${lgMoney(my)}</span><span><i>Rol previsto</i>${esc(info.role)}</span><span><i>Objetivo</i>${esc(info.obj)}</span><span><i>Competencia</i>${compTxt}</span><span><i>Contrato</i>hasta ${esc(o.until)}</span></div>
+  <div class="mktck"><span><i>${o.fee?'Oferta':'Traspaso'}</i>${o.fee?lgMoney(o.fee):'Sin coste'}</span><span><i>Tu valor</i>${lgMoney(my)}</span><span><i>Rol previsto</i>${esc(info.role)}</span><span><i>Objetivo</i>${esc(info.obj)}</span><span><i>Competencia</i>${compTxt}</span><span><i>Contrato</i>hasta ${esc(o.until)}</span></div>
   <div class="mktcm">${esc(meta.coach)} · ${esc(meta.stad)}</div>
   ${withActions?`<div class="mktca"><button data-mkt-accept="${idx}">Aceptar</button><button class="sec" data-mkt-reject="${idx}" ${canReject?'':'disabled'}>Rechazar</button></div>`:''}
  </div>`;
@@ -8711,7 +8712,7 @@ function lgMarket(plan){
  const ctx=lgSeasonCtx(plan),me=ctx.me,c=D.CL[S.club],nk=(S.season||0)+1,lbl=lgNextLbl(nk),pre=S.pre;
  if(!MKT||MKT.plan!==plan)MKT={plan:plan,offers:null};
  if(pre){
-  const myval=lgPlayerValue(),o=lgOfferFromName(pre.n,plan,myval);o.pay=pre.pay;o.until=pre.until;
+  const myval=lgPlayerValue(),o=lgOfferFromName(pre.n,plan,myval);o.pay=pre.pay;o.until=pre.until;if(ctx.exp)o.fee=0;
   const h=`<div class="seoHead mktHead"><div class="seoHid"><div><small>Mercado de fichajes</small><h1>Pretemporada <span>${lbl}</span></h1></div></div><div class="seoHbadge">Fichaje acordado</div></div>
   <div class="seoBody"><p class="mktIntro">Ya tienes un acuerdo cerrado con <b>${esc(tn(pre.n))}</b>. Puedes confirmarlo o cancelarlo y escuchar otras ofertas.</p>${lgMarketOfferCard(o,plan,0,false,false,false)}</div>
   <div class="seoFoot"><span>Se hará efectivo al empezar la temporada.</span><button class="btn sec" id="mktCancelPre">Cancelar acuerdo</button><button class="btn" id="mktKeepPre">Firmar por ${esc(tn(pre.n))}</button></div>`;
