@@ -8163,7 +8163,7 @@ ${ck.nat?`<div class="sqm-kv"><span>País / edad</span><b>${esc(ck.nat)} · ${ck
  <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
  const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else box.innerHTML=drawStadium();box.scrollTop=0};
  $('sqmTabs').onclick=e=>{const b=e.target.closest('button[data-sqt]');if(b)apply(b.dataset.sqt)};
- $('sqx').onclick=()=>{$('ov').classList.remove('on');if(window.__offerBack){window.__offerBack=false;openOffers()}};
+ $('sqx').onclick=()=>{$('ov').classList.remove('on');if(window.__offerBack){const b=window.__offerBack;window.__offerBack=false;if(typeof b==='function')b();else openOffers()}};
  apply('tac');
 }
 function pickNum(i){const c=D.CL[i],used=new Set(team(CLUB[i]).players.map(p=>+p.num));let h='';for(let n=1;n<=99;n++)if(!used.has(n))h+=`<button data-n="${n}">${n}</button>`;
@@ -8499,18 +8499,18 @@ const lgClubRegion=n=>{const c=clubOf(n),m=A_CLUB_META[n]||{};return (c&&c.reg)|
 function lgBindLeagueTips(root){q(root+' .oflg').forEach(b=>b.onclick=e=>{e.stopPropagation();const on=b.classList.contains('on');q(root+' .oflg').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false')});if(!on){b.classList.add('on');b.setAttribute('aria-expanded','true')}})}
 function lgOfferClub(n,d,o){const meta=lgClubMeta(n),info=lgOfferInfo(n,d);return{n,s:teamCode(n),c:lgClubColor(n),c2:(KITS[n]&&KITS[n][1])||'#ffffff',city:meta.city,reg:lgClubRegion(n),coach:meta.coach,cnote:'',stad:meta.stad,role:info.role,pay:payK(o.pay),ch:info.obj,div:d,pos:0,pts:null}}
 function lgOfferBigCard(o,idx,pre){
- const meta=lgClubMeta(o.n),info=lgOfferInfo(o.n,o.d),div=lgDivLabel(o.d),fee=o.fee!=null?o.fee:lgFeeAmount(o.n,o.d,o.s!=null?o.s:(S.season||0),lgPlayerValue());
+ const meta=lgClubMeta(o.n),info=lgOfferInfo(o.n,o.d),div=lgDivLabel(o.d),loan=o.kind==='loan',fee=o.fee!=null?o.fee:lgFeeAmount(o.n,o.d,o.s!=null?o.s:(S.season||0),lgPlayerValue());
  return `<section class="of" style="--c:${lgClubColor(o.n)}">
   <header><i>${lgClubLogo(o.n,32,36)}</i><div><b>${esc(tn(o.n))}</b><small><span class="ofcity">${esc(meta.city)}</span><span> · Temporada ${seasonLbl()}</span></small></div><button class="oflg" type="button" aria-label="Ver división: ${div}" aria-expanded="false"><span class="oflgmark">${lgLogoOf(o.d)}</span><span class="oflgtip">${div}</span></button></header>
   <div class="in">
    <div class="kv"><span class="ki" title="Míster" aria-label="Míster"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.9 3.1-7 7-7s7 3.1 7 7z"/></svg></span>${esc(meta.coach)}</div>
    <div class="kv"><span class="ki" title="Estadio" aria-label="Estadio"><svg viewBox="0 0 24 24"><path d="M2 19h20v2H2zM4 17c0-6 3.6-10 8-10s8 4 8 10h-3c0-4-2-7-5-7s-5 3-5 7z"/></svg></span>${esc(meta.stad)}</div>
-   <div class="kv"><span class="ki" title="Contrato" aria-label="Contrato"><svg viewBox="0 0 24 24"><path d="M9 2h6v4H9zM7 5h2v2h6V5h2v17H7zM10 10h4v1.8h-4zM10 14h4v1.8h-4z"/></svg></span>Hasta ${esc(o.until)}</div>
+   <div class="kv"><span class="ki" title="Contrato" aria-label="Contrato"><svg viewBox="0 0 24 24"><path d="M9 2h6v4H9zM7 5h2v2h6V5h2v17H7zM10 10h4v1.8h-4zM10 14h4v1.8h-4z"/></svg></span>${loan?'Cesión hasta':'Hasta'} ${esc(o.until)}</div>
    <div class="kv"><span class="ki" title="Tu rol" aria-label="Tu rol"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg></span>${esc(info.role)}</div>
    <div class="kv"><span class="ki" title="Objetivo" aria-label="Objetivo"><svg viewBox="0 0 24 24"><path d="M4 3h2v18H4zM7 4h11l-3 4 3 4H7z"/></svg></span>${esc(info.obj)}</div>
-   <div class="pay2"><div><span>Valor de oferta</span><b>${lgMoney(fee)}</b></div><div><span>Sueldo</span><b>${payK(o.pay)}</b></div></div>
+   <div class="pay2">${loan?'<div><span>Traspaso</span><b>Sin coste</b></div>':`<div><span>Valor de oferta</span><b>${lgMoney(fee)}</b></div>`}<div><span>Sueldo</span><b>${payK(o.pay)}</b></div></div>
   </div>
-  <footer><button class="btn sec" data-sq="${pre?'pre':idx}">Plantilla</button>${pre?'<button class="btn" id="offcancel">Retirar acuerdo</button>':`<button class="btn" data-go="${idx}">Firmar</button>`}</footer>
+  <footer><button class="btn sec" data-sq="${pre?'pre':idx}">Plantilla</button>${pre?'<button class="btn" id="offcancel">Retirar acuerdo</button>':`<button class="btn" data-go="${idx}">${loan?'Aceptar':'Firmar'}</button>`}</footer>
  </section>`;
 }
 function lgRenewBigCard(R){
@@ -8637,7 +8637,7 @@ function lgUserTiles(){
 function lgSeoResumen(plan,ctx){
  const me=ctx.me,u=lgSeasonUserStats(),sc=lgScorers(S.div),club=sc.filter(r=>r.team===me),asc=club.slice().sort((a,b)=>b.a-a.a||b.g-a.g).slice(0,4),top=club.slice(0,4),season=S.season||0;
  const col=ctx.OR.r==='S'||ctx.OR.r==='C'?'#3fbf6f':ctx.OR.r==='I'?'#f59e0b':'#ef4444';
- const future=S.pre?`Tienes un fichaje acordado con ${esc(tn(S.pre.n))}.`:ctx.stayAllowed?'Al continuar podrás seguir en el club o escuchar ofertas.':'Al continuar tendrás que elegir un nuevo equipo.';
+ const future=lgLoanActive()?`Tu cesión con ${esc(tn(S.loan.parent))} termina al acabar la temporada. Volverás a tu club.`:S.pre?`Tienes un fichaje acordado con ${esc(tn(S.pre.n))}.`:ctx.stayAllowed?'Al continuar podrás seguir en el club o escuchar ofertas.':'Al continuar tendrás que elegir un nuevo equipo.';
  return `<div class="seoGrid2">
   <section class="seoCard"><h3>Tu temporada</h3><div class="seoBig"><b>${ctx.pos}º</b><span>${esc(lgName())}</span></div><p class="seoOut">${esc(ctx.out)}</p><div class="seoObj"><small>Objetivo</small><b>${esc(OBJ_LBL[S.div][ctx.OR.code])}</b><i style="background:${col}22;color:${col}">${OBJ_RES[ctx.OR.r]}</i></div><div class="seoBoard"><small>Directiva</small><span><u style="width:${lgBoard()}%"></u><s style="width:${ctx.nb}%;background:${col}"></s></span><b>${lgBoard()}% → ${ctx.nb}%</b></div><p class="seoNote">${future}</p>${ctx.sack?'<p class="seoWarn">El club prepara un cambio de entrenador.</p>':''}</section>
   <section class="seoCard"><h3>Tu rendimiento</h3>${lgUserTiles()}</section>
@@ -8698,13 +8698,13 @@ function seasonEnd(tab){
  const plan=lgPlan(),ctx=lgSeasonCtx(plan),season=S.season||0,tabs=[['resumen','Resumen'],['clasif','Clasificaciones'],['stats','Estadísticas'],['otros','Otras competiciones']];
  const content=SEO_TAB==='clasif'?lgSeoClasif(plan):SEO_TAB==='stats'?lgSeoStats(plan):SEO_TAB==='otros'?lgSeoOthers(plan):lgSeoResumen(plan,ctx);
  const tabHtml=tabs.map(([k,t])=>`<button data-seotab="${k}"${SEO_TAB===k?' class="on"':''}>${t}</button>`).join('');
- const preNote=S.pre?`Fichaje acordado con <b>${esc(tn(S.pre.n))}</b>.`:(ctx.stayAllowed?'Después podrás seguir en el club o escuchar ofertas.':'Después tendrás que elegir un nuevo equipo.');
+ const preNote=lgLoanActive()?`Tu cesión termina al acabar la temporada: volverás a <b>${esc(tn(S.loan.parent))}</b>.`:S.pre?`Fichaje acordado con <b>${esc(tn(S.pre.n))}</b>.`:(ctx.stayAllowed?'Después podrás seguir en el club o escuchar ofertas.':'Después tendrás que elegir un nuevo equipo.');
  const h=`<div class="seoHead"><div class="seoHid">${crest(ctx.c,30)}<div><small>${esc(tn(ctx.me))} · ${seasonLbl()}</small><h1>Final de temporada</h1></div></div><div class="seoHbadge">${ctx.pos}º · ${esc(lgName())}</div></div>
  <div class="seoTabs">${tabHtml}</div>
  <div class="seoBody">${content}</div>
  <div class="seoFoot"><span>${preNote}</span><button class="btn" id="seoNext">Continuar</button></div>`;
  open_(h,ctx.c,'seoN');
- $('seoNext').onclick=()=>{$('ov').classList.remove('on');lgMarket(plan)};
+ $('seoNext').onclick=()=>{$('ov').classList.remove('on');if(lgLoanActive())lgLoanReturn(plan);else lgMarket(plan)};
  q('#ovbox [data-seotab]').forEach(b=>b.onclick=()=>seasonEnd(b.dataset.seotab));
 }
 function lgMarket(plan){
@@ -8740,10 +8740,10 @@ function lgAdvance(plan,name,opt){
  S.lg={A:plan.A2,B:plan.B2,C:plan.C2};
  S.season=old+1;S.seasons=(S.seasons||0)+1;
  S.div=S.lg.A.includes(name)?'A':'B';
- const nd0=S.lg.A.includes(name)?'A':'B',pre=S.pre&&S.pre.n===name?S.pre:null,newPay=same?null:(pre?pre.pay:lgPayFor(name,nd0)),newDur=pre?pre.until:null;
+ const nd0=S.lg.A.includes(name)?'A':'B',loanBack=!!(opt&&opt.loanReturn),pre=S.pre&&S.pre.n===name?S.pre:null,newPay=same?null:(loanBack?opt.pay:pre?pre.pay:lgPayFor(name,nd0)),newDur=loanBack?opt.dur:(pre?pre.until:null);
  S.club=ensureClubEntry(name);S.cn=name;
  if(!same){D.CL[S.club].pay=newPay;S.pay=newPay;DUR[S.club]=newDur||('jun '+(2028+S.season));S.dur=DUR[S.club]}
- S.pre=null;S.offers=(opt&&opt.pending?opt.pending:[]).map(o=>Object.assign({},o,{s:S.season}));S.offK=[];S.renew=null;S.st=null;
+ S.pre=null;S.loan=null;S.win=null;S.winK=null;S.offers=(opt&&opt.pending?opt.pending:[]).map(o=>Object.assign({},o,{s:S.season}));S.offK=[];S.renew=null;S.st=null;
  S.round=0;S.res=[];S.day=lgDayOff(S.season)+1;S.susp=0;S.ycards=0;S.rtS=0;S.rtN=0;S.rtL=[];
  delete S.match;delete S.last;delete S.coppa;delete S.supercoppa;S.superNews=0;S.evoN=0;S.evoM=null;S.evoDone=0;
  if(!same){S.tit=false;S.mister=40;S.aficion=50;S.board=50}
@@ -8751,7 +8751,8 @@ function lgAdvance(plan,name,opt){
  if(sacked){S.cch=S.cch||{};const R2=cupRng(cupHash('coach-'+old+name));S.cch[name]=OBJ_COACH[Math.floor(R2()*OBJ_COACH.length)];D.CL[S.club].coach=S.cch[name];S.board=50;S.mister=Math.min(S.mister,45);S.tit=false}
  D.CL[S.club].ch=lgObjective(name,S.div);
  lgApply();ensureCups();color();
- if(same){S.done=true;save();home();toast(sacked?'El club cambia de entrenador: '+D.CL[S.club].coach:wasExp&&!pre?'Te quedas a prueba en '+name:'Comienza la temporada '+seasonLbl())}
+ if(loanBack){S.done=true;save();home()}
+ else if(same){S.done=true;save();home();toast(sacked?'El club cambia de entrenador: '+D.CL[S.club].coach:wasExp&&!pre?'Te quedas a prueba en '+name:'Comienza la temporada '+seasonLbl())}
  else{S.done=false;save();pres()}
 }
 /* ---------- pantallas de la otra division ---------- */
@@ -8830,6 +8831,7 @@ const lgSem=p=>parseInt(String(p).replace(/\./g,''))||0;
 const lgFmt=n=>(Math.round(n/50)*50).toLocaleString('de-DE')+' € / semana';
 const lgCY=()=>+String(DUR[S.club]||'').slice(-4)||0;
 const lgFinalYear=()=>lgCY()<=2027+((S&&S.season)||0);
+const lgLoanActive=()=>!!(S&&S.loan&&S.loan.k===((S.season)||0));
 const lgScore=()=>((S.mister||0)+(S.aficion||0)+lgBoard())/3;
 function lgPayFor(name,d){const sem=lgSem(D.CL[S.club].pay);return lgFmt(d==='A'?Math.max(4500,sem*(S.div==='A'?1.1:1.4)):sem*1.1)}
 function lgRenewPay(){const sem=lgSem(D.CL[S.club].pay),o=lgObjLive(),ob=o&&o.st==='En camino'?.05:o&&o.st==='En riesgo'?-.05:0,f=Math.min(1.7,Math.max(1.05,1+(lgScore()-40)/100+ob));return lgFmt(sem*f)}
@@ -8847,11 +8849,12 @@ function lgMakeOffer(k,m,force){
 }
 function lgTick(){
  if(!S||!S.done)return;lgEnsure();const k=S.season||0,r=S.round||0;
+ if(S.loan){S.offers=[];S.renew=null;save();return}
  S.offers=(S.offers||[]).filter(o=>o.s===k);S.offK=(S.offK||[]).filter(x=>x.indexOf(k+'-')===0);
  [10,22,32].forEach(m=>{const key=k+'-'+m;if(r>=m&&S.offK.indexOf(key)<0){S.offK.push(key);lgMakeOffer(k,m)}});
  if(lgFinalYear()&&r>=20&&!(S.renew&&S.renew.s===k)&&!S.pre){if(lgWantsRenew())S.renew={s:k,pay:lgRenewPay(),until:lgCY()+2,done:false,shown:false};else S.renew={s:k,denied:true,choice:null,done:false,shown:false}}
  if(S.renew&&S.renew.s===k&&!S.renew.done&&!S.renew.shown){S.renew.shown=true;save();renewModal()}
- save();
+ save();lgWinterCheck();
 }
 const lgRenewPend=()=>S.renew&&S.renew.s===((S.season)||0)&&!S.renew.done&&!S.renew.denied?S.renew:null;
 function lgChoose(ch){if(!lgDenied())return;S.renew.choice=ch;if(ch==='sell'){const k=S.season||0;lgMakeOffer(k,'s1',true);lgMakeOffer(k,'s2',true)}save();ctPaint();offPaint();toast(ch==='sell'?'El club te ofrece a otros equipos':'Te quedas a competir por un puesto')}
@@ -8867,11 +8870,11 @@ function renewModal(){const R=lgRenewPend(),c=D.CL[S.club];
  $('rnlater').onclick=()=>$('ov').classList.remove('on');$('rnyes').onclick=()=>{$('ov').classList.remove('on');acceptRenew()}}
 function acceptRenew(){const R=lgRenewPend();if(!R)return;const c=D.CL[S.club];c.pay=R.pay;DUR[S.club]='jun '+R.until;S.dur=DUR[S.club];S.pay=c.pay;R.done=true;save();toast('Contrato renovado hasta '+DUR[S.club]);ctPaint();offPaint()}
 function ctActions(){
- const el=$('ctact');if(!el)return;const R=lgRenewPend();let h='';
+ const el=$('ctact');if(!el)return;const R=lgRenewPend();let h=lgLoanActive()?`<div class="mut">Estás cedido por ${esc(tn(S.loan.parent))}. Vuelves al acabar la temporada.</div>`:'';
  if(S.pre)h=`<div>Fichaje acordado con <b>${esc(tn(S.pre.n))}</b>. Será efectivo al acabar la temporada.</div><button class="btn sec" id="ctpre">Retirar acuerdo</button>`;
  else if(R)h=`<div>El club te ofrece renovar: <b>${payK(R.pay)}</b> por semana hasta jun ${R.until}.</div><button class="btn" id="ctren">Renovar</button>`;
  else if(lgDenied()){const ch=S.renew.choice;h=ch==='sell'?`<div>El club te ha puesto en la lista de traspasos y te ofrece a otros equipos.</div><button class="btn sec" id="ctstay">Mejor quedarme y competir</button>`:ch==='stay'?`<div>El club no te renueva. Te quedarás a prueba un año más si no aceptas otra oferta.</div><button class="btn sec" id="ctsell">Que me busquen equipo</button>`:`<div>El club no te renueva. Elige qué hacer.</div><button class="btn" id="ctstay">Quedarme y competir</button><button class="btn sec" id="ctsell">Que me busquen equipo</button>`}
- else if(lgFinalYear())h=`<div class="mut">Último año de contrato. Si no renuevas, dejarás el club al acabar la temporada.</div>`;
+ else if(lgFinalYear()&&!lgLoanActive())h=`<div class="mut">Último año de contrato. Si no renuevas, dejarás el club al acabar la temporada.</div>`;
  el.innerHTML=h;if($('ctpre'))$('ctpre').onclick=()=>{S.pre=null;save();ctPaint();offPaint()};if($('ctren'))$('ctren').onclick=renewModal;if($('ctstay'))$('ctstay').onclick=()=>lgChoose('stay');if($('ctsell'))$('ctsell').onclick=()=>lgChoose('sell');
 }
 function ctPaint(){
@@ -8880,9 +8883,11 @@ function ctPaint(){
  ctActions();
 }
 function offPaint(){
- if(!$('offn'))return;const n=(S.offers||[]).filter(o=>o.s===(S.season||0)).length;
- if($('offl')){const nm=S.pre?[S.pre.n]:(S.offers||[]).filter(o=>o.s===(S.season||0)).slice(0,3).map(o=>o.n);$('offl').innerHTML=nm.map(x=>lgClubLogo(x,20,22)).join('')}
- $('offn').textContent=n;$('offs').textContent=S.pre?'Fichaje acordado':n?(n===1?'Ver oferta':'Ver ofertas'):'Sin ofertas';
+ if(!$('offn'))return;
+ const win=lgWinterOpen(),wlist=win?S.win.offers:[],slist=(S.offers||[]).filter(o=>o.s===(S.season||0)),n=win?wlist.length:slist.length;
+ const title=$('offc').querySelector('h3');if(title)title.textContent=win?'Mercado invierno':'Ofertas';
+ if($('offl')){const nm=win?wlist.slice(0,3).map(o=>o.n):S.pre?[S.pre.n]:slist.slice(0,3).map(o=>o.n);$('offl').innerHTML=nm.map(x=>lgClubLogo(x,20,22)).join('')}
+ $('offn').textContent=n;$('offs').textContent=win?'Traspasos y cesiones':S.pre?'Fichaje acordado':n?(n===1?'Ver oferta':'Ver ofertas'):'Sin ofertas';
 }
 function openOffers(){
  const c=D.CL[S.club],list=(S.offers||[]).filter(o=>o.s===(S.season||0)),count=S.pre?1:list.length,cols=Math.min(3,count);
@@ -8896,8 +8901,48 @@ function openOffers(){
  q('#ovbox.ofm [data-sq]').forEach(b=>b.onclick=()=>{const o=b.dataset.sq==='pre'?S.pre:list[+b.dataset.sq];window.__offerBack=true;openTeam(lgOfferClub(o.n,o.d,o))});
  if($('offcancel'))$('offcancel').onclick=()=>{S.pre=null;save();$('ov').classList.remove('on');offPaint();ctPaint()};
 }
+function lgWinterOpen(){return !!(S&&S.done&&S.win&&S.win.k===((S.season)||0)&&!S.win.done&&!S.loan&&!S.pre&&(S.round||0)>=21&&(S.round||0)<=23)}
+function lgBuildWinterOffers(){
+ const k=S.season||0,me=CLUB[S.club],pool=cupShuffle(cupRng(cupHash('winter-'+k+'-'+me)),(lgTeams(S.div)||[]).filter(n=>n!==me));
+ const want=Math.min(3,pool.length),score=lgRenewMood(),loanCount=lgFinalYear()?0:(score>=65?1:score>=50?2:3),my=lgPlayerValue();
+ return pool.slice(0,want).map((n,i)=>{
+  const kind=i<loanCount?'loan':'perm',d=S.div,until=kind==='loan'?'jun '+(2027+k):'jun '+(2029+k);
+  return{n,d,pay:lgPayFor(n,d),until,fee:kind==='loan'?0:lgFeeAmount(n,d,k,my),myval:my,s:k,kind};
+ });
+}
+function lgWinterCheck(){
+ if(!S||!S.done)return;const k=S.season||0,r=S.round||0;
+ if(S.win&&S.win.k===k&&!S.win.done&&r>23){S.win.done=true;S.win.offers=[];save();}
+ if(r>23){if(S.winK!==k){S.winK=k;save()}return}
+ if(r<21||S.winK===k||S.loan)return;
+ if(S.pre){S.winK=k;save();return}
+ S.winK=k;S.win={k,offers:lgBuildWinterOffers(),done:false,shown:false};
+ if(!S.win.offers.length){S.win.done=true;save();return}
+ save();
+ if(!S.win.shown){S.win.shown=true;save();winterModal()}
+}
+function winterModal(){
+ const W=S&&S.win;if(!W||!lgWinterOpen())return;
+ const c=D.CL[S.club],list=W.offers,count=list.length;
+ const h=`<div class="ofmh"><div><h1>Mercado de invierno</h1><small>Traspasos y cesiones. El cambio es inmediato; las cesiones duran hasta final de temporada.</small></div><button id="winclose" aria-label="Cerrar">×</button></div><div class="ofmb"><div class="cards">${list.map((o,i)=>lgOfferBigCard(o,i,false)).join('')}</div></div>`;
+ open_(h,c,'ofm');$('ovbox').classList.toggle('ofmnarrow',count<3);$('ovbox').style.width='min(96vw,'+(count>=3?772:count===2?530:500)+'px)';
+ $('winclose').onclick=()=>{$('ov').classList.remove('on');offPaint()};
+ lgBindLeagueTips('#ovbox.ofm');
+ q('#ovbox.ofm [data-sq]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.sq];window.__offerBack=()=>winterModal();openTeam(lgOfferClub(o.n,o.d,o))});
+ q('#ovbox.ofm [data-go]').forEach(b=>b.onclick=()=>{const o=list[+b.dataset.go];lgMidMove(o)});
+}
+function lgMidMove(o){
+ const k=S.season||0,old=CLUB[S.club],oldIdx=S.club,oldPay=D.CL[oldIdx].pay,oldDur=DUR[oldIdx],loan=o.kind==='loan';
+ if(loan)S.loan={parent:old,parentPay:oldPay,parentDur:oldDur,k,until:o.until};else S.loan=null;
+ S.club=ensureClubEntry(o.n);S.cn=o.n;
+ const info=lgOfferInfo(o.n,o.d);D.CL[S.club].pay=o.pay;D.CL[S.club].role=info.role;S.pay=o.pay;DUR[S.club]=o.until;S.dur=DUR[S.club];
+ S.mister=40;S.aficion=50;S.board=50;S.tit=false;S.offers=[];S.offK=[];S.renew=null;S.pre=null;
+ S.win=S.win||{};S.win.done=true;S.win.offers=[];S.winK=k;delete S.match;delete S.last;
+ save();lgApply();color();$('ov').classList.remove('on');home();
+}
+function lgLoanReturn(plan){const L=S.loan;if(!L)return;S.loan=null;S.pre=null;lgAdvance(plan,L.parent,{loanReturn:true,pay:L.parentPay,dur:L.parentDur})}
 
-if($('offc'))$('offc').onclick=openOffers;
+if($('offc'))$('offc').onclick=()=>{if(lgWinterOpen())winterModal();else openOffers()};
 
 function migrate(){if(S){lgEnsure();lgApply()}if(S&&S.pos==='SD'){S.pos='DC';save()}if(S&&S.match&&!S.res&&!S.match.sv){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
 // SALA DE PRENSA
