@@ -1555,7 +1555,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 const H=180,GLX=0,GRX=105,CX=52.5,PT=0,PB=68,GY0=29.25,GY1=38.75,GYM=34,BARZ=2.44;
 const MG=15;// margen de césped fuera de las líneas (m)
 // perspectiva de retransmisión: px de pantalla por metro en la banda lejana (KF) y cercana (KN); RV = escorzo en profundidad
-const KF=5.8,KN=7.4,RV=0.36,Y0=80,YT=76,CYMAX=72,TR=8;
+const KF=5.8,KN=7.4,RV=0.36,Y0=80,YT=76,CYMAX=72,TR=8,PITPAD=20;
 const scl=y=>KF+(KN-KF)*y/68;
 const syyB=y=>Y0+RV*(KF*y+(KN-KF)*y*y/136);
 const yOfRow=vr=>{const a=(KN-KF)/68,w=(vr-Y0)/RV;return (-KF+Math.sqrt(Math.max(0,KF*KF+2*a*w)))/a;};
@@ -2102,9 +2102,9 @@ function mkLook(){
 }
 /* ---------- cielo, grada, campo (capas estáticas) ---------- */
 function buildPit(C){
- const HH=Math.ceil(syyB(68+MG))-YT,WW=(105+2*MG)*TR;pitC=document.createElement('canvas');pitC.width=WW;pitC.height=HH;
- const c=pitC.getContext('2d'),X=m=>Math.round((m+MG)*TR),Y=m=>Math.round(syyB(m))-YT;
- R(c,0,0,WW,HH,'#2b5e33');
+ const HH=Math.ceil(syyB(68+MG))-YT+PITPAD,WW=(105+2*MG)*TR;pitC=document.createElement('canvas');pitC.width=WW;pitC.height=HH;
+ const c=pitC.getContext('2d'),X=m=>Math.round((m+MG)*TR),Y=m=>Math.round(syyB(m))-YT+PITPAD;
+ R(c,0,Y(0),WW,HH-Y(0),'#2b5e33');
  for(let i=0;i<20;i++)R(c,X(i*5.25),Y(0),Math.ceil(5.25*TR),Y(68)-Y(0),i%2?'#3f9148':'#48a152');
  const ads=(C.ads&&C.ads.length?C.ads:['SERIE B']).map(a=>String(a.n||a.t||a).toUpperCase()),bg=[mix((C.home&&C.home.c1)||'#b3262e','#000000',.15),'#24489c',mix((C.home&&C.home.c2)||'#e0b020','#000000',.35),'#1d7a46'];
  for(let i=0,x=-2;x<102;x+=12,i++){R(c,X(x),Y(71),12*TR-1,9,bg[i%4]);txt(c,ads[i%ads.length].slice(0,16),X(x)+4,Y(71)+2,'#ffffff',1);}
@@ -2146,6 +2146,11 @@ function buildPit(C){
     const xa=gx+dir*d0,xb=gx+dir*d1,xlo=Math.min(xa,xb),xhi=Math.max(xa,xb);
     const base=i%2?mix(h1,'#000000',.38):mix(h1,'#000000',.57);
     R(c,X(xlo),0,X(xhi)-X(xlo)+1,standH,base);
+    // la grada del fondo sube hasta enlazar con la grada lateral en el córner
+    for(let py=1;py<PITPAD;py+=3){
+     const rr=endRng(),cc=rr<.5?h1:rr<.72?h2:rr<.88?mix(h1,'#000000',.18):'#e8e8e8';
+     R(c,X(xlo+0.12+endRng()*(xhi-xlo-0.24)),py,3,2,cc);
+    }
     for(let y=0.35;y<68+MG-0.2;y+=0.6){
      const rr=endRng(),cc=rr<.5?h1:rr<.72?h2:rr<.88?mix(h1,'#000000',.18):'#e8e8e8';
      R(c,X(xlo+0.12+endRng()*(xhi-xlo-0.24)),Y(y+endRng()*0.12),3,2,cc);
@@ -8553,9 +8558,9 @@ function renderBroadcast(C){
  drawCrowd();drawBench();
  g.restore();
  R(g,0,Math.max(0,YT-cyo),W,H,'#2b5e33');
- for(let yy=Math.max(0,YT-cyo);yy<H;yy++){
+ for(let yy=Math.max(0,YT-cyo-PITPAD);yy<H;yy++){
   const vr=yy+cyo,sc=scl(clamp(yOfRow(vr),-2,68+MG)),sw=W*TR/sc;
-  g.drawImage(pitC,(camX+MG)*TR-sw/2,vr-YT,sw,1,0,yy,W,1);
+  g.drawImage(pitC,(camX+MG)*TR-sw/2,vr-YT+PITPAD,sw,1,0,yy,W,1);
  }
  const ac=snowLvl();if(ac>0.03)R(g,0,Math.max(0,YT-cyo),W,H,'rgba(238,244,255,'+(ac*0.5).toFixed(2)+')');
  drawGoalBack(true);drawGoalBack(false);
