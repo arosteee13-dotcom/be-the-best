@@ -6028,7 +6028,67 @@ function buildStandUnipol(C){stadStand(C,{roofStyle:'center',roofW:420,roof:'#f4
 function buildAerialUnipol(C){const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche';stadAerialCity(x,r,night);stadAerialRect(C,x,{roof:'#f4f4f4',roof2:'#d5d9de',edge:'#aeb4bb',roofMode:'top',seats:['#c8102e','#17408b','#f4f4f4','#0d2b63'],label:'UNIPOL DOMUS',labelSc:2,labelC1:'#17408b',labelC2:'#c8102e',scale:.92});aerC=c;}
 /* 13. Stadio Benito Stirpe · Frosinone */
 function buildStandStirpe(C){stadStand(C,{roofStyle:'flat',roof:'#f4f4f4',roof2:'#d5d9de',edge:'#aeb4bb',seats:['#f2c200','#17408b','#f4f4f4','#0d2b63'],fascia:'#17408b',fascia2:'#f2c200',banner:'FROSINONE',bannerC1:'#17408b',bannerC2:'#f2c200',bannerText:'#ffffff'});}
-function buildAerialStirpe(C){const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche';stadAerialCity(x,r,night);stadAerialRect(C,x,{roof:'#f4f4f4',roof2:'#d5d9de',edge:'#aeb4bb',roofMode:'three',roofCurve:true,cornerGap:true,seats:['#f2c200','#17408b','#f4f4f4','#0d2b63'],label:'STIRPE',labelSc:2,labelC1:'#17408b',labelC2:'#f2c200',scale:.97});aerC=c;}
+function buildAerialStirpe(C){
+ const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche',cx=280,cy=158,sc=.8;
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ /* tierra, campos verdes y ciudad al noroeste */
+ R(x,0,0,AW,AH,'#667b5d');
+ R(x,0,80,95,220,'#5b7e55');R(x,0,220,150,80,'#5b7e55');
+ for(let by=6;by<78;by+=26)for(let bx=-8;bx<118;bx+=34){
+  const w=27+(r()*5|0),h=17+(r()*5|0),col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+2,w,h,'rgba(0,0,0,.16)');R(x,bx,by,w,h,col);
+  R(x,bx,by,w,2,'rgba(255,255,255,.08)');tri(x,bx+w/2,by,w/2+1,5,mix(col,'#000000',.18));
+  for(let yy=by+5;yy<by+h-2;yy+=4)for(let xx=bx+3;xx<bx+w-3;xx+=6){R(x,xx,yy,2,2,night&&r()<.35?'#ffd67a':'#4a5361');}
+ }
+ /* Conservatorio al este */
+ R(x,500,106,60,128,'#8e8b80');R(x,507,116,53,104,'#444b53');
+ R(x,517,130,8,78,'#d7d1c1');R(x,507,159,53,8,'#d7d1c1');
+ R(x,505,112,57,3,'#bdb7a7');
+ /* arbolado en los campos del oeste y del sur */
+ for(let k=0;k<85;k++){
+  const tx=r()*155,ty=86+r()*200;
+  if(tx>120&&ty<80)continue;
+  ell(x,tx,ty,4+r()*2,3+r()*2,r()<.5?'#31553b':'#3d6545');ell(x,tx-1,ty-1,2,1.5,'#5b7f56');
+ }
+ for(let k=0;k<34;k++){const tx=6+r()*130,ty=230+r()*55;ell(x,tx,ty,4+r()*2,3+r()*2,r()<.5?'#31553b':'#3d6545');ell(x,tx-1,ty-1,2,1.5,'#5b7f56');}
+ /* Viale Olimpia: anillo viario alrededor del recinto */
+ R(x,0,150,66,15,'#98a5a9');
+ ell(x,cx,cy,218,128,'#98a5a9');
+ ell(x,cx,cy,194,108,'#989282');
+ ering(x,cx,cy,218,128,'#c5cdca');ering(x,cx,cy,205,118,'#c1c9c5');ering(x,cx,cy,194,108,'#747b6e');
+ /* zonas verdes interiores y aparcamiento noreste */
+ ell(x,162,120,32,42,'#62855a');ell(x,218,224,54,22,'#62855a');
+ R(x,372,93,62,40,'#878b86');R(x,372,93,62,2,'#a9aeaa');
+ for(let yy=98;yy<131;yy+=8){
+  R(x,376,yy+6,54,1,'#a5aaa5');
+  for(let xx=378;xx<430;xx+=8){if(r()<.78){const col=['#c9cdd1','#b7bcc0','#8e9bb0','#d7d5cc','#7f8a96'][r()*5|0];R(x,xx,yy,5,4,col);R(x,xx+1,yy,3,1,'rgba(255,255,255,.28)');}}
+ }
+ R(x,422,96,11,11,'#4f7fc0');txt(x,'P',425,97,'#ffffff',1,'#274d88');
+ /* graderíos amarillos y azules; el techo se dibuja después */
+ stadAerialRect(C,x,{cx,cy,scale:sc,roofMode:'none',cornerGap:true,seats:['#17408b','#f2c200','#f4f4f4','#0d2b63'],label:'STIRPE',labelSc:2,labelC1:'#17408b',labelC2:'#f2c200',labelY:264,lights:false,base:'#c7c4b8',stand:'#8d95a3'});
+ /* cubierta blanca en tres lados: tribuna principal ancha, fondo y lateral estrechos, un fondo abierto */
+ {
+  const x0=Math.round(cx-82*sc),w=Math.round(164*sc),y0=Math.round(cy-68*sc),h=Math.round(20*sc);
+  R(x,x0,y0,w,h,'#f4f4f4');R(x,x0,y0,w,2,'#ffffff');R(x,x0,y0+h-2,w,2,'#c4cbd1');
+  for(let X=x0+7;X<x0+w;X+=12){R(x,X,y0+2,1,h-4,'#d1d6db');line(x,X,y0+h-2,X+6,y0+2,'rgba(170,178,185,.55)');}
+  R(x,x0,y0+h,w,1,'rgba(0,0,0,.22)');
+ }
+ {
+  const x0=Math.round(cx-78*sc),w=Math.round(156*sc),y0=Math.round(cy+52*sc),h=Math.round(12*sc);
+  R(x,x0,y0,w,h,'#f4f4f4');R(x,x0,y0,w,2,'#ffffff');R(x,x0,y0+h-2,w,1,'#c4cbd1');
+  for(let X=x0+9;X<x0+w;X+=16)R(x,X,y0+2,1,h-3,'#d1d6db');
+ }
+ {
+  const x0=Math.round(cx-108*sc),y0=Math.round(cy-42*sc),w=Math.round(10*sc),h=Math.round(84*sc);
+  R(x,x0,y0,w,h,'#f4f4f4');R(x,x0,y0,2,h,'#ffffff');R(x,x0+w-2,y0,1,h,'#c4cbd1');
+  for(let Y=y0+9;Y<y0+h;Y+=14)R(x,x0+2,Y,w-3,1,'#d1d6db');
+ }
+ /* borde blanco del fondo abierto */
+ R(x,Math.round(cx+106*sc),Math.round(cy-42*sc),2,Math.round(84*sc),'#f1f0e7');
+ /* focos */
+ for(const [dx,dy] of [[-102,-58],[100,-58],[-102,58],[100,58]]){R(x,Math.round(cx+dx*sc),Math.round(cy+dy*sc),Math.round(3*sc),Math.round(3*sc),'#e8edf1');if(night)ell(x,Math.round(cx+dx*sc),Math.round(cy+dy*sc),6,6,'rgba(255,246,190,.15)');}
+ aerC=c;
+}
 /* 14. Stadio Giuseppe Sinigaglia · Como */
 function buildStandSinigaglia(C){stadStand(C,{roofStyle:'center',roofW:275,roof:'#e8eaeb',roof2:'#c2c6ca',edge:'#8f959b',seats:['#17408b','#3b7cc0','#0d2b63','#f4f4f4'],tierBase:'#696b6c',fascia:'#17408b',fascia2:'#f4f4f4',banner:'COMO',bannerC1:'#17408b',bannerC2:'#3b7cc0',bannerText:'#ffffff',track:'#3f7fb0'});}
 function buildAerialSinigaglia(C){
