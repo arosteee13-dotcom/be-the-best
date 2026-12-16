@@ -18,7 +18,11 @@ h1{font-size:19px}.mut{color:#969aa6;font-size:12px}.btn{background:var(--ac);bo
 .row{display:flex;gap:6px;align-items:center;font-size:12px;padding:5px 4px;border-left:3px solid transparent}.row i{font-style:normal;color:#969aa6;width:18px}.row span{flex:1;white-space:nowrap}.row span.lg{flex:none}.row em{font-style:normal;color:#969aa6;width:20px;text-align:right}.row b{width:22px;text-align:right}.row.me{background:var(--ac);border-left-color:var(--on-ac,#fff);color:var(--on-ac,#fff)}.row.me i,.row.me em{color:var(--on-ac,#fff)}.row i{color:#fff !important;padding-left:4px}
 nav.hb{height:40px;align-items:center;gap:10px;padding:0;border-radius:8px}nav.hb>button{flex:none}nav.hb>#cr{width:34px;height:36px;margin:0;opacity:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px}.hn{flex:1;line-height:1.25}.hn b{display:block;font-size:15px}.hn small{font-size:11px;opacity:.85}
 nav.hb>#adv{opacity:1;background:#fff;color:#111;font-weight:900;text-transform:uppercase;border-radius:8px;height:34px;padding:0 18px;font-size:13px}nav.hb>#back{opacity:1;display:flex;align-items:center;gap:12px;background:#fff;color:#111;font-weight:900;text-transform:uppercase;border-radius:8px;height:34px;padding:0 18px;font-size:13px}nav.hb>#back.on{display:none;box-shadow:none}
-#v0{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:6px;padding-top:6px}
+#v0{display:flex;gap:8px;padding:6px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd21f #171b26}
+#v0.on{display:flex}
+#v0>*{flex:0 0 252px;min-width:0;min-height:0}
+#v0>#nxm{flex-basis:290px}#v0>#news{flex-basis:370px}#v0>#tbc{flex-basis:270px}#v0>#offc,#v0>#medc{flex-basis:270px}
+#v0::-webkit-scrollbar{height:6px}#v0::-webkit-scrollbar-track{background:#0c0f17}#v0::-webkit-scrollbar-thumb{background:#ffd21f}
 .cd{background:#17181c;border:1px solid #2a2b31;border-radius:10px;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;text-align:left;color:#fff}.cd h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;padding:5px 9px;border-bottom:2px solid var(--ac);background:#1f2026;flex:none}
 #nxm{grid-column:span 4}#news{grid-column:span 5;position:relative}#tbc{grid-column:span 3}.cd.r{grid-column:span 3}#tb{flex:1}#tbc .row{font-size:11px;gap:4px;padding:4px 3px}
 .nx{flex:1;display:flex;align-items:center;gap:8px;padding:6px 10px}.nx>div{flex:1}.nx b{display:block;font-size:30px;line-height:1.1}.nx strong{display:block;font-size:13px}.nx small{font-size:11px;color:#969aa6}
@@ -226,6 +230,14 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #home .cd h3,#home .box h3{font-style:italic;font-weight:900;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(105deg,#ffd21f 0 7px,#fff 0 9px,#1b2232 0);padding-left:18px;border-bottom:2px solid var(--ac)}
 #home .cd:nth-child(2){animation-delay:.05s}#home .cd:nth-child(3){animation-delay:.1s}#home .cd:nth-child(4){animation-delay:.15s}#home .cd:nth-child(5){animation-delay:.2s}#home .cd:nth-child(6){animation-delay:.25s}#home .cd:nth-child(7){animation-delay:.3s}
 #home button.cd:hover,#home .cd[onclick]:hover{background:#1b2338;transform:translateY(-2px)}#home button.cd:active{transform:scale(.97)}
+#medc .medmid{gap:0;padding:4px 10px 8px}
+#medc .medicon{width:44px;height:44px;border-radius:50%;background:#173b2a;display:flex;align-items:center;justify-content:center;margin-bottom:3px}
+#medc .medicon.bad{background:#3b171b}
+#medc .medicon svg{width:26px;height:26px}
+#medc .medmid b{font-size:32px;line-height:1}
+#medc .medmid small{font-size:10px;color:#969aa6}
+#medc .medmid em{font-style:normal;font-size:10px;line-height:1.2;color:#ffd21f;font-weight:800;margin-top:3px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#medc .medgo{flex:none;margin-top:8px;font:900 italic 9px system-ui;letter-spacing:.7px;text-transform:uppercase;color:#14100a;background:#ffd21f;padding:4px 16px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 #home .nx b,#fans{font-style:italic;font-weight:900}#home .nx strong{text-transform:uppercase;font-style:italic;font-weight:900;letter-spacing:.5px}
 #home .chips span{border-radius:0;background:#1b2232;font-style:italic;font-weight:900;padding:3px 10px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}#home .chips span:first-child{background:#ffd21f;color:#14100a}
 @media(prefers-reduced-motion:reduce){#home .cd,#home .box{animation:none;transition:none}}
@@ -574,7 +586,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #v1 #bars .fisnote.bad small{color:#ff9b90}
 #pv header p.pvcond{font-size:9.5px;color:#cfd4e2;text-shadow:1px 1px 0 #000;margin-top:2px}
 #ovbox.fismedic .mpb{display:block;padding:11px 13px 13px;overflow-y:auto;overscroll-behavior:contain}
-#ovbox.fismedic{width:540px}
+#ovbox.mprev.mav.fismedic{width:540px;max-height:min(410px,calc(100% - 26px))}
 .fism{display:flex;flex-direction:column;gap:8px;font-size:11px;line-height:1.35}
 .fismhero{display:flex;align-items:center;gap:10px;background:#171b26;border:1px solid #282f42;border-left:4px solid #ff4a3a;padding:9px 10px}
 .fismhero.ok{border-left-color:#3fbf6f}
@@ -591,6 +603,17 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .fismgrid span{display:block;font-size:8.5px;color:#a6adbd;margin-top:2px}
 .fism p{margin:0;color:#cfd4e2;font-size:10.5px;line-height:1.45}
 .fism .fismtip{padding:7px 9px;border-left:3px solid #ffffff22;background:#0c0f17;color:#aab2c3;font-size:10px}
+.medex{border-top:1px solid #ffffff18;padding-top:8px}
+.medex h3{margin:0 0 4px;font:900 italic 12px system-ui;letter-spacing:.8px;text-transform:uppercase;color:#ffd21f}
+.medex>p{margin:0 0 7px;color:#aab2c3;font-size:10px;line-height:1.4}
+.medacts{display:flex;flex-direction:column;gap:6px}
+.medact{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#171b26;border:1px solid #2a3348;border-left:3px solid var(--ac);padding:8px 10px;color:#fff;cursor:pointer}
+.medact b{font:900 italic 11px system-ui;letter-spacing:.4px;text-transform:uppercase}
+.medact span{font-size:9.5px;color:#a6adbd}
+.medact:not(:disabled):hover{background:#1f2740}
+.medact:disabled{opacity:.42;cursor:default}
+.medmsg{padding:7px 9px;background:#10261a;border-left:3px solid #3fbf6f;color:#c9f0d4;font-size:10.5px;line-height:1.35}
+.meddone{padding:7px 9px;background:#1f1b0d;border-left:3px solid #ffd21f;color:#f0df9f;font-size:10.5px;line-height:1.35}
 #v1 #bars .br span::before{content:"";display:block;width:28px;height:28px;background-size:contain;background-repeat:no-repeat;background-position:center}
 #v1 #bars .br{gap:12px}
 #v1 #bars .br u{height:9px}
@@ -784,6 +807,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <button class="cd r" id="fc" data-t="1"><h3>Seguidores</h3><div class="mid"><b id="fans"></b><small>Ver tu jugador</small></div></button>
 <button class="cd r" data-t="2"><h3>Equipo</h3><div class="mid" id="tc"></div></button>
 <button class="cd r" id="offc"><h3>Ofertas</h3><div class="mid"><b id="offn">0</b><small id="offs">Sin ofertas</small></div><div id="offl" class="offl"></div></button>
+<button class="cd r" id="medc" title="Centro médico"><h3>Centro médico</h3><div class="mid medmid" id="medcard"></div></button>
 </div>
 <div class="view two" id="v1"><div class="box"><div class="pvh"><h1>Perfil</h1><small id="pdors"></small></div><div class="pvbody"><div id="pav" title="Cambiar aspecto"></div><div class="pvdata"><div class="pvid"><h1 id="pn"></h1><div class="mut" id="pinfo"></div><div class="pvgrl" id="pgrl2"></div></div><div class="pvact"><button class="btn sec" id="aspecto">Aspecto</button><button class="btn sec" id="ropa">Equipación</button></div><div id="attr"></div></div></div></div><div class="box"><div class="pvh"><h1>Estado</h1><small id="pst"></small></div><div id="bars"></div></div><div class="box" id="ct"></div></div>
 <div class="view" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
@@ -8217,7 +8241,7 @@ const DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'
 const fechaLarga=d=>{const x=fecha(d);return `${DIAL[x.getUTCDay()]} ${x.getUTCDate()} de ${MESL[x.getUTCMonth()]}`};
 const diaJ=j=>{const[d,m]=CAL.fechas[j-1].replace('*','').split('/').map(Number);const K=(S&&S.season)||0;return Math.round((Date.UTC(m>7?2026+K:2027+K,m-1,d)-Date.UTC(2026,6,31))/864e5)};
 /* ---------- carga física y lesiones del jugador ---------- */
-function fisEnsure(){if(!S)return{load:0,inj:null};const f=S.fis&&typeof S.fis==='object'?S.fis:(S.fis={});if(typeof f.load!=='number'||!isFinite(f.load))f.load=0;f.load=Math.max(0,Math.min(100,f.load));if(!('inj' in f))f.inj=null;return f}
+function fisEnsure(){if(!S)return{load:0,inj:null,ses:-1};const f=S.fis&&typeof S.fis==='object'?S.fis:(S.fis={});if(typeof f.load!=='number'||!isFinite(f.load))f.load=0;f.load=Math.max(0,Math.min(100,f.load));if(!('inj' in f))f.inj=null;if(typeof f.ses!=='number')f.ses=-1;return f}
 function fisInj(){const f=fisEnsure();if(f.inj&&S.day>=(+f.inj.until||0)){f.inj=null;save()}return f.inj}
 function fisAge(){return 21+((S&&S.seasons)||0)}
 function fisPhys(){return (typeof ATT!=='undefined'&&ATT.fisico!=null)?ATT.fisico:60}
@@ -8983,6 +9007,7 @@ function lgMidMove(o){
 function lgLoanReturn(plan){const L=S.loan;if(!L)return;S.loan=null;S.pre=null;lgAdvance(plan,L.parent,{loanReturn:true,pay:L.parentPay,dur:L.parentDur})}
 
 if($('offc'))$('offc').onclick=()=>{if(lgWinterOpen())winterModal();else openOffers()};
+if($('medc'))$('medc').onclick=()=>centroMedico();
 
 function migrate(){if(S){lgEnsure();lgApply();fisEnsure()}if(S&&S.pos==='SD'){S.pos='DC';save()}if(S&&S.match&&!S.res&&!S.match.sv){const m=S.match;S.res=[simRound(0,[m.h,m.a,m.gh,m.ga])];S.round=1;S.last=m;delete S.match;S.day=mday(D.CL[S.club].nx[0]);save()}}
 // SALA DE PRENSA
@@ -9194,7 +9219,7 @@ $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><s
 const ffis=fisEnsure(),fl=Math.round(ffis.load),fr=fisRisk(),fdias=fi?Math.max(1,fi.until-S.day):0;
 $('pst').textContent=fi?'Lesionado':fl>=70?'Cargado':'Disponible';
 $('bars').innerHTML=[['Míster',S.mister],['Afición',S.aficion],['Carga',fl],['Riesgo',fr]].map(bar).join('')+`<button class="fisnote${fi?' bad':''}"><b>${esc(fi?fi.n:'Sin molestias')}</b><small>${fi?`${fdias} ${fdias===1?'día':'días'} de baja · Parte médico`:(fr>=58?'Carga alta · Parte médico':'Apto para jugar · Parte médico')}</small></button>`;
-$('bars2').innerHTML=[['Sueldo',payK(D.CL[S.club].pay)],['Hasta',DUR[S.club]],['Rol',D.CL[S.club].role.split(':')[0]]].map(([k,v])=>`<div class="ctr"><span>${k}</span><b>${v}</b></div>`).join('')+[...$('bars').children].slice(0,3).map(e=>e.outerHTML).join('');$('bars3').innerHTML=[...$('bars').children].slice(0,4).map(e=>e.outerHTML).join('');const fn=$('bars').querySelector('.fisnote');if(fn)fn.onclick=parteMedico}
+$('bars2').innerHTML=[['Sueldo',payK(D.CL[S.club].pay)],['Hasta',DUR[S.club]],['Rol',D.CL[S.club].role.split(':')[0]]].map(([k,v])=>`<div class="ctr"><span>${k}</span><b>${v}</b></div>`).join('')+[...$('bars').children].slice(0,3).map(e=>e.outerHTML).join('');$('bars3').innerHTML=[...$('bars').children].slice(0,4).map(e=>e.outerHTML).join('');const fn=$('bars').querySelector('.fisnote');if(fn)fn.onclick=parteMedico;paintMedCard()}
 const DUR=['jun 2028','jun 2028','jun 2029'];
 const bar=([n,v])=>`<div class="br" data-n="${n}"><span>${n}</span><u><i style="width:${v}%"></i></u><b>${v}</b></div>`;
 function paintProfile(){
@@ -9223,6 +9248,44 @@ function parteMedico(){
   <div class="fismtip">Carga alta: empiezas los partidos con menos energía y aumenta el riesgo de lesión. Los partidos con poco descanso acumulan más carga.</div>
  </div></div>`,c,'mprev mav fismedic');
  $('fismx').onclick=()=>$('ov').classList.remove('on');
+}
+function paintMedCard(){
+ if(!$('medcard'))return;
+ const f=fisEnsure(),inj=fisInj(),load=Math.round(f.load),risk=fisRisk(),done=f.ses===S.day,d=inj?Math.max(1,inj.until-S.day):0;
+ const cross='<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="20" rx="2" fill="#fff"/><rect x="2" y="9" width="20" height="6" rx="2" fill="#fff"/></svg>';
+ $('medcard').innerHTML=`<span class="medicon${inj?' bad':''}">${cross}</span><b>${inj?d:load}</b><small>${inj?'días de baja':'carga física'}</small><em>${esc(inj?inj.n:(done?'Sesión completada':fisRiskLabel(risk)+' riesgo'))}</em><span class="medgo">${inj?'Tratamiento':'Ejercicios'}</span>`;
+}
+function medSesion(kind){
+ const f=fisEnsure();if(f.ses===S.day)return;
+ const inj=fisInj();let msg='',red=0;
+ if(kind==='pool'){f.load=Math.max(0,f.load-12);red=1;msg='Piscina y movilidad: descarga muscular y baño de contraste.'}
+ else if(kind==='massage'){f.load=Math.max(0,f.load-20);msg='Masaje de descarga: el cuerpo técnico ha trabajado la musculatura.'}
+ else if(kind==='rehab'){if(!inj)return;f.load=Math.max(0,f.load-8);red=2;msg='Rehabilitación guiada: trabajo específico de movilidad y fuerza.'}
+ else return;
+ if(inj&&red){const antes=Math.max(1,inj.until-S.day),aplicar=Math.min(antes,red);inj.until-=aplicar;inj.days=Math.max(1,inj.until-S.day);if(inj.until<=S.day){f.inj=null;msg+=' Te has recuperado y vuelves a estar disponible.'}else msg+=` ${aplicar} ${aplicar===1?'día':'días'} menos de baja.`}
+ f.ses=S.day;save();paintDay();centroMedico(msg);
+}
+function centroMedico(msg){
+ if(!S||!D.CL[S.club])return;
+ const c=D.CL[S.club],f=fisEnsure(),inj=fisInj(),load=Math.round(f.load),risk=fisRisk(),riskLbl=fisRiskLabel(risk),done=f.ses===S.day,d=inj?Math.max(1,inj.until-S.day):0;
+ const warn='<svg viewBox="0 0 24 24"><path d="M12 2L1.5 21h21z" fill="#ff4a3a"/><path d="M12 8v6M12 17h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ const ok='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#3fbf6f"/><path d="M8.5 11.5l2.2 2.2 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const dis=done?' disabled':'';
+ open_(`<div class="mph"><div><small>Estado físico · ${esc(tn(c.n))}</small><h2>Centro médico</h2></div><button id="medx" aria-label="Cerrar">×</button></div><div class="mpb"><div class="fism">
+  <div class="fismhero${inj?'':' ok'}"><i>${inj?warn:ok}</i><div><b>${esc(inj?inj.n:'Sin molestias')}</b><small>${inj?`${d} ${d===1?'día':'días'} de baja · vuelve el ${fechaLarga(inj.until)}`:'Apto para jugar y entrenar'}</small></div><span class="fismbadge${inj?' bad':''}">${inj?'Baja':'Disponible'}</span></div>
+  <div class="fismgrid"><div><small>Carga física</small><b>${load}</b><span>${load<35?'Fresco':load<65?'En forma':load<85?'Cargado':'Al límite'}</span></div><div><small>Riesgo</small><b>${riskLbl}</b><span>${inj?'Recuperación':risk+'/100'}</span></div><div><small>Sesión de hoy</small><b>${done?'Hecha':'Pendiente'}</b><span>${done?'Vuelve mañana':'Una por día'}</span></div></div>
+  <div class="medex"><h3>Ejercicios de recuperación</h3><p>Elige una sesión al día. Reduce la carga acumulada y, si estás lesionado, acelera el alta.</p>
+   <div class="medacts">
+    <button class="medact" data-med="pool"${dis}><b>Piscina y movilidad</b><span>−12 de carga · −1 día de baja si estás lesionado</span></button>
+    <button class="medact" data-med="massage"${dis}><b>Masaje de descarga</b><span>−20 de carga · recuperación muscular</span></button>
+    ${inj?`<button class="medact" data-med="rehab"${dis}><b>Rehabilitación guiada</b><span>−2 días de baja · −8 de carga</span></button>`:''}
+   </div>
+  </div>
+  ${done?'<div class="meddone">Ya has completado la sesión de hoy. Vuelve mañana para seguir recuperándote.</div>':''}
+  ${msg?`<div class="medmsg">${esc(msg)}</div>`:''}
+ </div></div>`,c,'mprev mav fismedic');
+ $('medx').onclick=()=>$('ov').classList.remove('on');
+ q('#ovbox [data-med]').forEach(b=>b.onclick=()=>medSesion(b.dataset.med));
 }
 function formOfTeam(team,n=5){const a=[];for(const rd of (S.res||[]))for(const m of (rd||[])){if(m[0]!==team&&m[1]!==team)continue;const gf=m[0]===team?m[2]:m[3],ga=m[0]===team?m[3]:m[2];a.push(gf>ga?'G':gf===ga?'E':'P')}return a.slice(-n)}
 function leagueCalOpen(j){
@@ -9340,7 +9403,7 @@ function compOpen(){compTab='league';cupRound=0;compRender();screen('comp');cons
 function home(){const c=D.CL[S.club];try{evoTick()}catch(e){console.error(e)}color();ensureCups();screen('home');$('cr').innerHTML=crest(c,34);
 const mine=CLUB[S.club];
 $('tb').innerHTML=table().map((r,i)=>`<div class="row ${r.n==mine?'me':''}" style="border-left-color:${ZONE(i)}"><i>${i+1}</i>${logo(r.id,16,16,'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<span>${tn(r.n)}</span><em>${r.pj}</em><b>${r.pts}</b></div>`).join('');
-const up=c.nx.slice(S.round||0,(S.round||0)+4),p=up[0],rv=p&&(p[2]==mine?p[3]:p[2]);
+const up=c.nx.slice(S.round||0,(S.round||0)+7),p=up[0],rv=p&&(p[2]==mine?p[3]:p[2]);
 const rid=p?IDS[D.TB.findIndex(t=>t[0]==rv)]:0;
 const tbl=table(),side=n=>{const k=tbl.findIndex(t=>t.n==n),r=tbl[k];return `<div class="vt${n==mine?' me':''}">${logo(IDS[D.TB.findIndex(t=>t[0]==n)],46,51,'<svg width="46" height="51" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<strong>${tn(n)}</strong><small>${r?k+1+'.º · '+r.pts+' pts':''}</small></div>`};
 $('nxm').innerHTML='<h3>Próximo partido<i>Jornada '+(1+(S.round||0))+'</i></h3>'+(p?`<div class="vst"><svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="8.5" cy="7.6" rx="7.6" ry="4.6"/><ellipse cx="8.5" cy="7.2" rx="3.6" ry="1.7"/><path d="M3 4V.6M14 4V.6"/><path d="M3 .6h2.6v1.8H3zM14 .6h-2.6v1.8H14z" fill="currentColor" stroke="none"/></svg><span>${(p[2]==mine?c.stad:(STADS[p[2]]||''))}</span>${chipClima(climaDe(p[2],p[4],p[1]))}</div><div class="vs">${side(p[2])}<div class="vc"><small>${p[0]}</small><b>${p[1]}</b><em>${p[2]==mine?'En casa':'Fuera'}</em></div>${side(p[3])}</div>`:'<div class="mid">Temporada terminada</div>');
@@ -9383,6 +9446,7 @@ $('myc').innerHTML=`<div class="cr h"><span>J</span><span></span><span>Competici
 $('hst').onclick=()=>myCal(!hist);$('myc').scrollTop=0}
 $('mts').onclick=()=>{tab(4);myCal(false)};
 $('nxm').onclick=matchPreview;
+if($('v0'))$('v0').addEventListener('wheel',e=>{if(e.ctrlKey)return;const sc=e.target.closest&&e.target.closest('.scroll');if(sc&&sc.scrollHeight>sc.clientHeight+2){const top=sc.scrollTop<=0,bot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;if(!((e.deltaY<0&&top)||(e.deltaY>0&&bot)))return}if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();$('v0').scrollLeft+=e.deltaY}},{passive:false});
 // PARTIDO (motor en pixel art adaptado de Pixel Manager)
 const esc=t=>String(t).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
 const pname=()=>(S&&S.name)||NM;
