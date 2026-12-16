@@ -614,6 +614,15 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.ofm .of footer button{flex:1;padding:9px 0;border:0;border-radius:0;background:var(--c);color:#fff;font:italic 900 10px system-ui;letter-spacing:.6px;text-transform:uppercase;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);cursor:pointer}
 #ovbox.ofm .of footer .btn.sec{background:#1b2232}
 #ovbox.ofm .of footer #offcancel{font-size:9px;letter-spacing:.2px}
+#ovbox.ofm .rnwrap{flex:1;min-height:0;display:flex;gap:12px;justify-content:center}
+#ovbox.ofm .rnpanel{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:#141a28;border:1px solid #282f42;border-left:3px solid var(--ac);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+#ovbox.ofm .rnpanel h3{margin:0;font:900 italic 15px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
+#ovbox.ofm .rnpanel .rnlead{margin:0;font-size:11px;line-height:1.4;color:#cfd4e2}
+#ovbox.ofm .rnpanel .rnmsg{flex:1;margin:0;padding:8px 10px;background:#0c0f17;border-left:3px solid #ffffff22;font-size:11.5px;line-height:1.4;color:#fff}
+#ovbox.ofm .rnpanel .rnactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+#ovbox.ofm .rnpanel .btn{width:100%;padding:9px 10px;border:0;border-radius:0;background:var(--ac);color:#fff;font:italic 900 10px system-ui;letter-spacing:.6px;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);cursor:pointer}
+#ovbox.ofm .rnpanel .btn.sec{background:#1b2232}
+#ovbox.ofm .rnpanel .btn:disabled{opacity:.45;cursor:default}
 #ovbox.ofm .ofmempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:#141a28;padding:18px}
 #ovbox.ofm .ofmempty b{font:900 italic 15px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}
 #ovbox.ofm .ofmempty p{max-width:430px;margin:0;font-size:11px;line-height:1.45;color:#a6adbd}
@@ -8519,6 +8528,28 @@ function lgRenewBigCard(R){
   <footer><button class="btn sec" id="rnlater">Más tarde</button><button class="btn" id="rnyes">Renovar</button></footer>
  </section>`;
 }
+function lgRenewMood(){const n=S.rtN||0,avg=n?S.rtS/n:0,perf=avg?Math.max(-10,Math.min(15,(avg-6.5)*20)):0;return Math.max(0,Math.min(100,(lgScore()||50)+perf))}
+function lgRenewNegPanel(R){
+ const mood=lgRenewMood(),neg=R.neg||{},msg=R.negMsg||'Tu agente puede pedir una mejora de sueldo o un año más de contrato.';
+ const lead=mood>=68?'El club está muy satisfecho y tiene margen para mejorar.':mood>=58?'El club está dispuesto a negociar, pero no se pasará.':mood>=44?'El club tiene poco margen para mejorar la oferta.':'El club no parece dispuesto a mejorar la oferta.';
+ return `<aside class="rnpanel"><h3>Negociación</h3><p class="rnlead">${lead}</p><p class="rnmsg">${esc(msg)}</p><div class="rnactions"><button class="btn sec" id="rnmore"${neg.salary?' disabled':''}>${neg.salary?'Sueldo negociado':'Pedir más sueldo'}</button><button class="btn sec" id="rnyears"${neg.years?' disabled':''}>${neg.years?'Años negociados':'Pedir un año más'}</button></div></aside>`;
+}
+function lgRenewNegotiate(kind){
+ const R=lgRenewPend();if(!R)return;const neg=R.neg||(R.neg={}),mood=lgRenewMood();
+ if(kind==='salary'&&!neg.salary){
+  neg.salary=true;const base=lgSem(R.pay),ask=Math.round(base*1.15/50)*50;
+  if(mood>=68){R.pay=lgFmt(ask);R.negMsg='El club acepta subir tu sueldo a '+payK(R.pay)+'.'}
+  else if(mood>=50){R.pay=lgFmt(Math.round(base*1.07/50)*50);R.negMsg='El club contraoferta con '+payK(R.pay)+'; no llega a tu petición.'}
+  else R.negMsg='El club mantiene la oferta actual: no puede subir más el sueldo.';
+  save();ctPaint();renewModal();return;
+ }
+ if(kind==='years'&&!neg.years){
+  neg.years=true;
+  if(mood>=60){R.until+=1;R.negMsg='El club acepta ampliar el contrato hasta jun '+R.until+'.'}
+  else R.negMsg='El club no quiere añadir más años al contrato.';
+  save();ctPaint();renewModal();
+ }
+}
 /* ===== FIN DE TEMPORADA: RESUMEN, CLASIFICACIONES, ESTADÍSTICAS Y MERCADO ===== */
 let SEO_TAB='resumen',MKT=null;
 const SC_CACHE={};
@@ -8829,9 +8860,10 @@ function renewModal(){const R=lgRenewPend(),c=D.CL[S.club];
   open_(`<h1>El club no te renueva</h1><p class="mut">${esc(tn(c.n))} no cuenta contigo para la próxima temporada: tu rendimiento no ha convencido. Puedes quedarte a competir por un puesto o dejar que el club te ofrezca a otros equipos. También puedes decidirlo después en Contrato.</p><div class="ans"><button id="rnstay">Quedarme y competir</button><button id="rnsell">Que me busquen equipo</button></div><button class="btn sec" id="rnlater" style="display:block;width:100%;margin:6px 0">Decidir más tarde</button>`,c);
   $('rnlater').onclick=()=>$('ov').classList.remove('on');$('rnstay').onclick=()=>{$('ov').classList.remove('on');lgChoose('stay')};$('rnsell').onclick=()=>{$('ov').classList.remove('on');lgChoose('sell')};return}
  if(!R)return;
- open_(`<div class="ofmh"><div><h1>Renovación</h1><small>Tu club te ofrece un nuevo contrato hasta jun ${R.until}.</small></div><button id="rnx" aria-label="Cerrar">×</button></div><div class="ofmb"><div class="cards">${lgRenewBigCard(R)}</div></div>`,c,'ofm');
- $('ovbox').classList.add('ofmnarrow');$('ovbox').style.width='min(96vw,460px)';lgBindLeagueTips('#ovbox.ofm');
+ open_(`<div class="ofmh"><div><h1>Renovación</h1><small>Tu club te ofrece un nuevo contrato hasta jun ${R.until}.</small></div><button id="rnx" aria-label="Cerrar">×</button></div><div class="ofmb"><div class="rnwrap">${lgRenewBigCard(R)}${lgRenewNegPanel(R)}</div></div>`,c,'ofm');
+ $('ovbox').style.width='min(96vw,760px)';lgBindLeagueTips('#ovbox.ofm');
  $('rnx').onclick=()=>$('ov').classList.remove('on');
+ $('rnmore').onclick=()=>lgRenewNegotiate('salary');$('rnyears').onclick=()=>lgRenewNegotiate('years');
  $('rnlater').onclick=()=>$('ov').classList.remove('on');$('rnyes').onclick=()=>{$('ov').classList.remove('on');acceptRenew()}}
 function acceptRenew(){const R=lgRenewPend();if(!R)return;const c=D.CL[S.club];c.pay=R.pay;DUR[S.club]='jun '+R.until;S.dur=DUR[S.club];S.pay=c.pay;R.done=true;save();toast('Contrato renovado hasta '+DUR[S.club]);ctPaint();offPaint()}
 function ctActions(){
