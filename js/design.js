@@ -892,7 +892,7 @@ function faceSvg(c,cls,shirt){
 window.MPFACE=function(c){return pfGrid(c,null);};
 window.MPBUST=pfGrid;
 })();
-// personaje de cerca (diseño de personajes_v2.html)
+// personaje de cerca (diseño de docs/prototipos/personajes_v2.html)
 (function(){
 const R=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
 const hx=c=>{if(c&&c[0]==='#'){const h=c.length===4?c.slice(1).replace(/./g,'$&$&'):c.slice(1);return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}return (String(c).match(/\d+/g)||[136,136,136]).slice(0,3).map(Number);};

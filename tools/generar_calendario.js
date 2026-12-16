@@ -1,5 +1,5 @@
-// Calendario Serie B 2026/27. Uso: node generar_calendario.js [semilla]
-// Comprueba todas las reglas y escribe el calendario en index.html.
+// Calendario Serie B 2026/27. Uso: node tools/generar_calendario.js [semilla]
+// Comprueba todas las reglas y escribe el calendario en js/data/clubs.js.
 'use strict';
 const fs = require('fs');
 
@@ -162,8 +162,8 @@ function verificar(J) {
 const J = generar(+process.argv[2] || 2026), errores = verificar(J);
 console.log(errores.length ? errores.join('\n') : '380 partidos: todas las reglas cumplidas');
 if (errores.length) process.exit(1);
-// mete el calendario dentro del juego
+// mete el calendario en los datos del juego
 const CAL = JSON.stringify({ equipos: T, fechas: FECHAS, jornadas: J.map(ms => ms.map(([a, b]) => [T.indexOf(a), T.indexOf(b)])) });
-const juego = __dirname + '/index.html', html = fs.readFileSync(juego, 'utf8');
-if (!/^const CAL=.*;$/m.test(html)) throw new Error('index.html sin línea const CAL');
+const juego = __dirname + '/../js/data/clubs.js', html = fs.readFileSync(juego, 'utf8');
+if (!/^const CAL=.*;$/m.test(html)) throw new Error('js/data/clubs.js sin línea const CAL');
 fs.writeFileSync(juego, html.replace(/^const CAL=.*;$/m, () => 'const CAL=' + CAL + ';'));
