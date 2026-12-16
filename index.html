@@ -18,10 +18,10 @@ h1{font-size:19px}.mut{color:#969aa6;font-size:12px}.btn{background:var(--ac);bo
 .row{display:flex;gap:6px;align-items:center;font-size:12px;padding:5px 4px;border-left:3px solid transparent}.row i{font-style:normal;color:#969aa6;width:18px}.row span{flex:1;white-space:nowrap}.row span.lg{flex:none}.row em{font-style:normal;color:#969aa6;width:20px;text-align:right}.row b{width:22px;text-align:right}.row.me{background:var(--ac);border-left-color:var(--on-ac,#fff);color:var(--on-ac,#fff)}.row.me i,.row.me em{color:var(--on-ac,#fff)}.row i{color:#fff !important;padding-left:4px}
 nav.hb{height:40px;align-items:center;gap:10px;padding:0;border-radius:8px}nav.hb>button{flex:none}nav.hb>#cr{width:34px;height:36px;margin:0;opacity:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px}.hn{flex:1;line-height:1.25}.hn b{display:block;font-size:15px}.hn small{font-size:11px;opacity:.85}
 nav.hb>#adv{opacity:1;background:#fff;color:#111;font-weight:900;text-transform:uppercase;border-radius:8px;height:34px;padding:0 18px;font-size:13px}nav.hb>#back{opacity:1;display:flex;align-items:center;gap:12px;background:#fff;color:#111;font-weight:900;text-transform:uppercase;border-radius:8px;height:34px;padding:0 18px;font-size:13px}nav.hb>#back.on{display:none;box-shadow:none}
-#v0{display:flex;gap:8px;padding:6px 2px 8px;overflow-x:auto;overflow-y:hidden;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd21f #171b26}
+#v0{display:flex;gap:6px;padding:6px 0 8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#ffd21f #171b26}
 #v0.on{display:flex}
-#v0>*{flex:0 0 252px;min-width:0;min-height:0}
-#v0>#nxm{flex-basis:290px}#v0>#news{flex-basis:370px}#v0>#tbc{flex-basis:270px}#v0>#offc,#v0>#medc,#v0>#legc{flex-basis:270px}
+.v0page{flex:0 0 100%;min-width:0;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);gap:6px}
+#v0extra>#medc{grid-column:span 4;grid-row:1}#v0extra>#legc{grid-column:span 3;grid-row:1}
 #v0::-webkit-scrollbar{height:6px}#v0::-webkit-scrollbar-track{background:#0c0f17}#v0::-webkit-scrollbar-thumb{background:#ffd21f}
 .cd{background:#17181c;border:1px solid #2a2b31;border-radius:10px;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;text-align:left;color:#fff}.cd h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;padding:5px 9px;border-bottom:2px solid var(--ac);background:#1f2026;flex:none}
 #nxm{grid-column:span 4}#news{grid-column:span 5;position:relative}#tbc{grid-column:span 3}.cd.r{grid-column:span 3}#tb{flex:1}#tbc .row{font-size:11px;gap:4px;padding:4px 3px}
@@ -837,6 +837,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <div class="sc" id="pres"><div class="art" id="pa"></div><div class="box ask" style="padding:7px 10px"><div class="who"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><div><small>Periodista · Sky Sport</small><p id="pq"></p></div></div><div class="ans iv"><button data-an="0" style="--t:#4ea8de"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Humilde</small><span>Vengo a trabajar y a ayudar</span></button><button data-an="1" style="--t:#3fbf6f"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6q-1 6-8 9-7-3-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compromiso</small><span>Nos vamos a salvar juntos</span></button><button data-an="2" style="--t:#f59e0b"><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Ambicioso</small><span>Este equipo me queda pequeño pronto</span></button></div></div></div>
 <div class="sc" id="home"><nav class="hb"><button id="cr" aria-label="Inicio"></button><div class="hn"><b id="cn"></b><small><span id="day"></span> · <span id="jn"></span></small></div><button id="back" data-t="0">Atrás<svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M10 0v11L0 5.5z" fill="#111"/></svg></button><button id="adv">Avanzar</button></nav>
 <div class="view" id="v0">
+<div class="v0page" id="v0main">
 <div class="cd k" id="nxm" title="Ver previa del próximo partido"></div>
 <div class="cd k" id="news"><div id="art"></div><div class="cap"><h2 id="nt"></h2><p id="np"></p></div></div>
 <div class="cd k" id="tbc"><h3>Clasificación</h3><div class="scroll" id="tb"></div></div>
@@ -844,8 +845,11 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 <button class="cd r" id="fc" data-t="1"><h3>Seguidores</h3><div class="mid"><b id="fans"></b><small>Ver tu jugador</small></div></button>
 <button class="cd r" data-t="2"><h3>Equipo</h3><div class="mid" id="tc"></div></button>
 <button class="cd r" id="offc"><h3>Ofertas</h3><div class="mid"><b id="offn">0</b><small id="offs">Sin ofertas</small></div><div id="offl" class="offl"></div></button>
+</div>
+<div class="v0page v0extra" id="v0extra">
 <button class="cd r" id="medc" title="Centro médico"><h3>Centro médico</h3><div class="mid medmid" id="medcard"></div></button>
 <button class="cd r" id="legc" title="Legado"><h3>Legado</h3><div class="mid legmid" id="legcard"></div></button>
+</div>
 </div>
 <div class="view two" id="v1"><div class="box"><div class="pvh"><h1>Perfil</h1><small id="pdors"></small></div><div class="pvbody"><div id="pav" title="Cambiar aspecto"></div><div class="pvdata"><div class="pvid"><h1 id="pn"></h1><div class="mut" id="pinfo"></div><div class="pvgrl" id="pgrl2"></div></div><div class="pvact"><button class="btn sec" id="aspecto">Aspecto</button><button class="btn sec" id="ropa">Equipación</button></div><div id="attr"></div></div></div></div><div class="box"><div class="pvh"><h1>Estado</h1><small id="pst"></small></div><div id="bars"></div></div><div class="box" id="ct"></div></div>
 <div class="view" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
@@ -9485,7 +9489,7 @@ function compOpen(){compTab='league';cupRound=0;compRender();screen('comp');cons
 function home(){const c=D.CL[S.club];try{evoTick()}catch(e){console.error(e)}color();ensureCups();screen('home');$('cr').innerHTML=crest(c,34);
 const mine=CLUB[S.club];
 $('tb').innerHTML=table().map((r,i)=>`<div class="row ${r.n==mine?'me':''}" style="border-left-color:${ZONE(i)}"><i>${i+1}</i>${logo(r.id,16,16,'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<span>${tn(r.n)}</span><em>${r.pj}</em><b>${r.pts}</b></div>`).join('');
-const up=c.nx.slice(S.round||0,(S.round||0)+7),p=up[0],rv=p&&(p[2]==mine?p[3]:p[2]);
+const up=c.nx.slice(S.round||0,(S.round||0)+4),p=up[0],rv=p&&(p[2]==mine?p[3]:p[2]);
 const rid=p?IDS[D.TB.findIndex(t=>t[0]==rv)]:0;
 const tbl=table(),side=n=>{const k=tbl.findIndex(t=>t.n==n),r=tbl[k];return `<div class="vt${n==mine?' me':''}">${logo(IDS[D.TB.findIndex(t=>t[0]==n)],46,51,'<svg width="46" height="51" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>')}<strong>${tn(n)}</strong><small>${r?k+1+'.º · '+r.pts+' pts':''}</small></div>`};
 $('nxm').innerHTML='<h3>Próximo partido<i>Jornada '+(1+(S.round||0))+'</i></h3>'+(p?`<div class="vst"><svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="8.5" cy="7.6" rx="7.6" ry="4.6"/><ellipse cx="8.5" cy="7.2" rx="3.6" ry="1.7"/><path d="M3 4V.6M14 4V.6"/><path d="M3 .6h2.6v1.8H3zM14 .6h-2.6v1.8H14z" fill="currentColor" stroke="none"/></svg><span>${(p[2]==mine?c.stad:(STADS[p[2]]||''))}</span>${chipClima(climaDe(p[2],p[4],p[1]))}</div><div class="vs">${side(p[2])}<div class="vc"><small>${p[0]}</small><b>${p[1]}</b><em>${p[2]==mine?'En casa':'Fuera'}</em></div>${side(p[3])}</div>`:'<div class="mid">Temporada terminada</div>');
