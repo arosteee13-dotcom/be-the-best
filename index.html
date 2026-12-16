@@ -5912,6 +5912,12 @@ function stadAerialRect(C,x,o){
   R(x,X(-98),Y(-69),196*S,5*S,'#d9c6a4');R(x,X(-100),Y(-70),200*S,2*S,'#f0e4ca');
   for(let xx=X(-90);xx<X(88);xx+=18*S){ell(x,xx+5*S,Y(-67),5*S,3*S,'#72593f');R(x,xx+1*S,Y(-67),8*S,3*S,'#72593f');}
  }
+ if(o.track){
+  const trx=66*S,try_=42*S,tc=o.track.c2||'#e6d7c8';
+  ell(x,cx,cy,trx,try_,o.track.c1);
+  ering(x,cx,cy,trx,try_,tc);
+  for(const d of [3,6,9])ering(x,cx,cy,trx-d*S,try_-d*.65*S,tc);
+ }
  const fw=(o.pitchW||104)*S,fh=(o.pitchH||64)*S;
  stadAerialPitch(x,cx,cy,fw,fh);
  if(o.lights!==false)for(const [dx,dy] of [[-96,-58],[96,-58],[-96,58],[96,58]]){
@@ -6027,19 +6033,53 @@ function buildAerialStirpe(C){const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.tim
 function buildStandSinigaglia(C){stadStand(C,{roofStyle:'center',roofW:275,roof:'#e8eaeb',roof2:'#c2c6ca',edge:'#8f959b',seats:['#17408b','#3b7cc0','#0d2b63','#f4f4f4'],tierBase:'#696b6c',fascia:'#17408b',fascia2:'#f4f4f4',banner:'COMO',bannerC1:'#17408b',bannerC2:'#3b7cc0',bannerText:'#ffffff',track:'#3f7fb0'});}
 function buildAerialSinigaglia(C){
  const [c,x]=mk(AW,AH),r=rng(C.seed+50),night=S.time==='noche';
- R(x,0,0,AW,AH,'#4f7f94');
- for(let X=-30;X<620;X+=80){
-  const h=24+(r()*18|0);tri(x,X,68,44,h,'#7e8e91');tri(x,X-4,68,28,h*.72,'#a2aeaf');R(x,X-4,68-h+2,8,3,'#edf2f2');
+ const shore=xx=>96+Math.round(26*Math.exp(-Math.max(0,xx)/140))+Math.round(7*Math.sin(xx*0.025));
+ /* tierra firme y montañas al fondo del lago */
+ R(x,0,0,AW,AH,'#66795d');
+ for(let X=-30;X<620;X+=70){const h=10+(r()*9|0);tri(x,X,16,33,h,'#7e8e90');tri(x,X-4,16,22,h*.68,'#a2aeae');R(x,X-3,16-h+2,6,2,'#edf2f2');}
+ /* lago: agua arriba y ensenada en la esquina izquierda */
+ for(let xx=0;xx<AW;xx++){
+  const sy=shore(xx);R(x,xx,16,1,Math.max(1,sy-16),'#4f7f94');R(x,xx,sy,1,2,'#c8b993');
  }
- for(let X=-5;X<AW;X+=18){
-  const w=15+(r()*5|0),h=9+(r()*8|0),col=['#d9c19b','#cfb28a','#e6d0ad','#c4a17a'][r()*4|0];
-  R(x,X,66-h,w,h,col);if(r()<.7)tri(x,X+w/2,66-h,w/2+1,4,'#9e5542');if(r()<.4)R(x,X+3,62,2,3,'#f4e2b6');
+ for(let k=0;k<46;k++){const wx=r()*AW,wy=20+r()*Math.max(2,shore(wx)-24);R(x,wx,wy,8+(r()*22|0),1,'rgba(255,255,255,.065)');}
+ /* ciudad en tierra, respetando el estadio y el parque */
+ const roofs=['#c9795b','#d79b70','#c46850','#d6a66e','#b75d49','#d8b481','#e0b58c'];
+ const parkBox=(mx,my)=>mx>386&&my>104&&my<218;
+ const stadBox=(mx,my)=>mx>164&&mx<396&&my>126&&my<240;
+ for(let by=92;by<300;by+=34)for(let bx=-12;bx<AW;bx+=36){
+  const mx=bx+17,my=by+13;
+  if(my<shore(mx)+9||parkBox(mx,my)||stadBox(mx,my))continue;
+  const w=28+(r()*5|0),h=22+(r()*5|0),col=roofs[r()*roofs.length|0];
+  R(x,bx+2,by+3,w,h,'rgba(0,0,0,.16)');R(x,bx,by,w,h,col);
+  R(x,bx,by,w,Math.floor(h/2),mix(col,'#ffffff',.05));R(x,bx,by+Math.floor(h/2),w,Math.ceil(h/2),mix(col,'#000000',.08));
+  R(x,bx,by,w,2,'rgba(255,255,255,.08)');R(x,bx+Math.floor(w/2),by,1,h,'rgba(90,40,30,.28)');
+  for(let yy=by+5;yy<by+h-2;yy+=5)R(x,bx+2,yy,w-4,1,'rgba(90,40,30,.11)');
+  if(r()<.35){R(x,bx+5,by+6,w-10,Math.max(4,h-12),'#7c9a70');R(x,bx+7,by+8,w-14,Math.max(2,h-16),'#90ae84');}
+  if(night&&r()<.5){R(x,bx+5,by+8,3,3,'#ffd67a');R(x,bx+w-10,by+8,3,3,'#ffd67a');}
  }
- for(let y=72;y<214;y+=5)R(x,0,y,AW,1,'rgba(255,255,255,.045)');
- R(x,0,214,AW,86,'#5a7c52');R(x,0,214,AW,2,'#93a888');
- for(let k=0;k<70;k++){const tx=r()*AW,ty=207+r()*36;if(tx>160&&tx<400&&ty<230)continue;ell(x,tx,ty,4+r()*2,3+r(),r()<.5?'#31553b':'#3d6545');ell(x,tx-1,ty-1,2,1.5,'#5b7f56');}
- for(let k=0;k<5;k++){const bx=80+r()*400,by=90+r()*110;R(x,bx,by,9,2,'#d6d1be');R(x,bx+3,by-2,1,4,'#5c4a34');}
- stadAerialOval(C,x,{cx:280,cy:162,rx:105,ry:63,roof:'#e8eaeb',roofMode:'small',roofArc:-.36,seats:['#17408b','#3b7cc0','#0d2b63','#f4f4f4'],track:{c1:'#3f7fb0',c2:'#b8d8ec'},facade:'#a7a499',base:'#75736b',label:'SINIGAGLIA',labelC1:'#17408b',labelC2:'#3b7cc0',labelSc:2,labelY:236});
+ /* Viale Giuseppe Sinigaglia y calles laterales */
+ R(x,0,241,AW,8,'#8a8374');R(x,0,241,AW,1,'#a49c8a');R(x,0,248,AW,1,'#6f695d');
+ for(let xx=10;xx<AW;xx+=28)R(x,xx,245,12,1,'rgba(230,226,210,.35)');
+ R(x,164,96,8,204,'#8a8374');R(x,384,92,8,208,'#8a8374');
+ /* Giardini del Tempio Voltiano */
+ R(x,390,104,170,112,'#597e53');ell(x,475,216,85,18,'#597e53');
+ for(let k=0;k<24;k++){const tx=396+r()*158,ty=110+r()*102;if(tx>438&&tx<486&&ty>88&&ty<134)continue;ell(x,tx,ty,5+r()*2,4+r()*2,r()<.5?'#31553b':'#3d6545');ell(x,tx-1,ty-1,2,2,'#5d8158');}
+ for(let k=0;k<28;k++){const tx=396+r()*158,ty=214+r()*20;ell(x,tx,ty,5+r()*2,4+r()*2,r()<.5?'#31553b':'#3d6545');ell(x,tx-1,ty-1,2,2,'#5d8158');}
+ { const tx=456,ty=112;
+  ell(x,tx,ty+16,21,10,'#d8d3c2');R(x,tx-14,ty-2,28,17,'#e7e2d2');
+  for(let k=-11;k<=11;k+=4){R(x,tx+k,ty,2,16,'#f7f4e9');R(x,tx+k+1,ty,1,16,'#c9c3b3');}
+  ell(x,tx,ty-3,14,8,'#d2ccba');ell(x,tx,ty-6,9,6,'#aab7a7');R(x,tx,ty-14,1,6,'#c9c3b2');R(x,tx-19,ty+22,38,2,'#d8d1bd');
+ }
+ /* Yacht Club Como, embarcadero y veleros */
+ {
+  R(x,64,124,52,18,'#e7e3d7');R(x,62,121,56,4,'#7d6d55');tri(x,90,121,28,7,'#8d6b57');
+  for(let k=0;k<3;k++)R(x,70+k*15,128,9,8,'#4e7b91');
+  R(x,118,104,4,22,'#d7d1be');R(x,148,98,4,28,'#d7d1be');R(x,178,91,4,35,'#d7d1be');R(x,118,118,64,3,'#d7d1be');
+  for(const [bx,by] of [[84,78],[126,68],[161,60],[196,72]]){R(x,bx,by,27,4,'#e8e4d8');R(x,bx+6,by-2,9,2,'#f4f1e8');R(x,bx+15,by-8,1,8,'#cfc7b4');R(x,bx+2,by+4,21,1,'rgba(255,255,255,.25)');}
+ }
+ for(let k=0;k<8;k++){const bx=220+r()*280,by=28+r()*52;R(x,bx,by,18+(r()*12|0),3,'#e4e0d2');R(x,bx+4,by-2,6,2,'#f7f4e9');}
+ /* estadio sobre tierra firme, junto al lago y al parque */
+ stadAerialRect(C,x,{cx:280,cy:181,scale:.78,roof:'#e8eaeb',roof2:'#c2c6ca',edge:'#8f959b',roofMode:'top',seats:['#17408b','#3b7cc0','#0d2b63','#f4f4f4'],track:{c1:'#3f7fb0',c2:'#b8d8ec'},label:'SINIGAGLIA',labelSc:2,labelC1:'#17408b',labelC2:'#3b7cc0',labelY:258,lights:true});
  aerC=c;
 }
 /* 15. Stadio Pier Luigi Penzo · Venezia */
