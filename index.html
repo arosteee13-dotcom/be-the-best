@@ -301,7 +301,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .ci-b>em{border-radius:0;font-style:italic;font-weight:900;letter-spacing:1px;padding:2px 14px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .ci-r b,.ci-s b,.ci-s strong{font-style:italic;font-weight:900}
 .ci-k figure{background:#242c42;padding:8px 16px 5px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ci-k figcaption{font-style:italic;font-weight:900;text-transform:uppercase;color:#ffd21f}
-#v2 .eqtabs{position:sticky;top:0;z-index:3;display:flex;gap:6px;padding:8px 0;background:#141a28;border-bottom:2px solid var(--ac);margin-bottom:4px}#v2 .eqtabs button{flex:1;min-width:0;background:#1b2232;border:0;color:#fff;font:italic 900 11px system-ui;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;cursor:pointer;padding:9px 6px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#v2 .eqtabs button.on{background:#ffd21f;color:#14100a}
+#v2{grid-template-columns:132px minmax(0,1fr);gap:8px}#v2.no-team-nav{grid-template-columns:minmax(0,1fr)}#v2 .teamnav{display:flex;flex-direction:column;gap:5px;min-height:0;overflow-y:auto}#v2 .teamnav:empty{display:none}#v2 .teamnav button{flex:none;width:100%;text-align:left;background:#1b2232;border:0;border-left:3px solid transparent;color:#fff;font:italic 900 10px system-ui;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}#v2 .teamnav button.on{background:#ffd21f;color:#14100a;border-left-color:#fff}
 #v2 .ci{padding:4px 0 0;gap:6px}#v2 .teameq{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:2px 0 0}#v2 .teameq figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#141a28;border:1px solid #282f42;padding:8px 14px 6px}#v2 .teameq img{width:84px;height:173px;image-rendering:pixelated;display:block}#v2 .teameq figcaption{font:italic 900 11px system-ui;letter-spacing:1px;text-transform:uppercase;color:#ffd21f}#v2 .ci>.mut{text-align:center;margin-top:5px;font-size:10px;color:#969aa6}#v2 .teamstad{display:flex;gap:12px;align-items:center;padding-top:0}#v2 .teamstadview{flex:0 0 46%;max-width:380px;position:relative;aspect-ratio:480/257;overflow:hidden;border:1px solid #282f42;background:#0c1528}#v2 .teamstadimg{position:absolute;left:-37.5%;top:-30.5%;width:175%;height:auto;image-rendering:pixelated;display:block}#v2 .teamstadside{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}#v2 .teamstadside .teamstadname{margin:0;padding:0;border:0;background:none;font:italic 900 18px system-ui;letter-spacing:.5px;text-transform:uppercase;line-height:1.05;color:#fff}#v2 .teamstadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#v2 .teamstadgrid>div{background:#141a28;border:1px solid #282f42;padding:6px 8px}#v2 .teamstadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}#v2 .teamstadgrid b{display:block;font:italic 900 12px system-ui;color:#ffd21f}#v2 .teamstadgrid .stars{letter-spacing:1px;color:#ffd21f}
 
 .mtop button.dsel{height:32px;text-transform:none;border:0;border-radius:0;background:#0c0f17;color:#fff;display:flex;align-items:center;gap:7px;flex:none;padding:0 14px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:transform .15s,background-color .15s}
@@ -1607,7 +1607,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 </div>
 <div class="sc" id="team">
 <header class="mtop"><div><h1>Equipo</h1><small id="teamsub"></small></div><span class="sp"></span><button id="teamback">Atrás</button></header>
-<div class="view on" id="v2" style="grid-template-rows:100%"><div class="box scroll" id="sq"></div></div>
+<div class="view on" id="v2" style="grid-template-rows:100%"><aside class="teamnav" id="teamTabs"></aside><div class="box scroll" id="sq"></div></div>
 </div>
 <div class="sc" id="calendar">
 <header class="mtop"><div><h1>Calendario</h1><small id="calsub"></small></div><span class="sp"></span><button id="calback">Atrás</button></header>
@@ -11034,11 +11034,12 @@ function matchPreview(page){
  $('mpx').onclick=closeLayer;$('mpcal').onclick=openCalendarScreen;
 }
 let teamTab='club';
-function paintTeam(c){const box=$('sq');if(!clubInfo(c,'club')){box.innerHTML=squad(c,true);return}
+function paintTeam(c){const box=$('sq'),nav=$('teamTabs'),v=$('v2'),hasInfo=!!clubInfo(c,'club');v.classList.toggle('no-team-nav',!hasInfo);if(!hasInfo){nav.innerHTML='';box.innerHTML=squad(c,true);return}
  const tabs=[['club','Club'],['kit','Equipación'],['sta','Estadio'],['pla','Plantilla']];
+ nav.innerHTML=tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('');
  let body=teamTab==='pla'?squad(c,true):teamTab==='sta'?stadiumInfo(c):clubInfo(c,teamTab==='kit'?'kit':'club');
- box.innerHTML=`<div class="eqtabs">${tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('')}</div>`+body;
- box.querySelectorAll('.eqtabs button').forEach(b=>b.onclick=()=>{teamTab=b.dataset.eqt;paintTeam(c);box.scrollTop=0})}
+ box.innerHTML=body;
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{teamTab=b.dataset.eqt;paintTeam(c);box.scrollTop=0})}
 let compTab='league',cupRound=0,compCountry='it';
 const LEAGUE_COUNTRIES={it:{name:'Italia',flag:'it'}};
 function cupMatchHtml(m,opt){
