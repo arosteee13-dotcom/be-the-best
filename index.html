@@ -6670,10 +6670,10 @@ function renderAerial(C){
  const fm=C.attCount!=null?C.attCount.toLocaleString('de-DE'):(Math.round(att*C.cap/10)*10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  const pc=C.attPct!=null?C.attPct:Math.round(att*100);
  R(g,0,142,W,38,'rgba(6,9,24,.88)');R(g,0,142,W,1,'#f2c230');
- ctr(C.stadium,146,'#ffd400',2,'#000');
- ctr(C.name+' - '+T.toUpperCase()+' - '+Wt.toUpperCase()+' - AFORO '+fm+' ('+pc+'%)',160,'#cfd8ea',1);
- ctr(C.home.n+' VS '+C.away.n,167,'#ffffff',1);
- ctr([C.home.coach,C.away.coach].map(n=>n&&n!=='MISTER'?n:'-').join(' / '),174,'#ffd400',1);
+ ctr(C.stadium,146,'#ffd400',1,'#000');
+ ctr(C.name+' - '+T.toUpperCase()+' - '+Wt.toUpperCase()+' - AFORO '+fm+' ('+pc+'%)',155,'#cfd8ea',1);
+ ctr(C.home.n+' VS '+C.away.n,163,'#ffffff',1);
+ ctr([C.home.coach,C.away.coach].map(n=>n&&n!=='MISTER'?n:'-').join(' / '),171,'#ffd400',1);
 }
 function buildAll(){
  const C=CITIES[S.cityKey],pLit=S.time==='noche'?0.65:S.time==='tarde'?0.22:0.02;
