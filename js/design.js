@@ -946,7 +946,7 @@ const BARBA={
  'Larga':(r,c)=>{r(10,11,1,5,c);r(21,11,1,5,c);r(11,13,2,4,c);r(19,13,2,4,c);r(12,14,8,1,c);r(11,16,10,4,c);r(12,20,8,2,c);r(14,22,4,1,c);},
 };
 function detail(c,p,o){// o: {back:espalda, a:[brazo izq, brazo der] 0 abajo · 1 a media altura · 2 arriba, grito}
- o=o||{};const back=!!o.back,A=o.a||[0,0];
+ o=o||{};const back=!!o.back,A=o.a||[0,0],L=back?0:(o.lado||0),dx=L*2;
  const k=p.kit,sl=k.sleeve?k.sleeve:k.d!=null?(k.ma||k.c1):k.split?(k.left||k.c1):k.c1,s=p.skin,sd=mix(s,'#000000',.18),sd2=mix(s,'#000000',.34),h=p.hair,hl=mix(h,'#ffffff',.18),
   c1=k.c1,c1d=mix(c1,'#000000',.25),c2=k.c2,sh=k.short,shd=mix(sh,'#000000',.22),r=(x,y,w,hh,col)=>R(c,x,y,w,hh,col);
  // piernas largas: muslo, rodilla, media con vuelta y bota con suela
@@ -981,18 +981,19 @@ function detail(c,p,o){// o: {back:espalda, a:[brazo izq, brazo der] 0 abajo · 
   else if(pose===1){m(5,20,4,4,cm);m(3,21,3,4,cm);m(3,21,1,4,cf);m(1,21,2,3,fa);m(1,14,3,7,fa);m(1,14,3,1,wr);m(1,11,4,3,hand||sk);}
   else{m(6,19,3,4,cm);m(4,17,3,4,cm);m(3,15,3,3,cm);m(3,15,3,1,cf);m(2,7,3,8,fa);m(2,7,3,1,wr);m(1,3,4,4,hand||sk);if(!hand)m(2,4,3,1,sd2);}});
  // cuello y cabeza alargada con orejas
- r(13,17,6,4,sd2);r(11,3,10,1,s);r(10,4,12,12,s);r(11,16,10,2,s);r(13,18,6,1,s);r(9,9,1,4,s);r(22,9,1,4,s);r(9,10,1,2,sd2);r(22,10,1,2,sd2);
- r(20,5,2,11,sd);r(12,17,8,1,sd);
+ r(13,17,6,4,sd2);r(11,3,10,1,s);r(10,4,12,12,s);r(11,16,10,2,s);r(13,18,6,1,s);if(L<=0){r(22,9,1,4,s);r(22,10,1,2,sd2);}if(L>=0){r(9,9,1,4,s);r(9,10,1,2,sd2);}if(L){const ex=L>0?11:19;r(ex,9,2,4,s);r(ex,10,2,2,sd2);}
+ r(L<0?10:20,5,2,11,sd);r(12,17,8,1,sd);
  if(back){espalda(r,p,h,s);return;}
  // cejas, ojos, nariz y boca
- r(11,7,4,1,mix(h,'#000000',.2));r(17,7,4,1,mix(h,'#000000',.2));
- [12,18].forEach(x=>{r(x-1,9,4,2,'#ffffff');r(x,9,2,2,'#1b1b22');});
- r(15,11,1,2,sd);r(15,13,2,1,sd);r(13,15,6,1,sd2);
+ const fr=(x,y,w,hh,col)=>{const a=Math.max(10,x+dx),b=Math.min(22,x+dx+w);if(b>a)r(a,y,b-a,hh,col)};
+ fr(11,7,4,1,mix(h,'#000000',.2));fr(17,7,4,1,mix(h,'#000000',.2));
+ [12,18].forEach(x=>{fr(x-1,9,4,2,'#ffffff');fr(x+L,9,2,2,'#1b1b22');});
+ fr(15,11,1,2,sd);fr(15,13,2,1,sd);if(L)fr(L>0?17:13,12,2,1,sd);fr(13,15,6,1,sd2);
  // barba (color propio si lo tiene) y pelo, cada uno por separado
  const bc=p.bc||h;
- if(p.barba){BARBA[p.barba](r,bc,s);r(14,15,4,1,mix(s,'#7a2b2b',.6));}
+ if(p.barba){BARBA[p.barba](L?fr:r,bc,s);fr(14,15,4,1,mix(s,'#7a2b2b',.6));}
  PELO[p.pelo||'Corto'](r,h,s);
- if(o.grito){r(13,14,6,4,'#5a1620');r(13,14,6,1,'#ffffff');r(14,17,4,1,'#c4545c');}
+ if(o.grito){fr(13,14,6,4,'#5a1620');fr(13,14,6,1,'#ffffff');fr(14,17,4,1,'#c4545c');}
 }
 function espalda(r,p,h,s){
  const e=p.pelo||'Corto';if(e==='Trenzas'){const piel=mix(s,h,.3),cl=mix(h,'#ffffff',.2);
