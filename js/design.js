@@ -967,13 +967,15 @@ function detail(c,p,o){// o: {back:espalda, a:[brazo izq, brazo der] 0 abajo · 
  else if(k.d===13){for(let yy=0;yy<10;yy++){const xl=Math.min(7,Math.round(yy*.8));r(8+xl,19+yy,2,1,c2);r(8+15-xl-1,19+yy,2,1,c2)}}
  else if(k.d===14){for(let yy=0;yy<16;yy++)for(let xx=0;xx<16;xx++){let col;if(xx<2)col=k.ma||c2;else if(xx>=14)col=k.m2||c2;else col=Math.floor(xx/2)%2?c2:c1;r(8+xx,19+yy,1,1,col)}}
  else if(k.d===15){for(let yy=0;yy<16;yy++)for(let xx=0;xx<16;xx++){const dist=Math.hypot(xx-7.5,yy-8);if(Math.abs(dist-4.5)<.8||Math.abs(dist-8)<.8)r(8+xx,19+yy,1,1,c2)}}
+ else if(k.d===16){for(let xx=0;xx<16;xx++)if(Math.floor(xx/4)%2)r(8+xx,19,1,16,c2)}
  else if(k.d!=null)[10,15,20].forEach(x=>r(x,19,2,15,c2));else if(k.split)r(16,19,8,15,c2);
+ if(k.hom)for(let q=0;q<3;q++){r(8,19+q*2,4,1,k.hom);r(20,19+q*2,4,1,k.hom)}
  if(k.fade)r(8,29,16,5,k.fade);
  if(back){// cuello y dorsal en la espalda
-  r(13,19,6,1,c2);if(p.num!=null){const ds=String(p.num).split(''),n=p.numColor||c2;let x=16-Math.floor((ds.length*5-1)/2);
+  r(13,19,6,1,k.cuello||c2);if(p.num!=null){const ds=String(p.num).split(''),n=p.numColor||c2;let x=16-Math.floor((ds.length*5-1)/2);
    ds.forEach(d=>{[...DIG[d]].forEach((b,i)=>{if(b==='1')r(x+i%3+(i%3===2?1:0),22+((i/3)|0)*2,i%3===1?2:1,2,n)});x+=5;});}
  }else{// cuello de pico y escudo
-  r(12,19,8,2,c2);r(14,21,4,1,c2);r(13,19,6,2,sd);r(15,21,2,1,sd);r(19,23,3,3,c2);r(20,26,1,1,c2);r(20,24,1,1,c1);
+  const cl=k.cuello||c2,es=k.esc||c2;r(12,19,8,2,cl);r(14,21,4,1,cl);r(13,19,6,2,sd);r(15,21,2,1,sd);r(19,23,3,3,es);r(20,26,1,1,es);r(20,24,1,1,c1);
  }
  // brazos: cada uno puede estar abajo, a media altura o arriba
  A.forEach((pose,i)=>{const m=(x,y,w,hh,col)=>r(i?32-x-w:x,y,w,hh,col),sk=i?sd:s,cm=i?mix(sl,'#000000',.25):sl,lg=p.largo||k.long,dk=v=>i?mix(v,'#000000',.2):v,hand=p.gl?dk(p.gl):p.gk?'#f2f2f2':null,fa=lg?cm:p.term?dk(p.term):sk,cf=lg?cm:c2,wr=lg?c2:fa;
