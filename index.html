@@ -1429,6 +1429,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .nwsMain{display:flex;flex-direction:column;gap:8px}
 .nwsPic{width:100%;aspect-ratio:16/9;overflow:hidden;background:#0c0f17;border:1px solid #282f42}
 .nwsPic img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.ntArt{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;flex:1 1 auto}.ntArt .ntBg{position:absolute;left:0;top:0;width:100%;height:100%}.ntArt img.ntLogo{position:absolute!important;right:auto!important;bottom:auto!important;object-fit:contain!important;object-position:center!important;image-rendering:auto!important;pointer-events:none;filter:drop-shadow(0 1px 1px #000a)}
 .nwsMain h2{margin:0;font:900 italic 17px system-ui;letter-spacing:.4px;text-transform:uppercase}
 .nwsMain p{margin:0;font-size:11.5px;line-height:1.45;color:#cfd4e2}
 .nwsCat{align-self:flex-start;font:800 8px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#ffd21f;background:#1b2232;padding:3px 7px;border-left:3px solid var(--ac)}
@@ -10472,13 +10473,24 @@ if(kind==='press'||kind==='pres'){const wide=kind==='pres',cx=W/2,D=H-(wide?11:2
   R(mx-10,y,19,10,'#0c0f17');R(mx-9,y+1,17,8,bg);pix(n,mx-.5,y+2,fg)})}
 else if(kind==='player')figure(c.c,c.c2,80,8);
 return `<img alt="" src="${cv.toDataURL()}">`}
+/* Logos reales de los clubes para las ilustraciones de noticias. */
+const NEWS_LOGO={};let NEWS_LOGO_T=0;
+function newsLogoGet(id){
+ if(!id)return null;let e=NEWS_LOGO[id];
+ if(!e){e=NEWS_LOGO[id]={img:new Image(),ok:false};e.img.crossOrigin='anonymous';e.img.onload=()=>{e.ok=true;scheduleNewsLogoRefresh()};e.img.src='https://img.sofascore.com/api/v1/team/'+id+'/image'}
+ return e;
+}
+function newsLogoFor(name){const id=(LGREG[name]||{}).id||0,e=id?newsLogoGet(id):null;return e&&e.ok?e.img:null;}
+function scheduleNewsLogoRefresh(){clearTimeout(NEWS_LOGO_T);NEWS_LOGO_T=setTimeout(()=>{try{if(typeof CURNEWS!=='undefined'&&CURNEWS&&document.getElementById('art'))document.getElementById('art').innerHTML=newsThumbnail(CURNEWS);if(window.__newsRefresh)window.__newsRefresh()}catch(e){}},90);}
+function preloadNewsLogos(){for(const n in LGREG){const id=(LGREG[n]||{}).id;if(id)newsLogoGet(id)}}
+setTimeout(preloadNewsLogos,0);
 /* Ilustración dinámica de cada noticia: el tema del titular elige la escena. */
 function newsThumbnail(item,CTX){
  const A=Array.isArray(item)?item:[item.art,item.title,item.text,item.cat];
  const art=A[0],title=A[1]||'',text=A[2]||'',cat=A[3]||'club';
  const c=D.CL[S.club],mine=CLUB[S.club],NC=CTX||newsCtx();
  const cv=document.createElement('canvas');cv.width=160;cv.height=90;
- const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+ const g=cv.getContext('2d');g.imageSmoothingEnabled=false;const logos=[];
  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))};
  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const T=norm(title),X=norm(text);
@@ -10500,6 +10512,11 @@ function newsThumbnail(item,CTX){
   }
   R(x+Math.round(w*.12),y+Math.round(h*.19),Math.round(w*.76),Math.max(1,Math.round(h*.055)),col2);
   pix(code,x+w/2,y+Math.round(h*.34),ink(col1),1);
+ };
+ const emblem=(name,x,y,w,h,c1,c2,code)=>{
+  const img=newsLogoFor(name);
+  if(img)logos.push({url:img.src,x,y,w,h});
+  else shield(x,y,w,h,c1,c2,code);
  };
  const lights=(night,top=0)=>{
   if(night){
@@ -10524,6 +10541,8 @@ function newsThumbnail(item,CTX){
  const playerCv=opts=>{const lk=MPLOOK({id:'me19',n:pname(),nac:'ESP',cara:S.look}).lk,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(lk.cara,{kit:{c1:c.c,c2:c.c2,short:'#f4f4f4',sock:c.c},boots:lk.boots||'#111111',num:myNum(),numColor:c.c2===c.c?'#111111':c.c2}),opts);q.restore();return o};
  const drawPlayerClose=(opts,cx,top,s)=>{const t=playerCv(opts);g.drawImage(t,0,2,32,38,Math.round(cx-16*s),Math.round(top),Math.round(32*s),Math.round(38*s))};
  const drawPlayerFull=(opts,cx,feetY,s)=>{const t=playerCv(opts),h=62*s,w=30*s;g.drawImage(t,1,4,30,62,Math.round(cx-w/2),Math.round(feetY-h),Math.round(w),Math.round(h))};
+ const mateCv=(p,opts)=>{const nac=(typeof NATS!=='undefined'&&NATS[p.nat])?NATS[p.nat][1]:'ITA',lk=MPLOOK({id:p.n,n:p.n,nac,cara:p.look||newLook(p.n,p.n,p.nat||'it')}).lk,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(lk.cara,{kit:{c1:c.c,c2:c.c2,short:'#f4f4f4',sock:c.c},boots:lk.boots||'#111111',num:p.num||null,numColor:c.c2===c.c?'#111111':c.c2}),opts);q.restore();return o};
+ const drawMate=(p,cx,feetY,s,opts)=>{const t=mateCv(p,opts),h=62*s,w=30*s;g.drawImage(t,1,4,30,62,Math.round(cx-w/2),Math.round(feetY-h),Math.round(w),Math.round(h))};
  const coachCv=opts=>{const cc=(typeof COACH_LOOKS!=='undefined'&&COACH_LOOKS[c.coach])||MPLOOK({id:c.coach,n:c.coach,nac:'it'}).lk.cara,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(cc,{kit:{c1:'#1b2232',c2:c.c,short:'#1b2232',sock:'#1b2232'},num:null}),opts);q.restore();return o};
  const drawCoach=(opts,cx,top,s)=>{const t=coachCv(opts),h=38*s,w=32*s;g.drawImage(t,0,4,32,38,Math.round(cx-w/2),Math.round(top),Math.round(w),Math.round(h))};
 
@@ -10555,13 +10574,13 @@ function newsThumbnail(item,CTX){
   R(44,24,72,38,'#f4f1e8');R(46,26,68,34,'#111318');
   pix('SOLD OUT',80,29,'#ff3b3b',2);pix('AGOTADO',80,42,'#ff3b3b',2);
   g.save();g.beginPath();g.rect(44,24,72,38);g.clip();g.strokeStyle='#e42332';g.lineWidth=4;g.beginPath();g.moveTo(46,26);g.lineTo(114,60);g.moveTo(114,26);g.lineTo(46,60);g.stroke();g.restore();
-  shield(9,20,23,27,c.c,c.c2,teamCode(c.n));shield(128,20,23,27,c.c,c.c2,teamCode(c.n));
+  emblem(mine,9,20,23,27,c.c,c.c2,teamCode(mine));emblem(mine,128,20,23,27,c.c,c.c2,teamCode(mine));
  }
  else if(type==='crowd'){
   sky(['#070c18','#0d1630','#162444']);lights(true);
   R(0,14,160,5,'#080d18');R(0,19,160,2,'#1b2740');R(0,21,160,61,'#0d1422');R(0,21,160,2,c.c);
   crowdRows(27,81);
-  const bt=has('masa social','socios')?'AFICION':has('recibimiento','autobus')?'RECIBIMIENTO':teamCode(c.n);
+  const bt=has('masa social','socios')?'AFICION':has('recibimiento','autobus')?'RECIBIMIENTO':teamCode(mine);
   R(34,34,92,17,c.c);R(34,34,92,2,'#ffffff33');R(34,49,92,2,'#00000055');pix(bt,80,39,'#fff',bt.length>7?1:2);
   for(const x of[7,147]){R(x,18,1,44,'#d8dde8');R(x+1,18,20,13,c.c);R(x+2,20,18,4,c.c2);R(x+2,26,18,1,'#ffffff44')}
   flare(9,82);flare(151,82);confetti(32,2,62);
@@ -10572,8 +10591,12 @@ function newsThumbnail(item,CTX){
   R(0,24,160,42,'#0d1422');crowdRows(27,66);R(0,24,160,42,'#00000055');
   pitch(66);disc(80,40,46,'#ffd21f22');
   R(32,6,96,24,'#070a10');R(34,8,92,20,'#111827');R(34,8,92,4,c.c);
-  const lbl=has('hat-trick')?'HAT-TRICK':has('doblete')?'DOBLETE':has('asistencia','socio')?'ASISTENCIA':has('exhibicion','mvp','figura','partidazo')?'MVP':has('gol','puerta','goleador','tanto')?'GOL':'FIGURA';
-  pix(lbl,80,14,'#ffd21f',1);confetti(26,3,48);drawPlayerClose({a:[2,2],grito:true},80,20,2.02);
+  const lbl=has('hat-trick')?'HAT-TRICK':has('doblete')?'DOBLETE':has('debut')?'DEBUT':has('primer gol','estrena su cuenta')?'PRIMER GOL':has('asistencia','socio')?'ASISTENCIA':has('exhibicion','mvp','figura','partidazo')?'MVP':has('gol','puerta','goleador','tanto')?'GOL':'FIGURA';
+  pix(lbl,80,14,'#ffd21f',1);
+  const pool=(team(mine).players||[]).filter(p=>p&&p.look&&p.n!==pname()&&!/^POR/.test(p.pos||''));
+  const slots=[[24,88,.98],[136,88,.98],[45,88,.9],[115,88,.9]];
+  pool.slice(0,4).forEach((p,i)=>{if(slots[i])drawMate(p,slots[i][0],slots[i][1],slots[i][2],{a:[2,2],grito:true})});
+  confetti(26,3,48);drawPlayerClose({a:[2,2],grito:true},80,20,2.02);
  }
  else if(type==='playerBad'){
   sky(['#404a5c','#5c6678','#7e8898']);
@@ -10612,7 +10635,7 @@ function newsThumbnail(item,CTX){
   pitch(60);
   const opp=NC.nextOpp||(S.match?(S.match.h===mine?S.match.a:S.match.h):null)||(S.last?(S.last.h===mine?S.last.a:S.last.h):null)||'RIVAL';
   const oc=opp?kitOfN(opp):['#555555','#ffffff'],codeR=opp?teamCode(opp):'RIV';
-  shield(15,18,39,45,c.c,c.c2,teamCode(mine));shield(106,18,39,45,oc[0],oc[1],codeR);
+  emblem(mine,15,18,39,45,c.c,c.c2,teamCode(mine));emblem(opp,106,18,39,45,oc[0],oc[1],codeR);
   R(79,15,2,64,'#ffffffaa');pix('VS',80,39,'#ffd21f',2);
   pix(has('derbi')?'DERBI':has('duelo directo')?'DUELO DIRECTO':'PREVIA',80,6,'#ffd21f',1);
   if(wx&&['lluvia'].includes(wx.cielo))for(let i=0;i<80;i++)R((i*37+9)%160,(i*53+i*i*3)%70+4,1,5,'#bfe4ffa8');
@@ -10630,14 +10653,14 @@ function newsThumbnail(item,CTX){
   const l=S.last;
   if(l){R(38,4,84,22,'#070a10');R(40,6,80,18,'#111827');R(40,6,80,3,c.c);pix(teamCode(l.h),56,12,'#fff');pix(String(l.gh),75,10,'#ffd21f',2);pix(String(l.ga),95,10,'#ffd21f',2);R(84,15,4,2,'#fff')}
   else pix('RESULTADO',80,8,'#ffd21f');
-  shield(8,4,22,26,c.c,c.c2,teamCode(c.n));confetti(28,3,52);
+  emblem(mine,8,4,22,26,c.c,c.c2,teamCode(mine));confetti(28,3,52);
  }
  else if(type==='graph'||type==='graphUp'||type==='graphDown'||type==='graphFlat'){
   const flat=type==='graphFlat',up=type==='graphUp';
   R(0,0,160,90,'#0b1020');for(let y=0;y<90;y+=6)R(0,y,160,1,'#0f172a');
   R(10,9,140,72,'#0f1728');R(12,11,136,68,'#0c1322');
   for(let y=22;y<76;y+=10)R(16,y,128,1,'#ffffff12');for(let x=30;x<142;x+=16)R(x,15,1,58,'#ffffff0d');
-  shield(14,22,36,42,c.c,c.c2,teamCode(c.n));
+  emblem(mine,14,22,36,42,c.c,c.c2,teamCode(mine));
   const line=flat?'#ffd21f':up?'#62b878':'#ef4444',pts=[];for(let i=0;i<7;i++){const x=58+i*13,base=flat?48:up?66-i*6:34+i*5,jit=flat?(rnd()-.5)*2:(rnd()-.5)*7;pts.push([x,base+jit])}
   g.strokeStyle=line;g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
   for(const p of pts){R(p[0]-1,p[1]-1,3,3,'#0c1322');R(p[0],p[1],1,1,line)}
@@ -10661,19 +10684,26 @@ function newsThumbnail(item,CTX){
   R(38,18,84,56,'#e8e2d4');R(40,20,80,52,'#fffdf5');R(48,26,64,2,c.c);pix('CONTRATO',80,32,'#14100a');
   for(let y=42;y<58;y+=5)R(48,y,64,1,'#b8b2a2');
   g.strokeStyle='#1b2a5a';g.lineWidth=1;g.beginPath();g.moveTo(80,60);g.quadraticCurveTo(88,54,92,60);g.quadraticCurveTo(96,64,102,58);g.stroke();
-  shield(10,28,28,36,c.c,c.c2,teamCode(c.n));
+  emblem(mine,10,28,28,36,c.c,c.c2,teamCode(mine));
   R(132,4,4,22,'#ffd21f');R(126,2,18,10,'#ffd21f');R(128,12,14,2,'#b58d14');
   g.save();g.translate(112,40);g.rotate(.62);R(0,0,3,32,'#1b2232');R(0,0,3,5,'#ffd21f');R(0,28,3,7,'#d9a27c');g.restore();
   R(122,65,24,16,'#d9a27c');R(124,61,18,6,'#d9a27c');R(120,78,28,4,'#1b2232');
  }
  else if(type==='medical'){
-  sky(['#0b1322','#111d35','#1a2a47']);lights(true);
-  R(0,28,160,38,'#101827');crowdRows(32,64);R(0,64,160,26,'#2f7d45');R(0,64,160,1,'#62b878');
-  R(28,58,104,4,'#d9dfeb');R(32,54,96,4,'#f2f4f8');
-  R(43,48,12,10,'#d9a27c');R(40,46,18,4,'#1b1b22');R(55,52,30,10,c.c);R(58,54,8,8,c.c2);R(86,53,28,8,'#f4f4f4');R(112,54,7,5,'#111111');
-  R(120,50,11,27,'#f2f4f8');R(122,43,7,8,'#d9a27c');R(121,42,9,3,'#1b2232');
-  R(8,68,28,16,'#f2f4f8');R(12,64,20,4,'#d9dfeb');R(20,70,4,12,'#e42332');R(16,74,12,4,'#e42332');
-  pix('PARTE MEDICO',80,8,'#ffd21f');
+  R(0,0,160,90,'#11211c');for(let y=0;y<90;y+=6)R(0,y,160,1,'#172b25');
+  R(0,68,160,22,'#1d2b28');for(let x=0;x<160;x+=16)R(x,68,1,22,'#243532');
+  R(0,0,160,12,'#0a1411');pix('ENFERMERIA',80,4,'#ffd21f');
+  disc(80,27,15,'#e7edf6');disc(80,27,12,'#ffffff');R(76,17,8,20,'#e42332');R(68,23,24,8,'#e42332');
+  R(6,38,30,26,'#e9eef7');R(8,40,26,22,'#dfe6f0');R(15,45,4,12,'#e42332');R(11,49,12,4,'#e42332');
+  R(126,30,2,38,'#d9dfeb');R(122,28,10,2,'#d9dfeb');R(140,36,8,12,'#f2f4f8');R(142,38,4,7,'#62b878');R(144,48,1,20,'#d9dfeb');
+  R(130,14,24,18,'#07100d');R(132,16,20,14,'#0d1a15');g.strokeStyle='#62b878';g.lineWidth=1;g.beginPath();g.moveTo(134,24);g.lineTo(137,24);g.lineTo(139,20);g.lineTo(142,28);g.lineTo(145,22);g.lineTo(148,24);g.lineTo(152,24);g.stroke();
+  R(28,64,104,4,'#d9dfeb');R(32,58,96,6,'#f2f4f8');R(30,68,4,14,'#8f98ab');R(126,68,4,14,'#8f98ab');R(28,52,4,14,'#8f98ab');R(126,52,4,14,'#8f98ab');
+  R(36,54,26,8,'#ffffff');R(39,55,20,6,'#e9eef7');
+  R(44,52,14,11,'#d9a27c');R(42,50,18,4,'#1b1b22');R(46,56,3,1,'#1b1b22');R(52,56,3,1,'#1b1b22');R(48,60,4,1,'#8a5a3c');
+  R(58,55,20,10,c.c);R(60,57,10,6,c.c2);
+  R(76,56,52,12,'#f2f4f8');R(76,56,52,2,'#d9dfeb');R(99,60,8,4,'#e42332');R(97,62,12,2,'#e42332');
+  R(62,61,16,4,'#d9a27c');R(62,61,6,4,c.c);
+  R(136,52,14,28,'#f2f4f8');R(139,42,8,10,'#d9a27c');R(137,40,12,3,'#1b2232');R(141,57,2,16,'#0c0f17');R(141,64,6,2,'#0c0f17');
  }
  else if(type==='cards'){
   sky(['#0c1528','#15233d','#223653']);lights(true);
@@ -10692,9 +10722,11 @@ function newsThumbnail(item,CTX){
   pix('CAMPEON',80,6,'#ffd21f');pix('SUPERCOPPA',80,78,'#fff');confetti(48,2,64);
  }
  else{
-  R(0,0,160,90,'#0b1020');shield(64,22,32,40,c.c,c.c2,teamCode(c.n));
+  R(0,0,160,90,'#0b1020');emblem(mine,64,22,32,40,c.c,c.c2,teamCode(mine));
  }
- return `<img alt="" src="${cv.toDataURL()}">`;
+ const bg=`<img class="ntBg" alt="" src="${cv.toDataURL()}">`;
+ const over=logos.map(o=>`<img class="ntLogo" alt="" src="${o.url}" style="left:${(o.x/160*100).toFixed(2)}%;top:${(o.y/90*100).toFixed(2)}%;width:${(o.w/160*100).toFixed(2)}%;height:${(o.h/90*100).toFixed(2)}%">`).join('');
+ return `<div class="ntArt">${bg}${over}</div>`;
 }
 function newsCtx(){
  const c=D.CL[S.club],mine=CLUB[S.club],nx=fix(),tb=table();
@@ -10799,6 +10831,16 @@ function news(){
  if((S.round||0)>=2)add('table','table',`Balance goleador: ${gfTot} a favor y ${gaTot} en contra`,`El equipo ha marcado ${gfTot} goles y ha encajado ${gaTot} en ${S.round||0} jornadas.`);
  if(l&&lastRecent){
   const oppTxt=tn(lastOpp),scoreTxt=lastScore;
+  let firstGoalNow=false;
+  if(l.debut){
+   if(l.g>0)add('player','player',`¡${P} debuta y marca con el ${club}!`,`${l.g>1?`Primer partido oficial y ${l.g} goles con el ${club}. Un estreno soñado.`:`Primer partido oficial y primer gol con el ${club}. Un estreno soñado.`}`,true);
+   else add('player','player',`Debut de ${P} con el ${club}`,`${P} disputó su primer partido oficial con el ${club}. El míster valoró su estreno.`,true);
+   firstGoalNow=l.g>0;
+  }
+  else if(l.firstGoal){
+   add('player','player',l.g>1?`¡${P} estrena su cuenta goleadora con el ${club}!`:`¡Primer gol de ${P} con el ${club}!`,l.g>1?`Sus primeros ${l.g} goles con el ${club} llegaron ante ${oppTxt}.`:`Su primer gol con el ${club} llegó ante ${oppTxt}.`,true);
+   firstGoalNow=true;
+  }
   if(diff>=3)add('result','score',`¡Vendaval del ${club}! Goleada (${scoreTxt}) ante ${oppTxt}`,`El equipo firmó una actuación completa y resolvió el partido con autoridad.`,true);
   if(diff<=-3)add('result','score',`Duro varapalo para el ${club} tras caer ${scoreTxt}`,`La derrota deja malas sensaciones. El míster pide una reacción inmediata.`,true);
   if(l.res==='Victoria'&&maxDef>=2)add('result','score',`Remontada épica del ${club} en los minutos finales`,`El equipo llegó a ir por detrás en el marcador y acabó dando la vuelta al partido.`,true);
@@ -10814,7 +10856,7 @@ function news(){
   }
   if(l.g>=3)add('player','player',`¡Hat-trick histórico de ${P} en ${lastStadium}!`,`Tres goles para firmar una noche inolvidable. ${P} ya está en los libros del club.`,true);
   else if(l.g===2)add('player','player',`${P} lidera el triunfo con un doblete`,`Dos goles para resolver el partido. El equipo se apoyó en su pegada.`,true);
-  else if(l.g===1)add('player','player',`${P} vuelve a ver puerta`,`Su gol ante ${oppTxt} ayudó al equipo. El míster valora su capacidad de llegada.`,true);
+  else if(l.g===1&&!firstGoalNow)add('player','player',`${P} vuelve a ver puerta`,`Su gol ante ${oppTxt} ayudó al equipo. El míster valora su capacidad de llegada.`,true);
   if(l.as>=2)add('player','player',`Visión de juego: ${P} reparte ${l.as} asistencias clave`,`Su precisión fue decisiva para desequilibrar el partido.`,true);
   else if(l.as===1)add('player','player',`${P} firma la asistencia del partido`,`La última línea rival no pudo frenar el pase de ${P}.`,true);
   if(l.rt<5.8)add('player','player',`Toque de atención para ${P} tras su discreto partido`,`Su actuación ante ${oppTxt} estuvo por debajo de lo esperado. El míster confía en una respuesta.`,true);
@@ -10932,9 +10974,10 @@ function openNewsPage(item){
  <div class="mpb"><div class="mpleft"><article class="mpsc nwsMain" id="nwsMain">${art(list[0])}</article></div>
  <div class="mpright"><div class="mpsc nwsSide"><h3>Más titulares</h3><div class="nwsFilters">${NEWS_FILTERS.filter(([k])=>k==='all'||groups.has(k)).map(([k,n])=>`<button type="button" data-newsfilter="${k}"${k==='all'?' class="on"':''}>${n}</button>`).join('')}</div><div class="nwsList">${list.map((x,i)=>`<button class="nwsItem${i?'':' sel'}" data-news="${i}" data-group="${grp(x)}"><em>${NEWS_GROUP_LABEL[grp(x)]||'Actualidad'}</em><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div></div></div></div>`;
  openCard_(h,c,'mprev nws','Noticias','Actualidad · '+tn(c.n));
- $('nwsx').onclick=closeLayer;
+ $('nwsx').onclick=()=>{window.__newsRefresh=null;closeLayer()};
  const body=$('cardpageBody'),items=()=>[...body.querySelectorAll('[data-news]')];
  const select=b=>{items().forEach(o=>o.classList.toggle('sel',o===b));body.querySelector('#nwsMain').innerHTML=art(list[+b.dataset.news])};
+ window.__newsRefresh=()=>{const cur=body.querySelector('.nwsItem.sel');if(cur)select(cur)};
  items().forEach(b=>b.onclick=()=>select(b));
  q('#cardpageBody [data-newsfilter]').forEach(btn=>btn.onclick=()=>{
   const f=btn.dataset.newsfilter;
@@ -11784,7 +11827,9 @@ if(M.friendly){if(M.sp)lgSpRecord(mine(),their());$('mp').className='';$('mp').i
 let ban=false;if(M.out){S.susp=(S.susp||0)+1;S.suspWhy='tarjeta roja';ban=true}else{const y0=S.ycards||0,y1=y0+(M.yc||0);S.ycards=y1;if([5,10,14].some(t=>y0<t&&y1>=t)){S.susp=(S.susp||0)+1;S.suspWhy='acumulación de amarillas ('+y1+')';ban=true}}
 const jug=!MOTOR.benched(),dm=!jug?0:M.bench?Math.round((rt-6)*6):Math.round((rt-6.3)*5),da=Math.round((rt-6)*4+(res=='Victoria'?6:res=='Derrota'?-4:0)),df=Math.max(0,Math.round((rt-5.5)*250+M.g*600+M.as*300)),cl=v=>Math.max(0,Math.min(100,v)),sg=v=>(v>0?'+':'')+v;
 let meMin=0;try{const rm0=MOTOR.report().me;meMin=Math.round(rm0&&rm0.min||0)}catch(e){}const statRep=MOTOR.report();
-if(jug){S.rtS=(S.rtS||0)+rt;S.rtN=(S.rtN||0)+1;S.rtL=(S.rtL||[]).concat([rt]).slice(-3);S.st=S.st||{pj:0,st:0,min:0,g:0,a:0,yc:0};S.st.pj++;if(!M.bench)S.st.st++;S.st.min+=meMin;S.st.g+=M.g||0;S.st.a+=M.as||0;S.st.yc+=M.yc||0}const era=S.tit;S.mister=cl(S.mister+dm);S.tit=S.mister>=70||!!S.tit&&S.mister>=65;S.aficion=cl(S.aficion+da);S.fans+=df;const r=S.round||0,prevDay=S.day;delete S.match;S.day=mday(fix());if(S.day>prevDay)fisDays(S.day-prevDay);const newInj=jug?fisAfterMatch(meMin,{win:res==='Victoria'}):null;if(jug)S.dry=(M.g||0)>0?0:(S.dry||0)+1;S.last={res,rt,h:M.h,a:M.a,gh:M.gh,ga:M.ga,day:S.day,out:M.out,g:M.g||0,as:M.as||0,yc:M.yc||0,bench:!jug||!!M.bench,min:meMin,ht:S.htScore||null,maxDef:S.matchDeficit||0,ovr:grlOf(finalAtt()),inj:!!newInj};S.res=[...(S.res||[]),simRound(r,[M.h,M.a,M.gh,M.ga])];try{statsSyncLeague({r,h:M.h,a:M.a,gh:M.gh,ga:M.ga,report:statRep})}catch(e){console.error(e)}S.round=r+1;save();
+let clubDebut=false,clubFirstGoal=false;
+if(jug){const prevPj=S.st?S.st.pj:0,prevG=S.st?S.st.g:0;let priorPj=0,priorG=0;for(const e of (S.hist||[])){if(e.club!==CLUB[S.club])continue;const st=e.st||{};priorPj+=(e.pj!=null?e.pj:st.pj)||0;priorG+=(e.g!=null?e.g:st.g)||0}clubDebut=prevPj===0&&priorPj===0;clubFirstGoal=(M.g||0)>0&&prevG===0&&priorG===0}
+if(jug){S.rtS=(S.rtS||0)+rt;S.rtN=(S.rtN||0)+1;S.rtL=(S.rtL||[]).concat([rt]).slice(-3);S.st=S.st||{pj:0,st:0,min:0,g:0,a:0,yc:0};S.st.pj++;if(!M.bench)S.st.st++;S.st.min+=meMin;S.st.g+=M.g||0;S.st.a+=M.as||0;S.st.yc+=M.yc||0}const era=S.tit;S.mister=cl(S.mister+dm);S.tit=S.mister>=70||!!S.tit&&S.mister>=65;S.aficion=cl(S.aficion+da);S.fans+=df;const r=S.round||0,prevDay=S.day;delete S.match;S.day=mday(fix());if(S.day>prevDay)fisDays(S.day-prevDay);const newInj=jug?fisAfterMatch(meMin,{win:res==='Victoria'}):null;if(jug)S.dry=(M.g||0)>0?0:(S.dry||0)+1;S.last={res,rt,h:M.h,a:M.a,gh:M.gh,ga:M.ga,day:S.day,out:M.out,debut:clubDebut,firstGoal:clubFirstGoal,g:M.g||0,as:M.as||0,yc:M.yc||0,bench:!jug||!!M.bench,min:meMin,ht:S.htScore||null,maxDef:S.matchDeficit||0,ovr:grlOf(finalAtt()),inj:!!newInj};S.res=[...(S.res||[]),simRound(r,[M.h,M.a,M.gh,M.ga])];try{statsSyncLeague({r,h:M.h,a:M.a,gh:M.gh,ga:M.ga,report:statRep})}catch(e){console.error(e)}S.round=r+1;save();
 const xpH=M.drill?'':gainXp(jug),injMsg=newInj?`<p class="mut">Parte médico: <b>${esc(newInj.n)}</b>. ${newInj.days} días de baja.</p>`:'';const extra=xpH+(jug?'':'<p class="mut">No has llegado a entrar.</p>')+(S.tit&&!era?'<p><b>Te has ganado el puesto de titular.</b></p>':era&&!S.tit?'<p class="mut">Pierdes el puesto de titular.</p>':'')+(M.out?'<p class="mut">Expulsado.</p>':'')+(ban?`<p class="mut">Te pierdes ${S.susp>1?S.susp+' partidos':'el próximo partido'} por sanción.</p>`:'')+injMsg;
 $('mp').className='';$('mp').innerHTML='';postMatch({res,rt,dm,da,df,extra,jor:r+1,sg,jug});}
 
