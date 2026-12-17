@@ -313,8 +313,8 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 
 #home #nxm h3{display:flex;justify-content:space-between;gap:6px;letter-spacing:.5px;white-space:nowrap}#nxm h3 i{font-style:italic;color:#ffd21f}#home #v0main #nxm h3{padding-right:22px}
 .vs{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;min-height:0}
-.vt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 4px;min-width:0;text-align:center}.vt.me strong{box-shadow:0 3px 0 var(--ac)}
-.vt strong{font-size:12px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.15;max-width:100%}.vt small{font-size:10px;color:#969aa6}
+.vt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 4px;min-width:0;text-align:center}
+.vt strong{font-size:12px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.15;max-width:100%}.vt small{font-size:10px;color:#969aa6;position:relative;top:-2px}
 .vc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 2px}.vc small{font-size:10px;color:#c9cad1;white-space:nowrap}.vst{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;font-size:11px;color:#c9cad1;border-bottom:1px solid #ffffff14;flex:none;min-width:0}.vst svg{flex:none;color:#ffd21f}.vst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.vc b{font-size:27px;font-weight:900;font-style:italic;line-height:1}
 .vc em{background:#ffd21f;color:#14100a;font-size:10px;font-weight:900;text-transform:uppercase;padding:3px 12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 
@@ -1507,7 +1507,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .nwsMain{display:flex;flex-direction:column;gap:8px}
 .nwsPic{width:100%;aspect-ratio:16/9;overflow:hidden;background:#0c0f17;border:1px solid #282f42}
 .nwsPic img{width:100%;height:100%;display:block;image-rendering:pixelated}
-.ntArt{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;flex:1 1 auto}.ntArt .ntBg{position:absolute;left:0;top:0;width:100%;height:100%}.ntArt img.ntLogo{position:absolute!important;right:auto!important;bottom:auto!important;object-fit:contain!important;object-position:center!important;image-rendering:auto!important;pointer-events:none;filter:drop-shadow(0 1px 1px #000a)}
+.ntArt{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;flex:1 1 auto}.ntArt .ntBleed{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:auto!important;background:#0c0f17!important;filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.15);pointer-events:none}.ntScene{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:16/9;overflow:hidden}.ntScene .ntBg{position:absolute;left:0;top:0;width:100%;height:100%}.ntScene img.ntLogo{position:absolute!important;right:auto!important;bottom:auto!important;object-fit:contain!important;object-position:center!important;image-rendering:auto!important;pointer-events:none;filter:drop-shadow(0 1px 1px #000a);background:transparent!important}
 .nwsMain h2{margin:0;font:900 italic 17px system-ui;letter-spacing:.4px;text-transform:uppercase}
 .nwsMain p{margin:0;font-size:11.5px;line-height:1.45;color:#cfd4e2}
 .nwsCat{align-self:flex-start;font:800 8px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#ffd21f;background:#1b2232;padding:3px 7px;border-left:3px solid var(--ac)}
@@ -10924,12 +10924,12 @@ function newsLogoGet(id){
  return e;
 }
 function newsLogoFor(name){const id=(LGREG[name]||{}).id||0,e=id?newsLogoGet(id):null;return e&&e.ok?e.img:null;}
-function scheduleNewsLogoRefresh(){clearTimeout(NEWS_LOGO_T);NEWS_LOGO_T=setTimeout(()=>{try{if(typeof CURNEWS!=='undefined'&&CURNEWS&&document.getElementById('art'))document.getElementById('art').innerHTML=newsThumbnail(CURNEWS);if(window.__newsRefresh)window.__newsRefresh()}catch(e){}},90);}
+function scheduleNewsLogoRefresh(){clearTimeout(NEWS_LOGO_T);NEWS_LOGO_T=setTimeout(()=>{try{if(typeof CURNEWS!=='undefined'&&CURNEWS&&document.getElementById('art'))document.getElementById('art').innerHTML=newsThumbnail(CURNEWS,null,true);if(window.__newsRefresh)window.__newsRefresh()}catch(e){}},90);}
 function preloadNewsLogos(){for(const n in LGREG){const id=(LGREG[n]||{}).id;if(id)newsLogoGet(id)}}
 setTimeout(preloadNewsLogos,0);
 /* Ilustración dinámica de cada noticia: el tema del titular elige la escena. */
 const NVAR={};
-function newsThumbnail(item,CTX){
+function newsThumbnail(item,CTX,bleed){
  const A=Array.isArray(item)?item:[item.art,item.title,item.text,item.cat];
  const art=A[0],title=A[1]||'',text=A[2]||'',cat=A[3]||'club';
  const c=D.CL[S.club],mine=CLUB[S.club],NC=CTX||newsCtx();
@@ -11355,9 +11355,10 @@ function newsThumbnail(item,CTX){
  else{
   R(0,0,160,90,'#0b1020');emblem(mine,64,22,32,40,c.c,c.c2,teamCode(mine));
  }
- const bg=`<img class="ntBg" alt="" src="${cv.toDataURL()}">`;
+ const src=cv.toDataURL();
+ const bg=`<img class="ntBg" alt="" src="${src}">`;
  const over=logos.map(o=>`<img class="ntLogo" alt="" src="${o.url}" style="left:${(o.x/160*100).toFixed(2)}%;top:${(o.y/90*100).toFixed(2)}%;width:${(o.w/160*100).toFixed(2)}%;height:${(o.h/90*100).toFixed(2)}%">`).join('');
- return `<div class="ntArt">${bg}${over}</div>`;
+ return `<div class="ntArt">${bleed?`<img class="ntBleed" alt="" aria-hidden="true" src="${src}">`:''}<div class="ntScene">${bg}${over}</div></div>`;
 }
 function newsCtx(){
  const c=D.CL[S.club],mine=CLUB[S.club],nx=fix(),tb=table();
@@ -11615,7 +11616,7 @@ if(!special){
   else{const r=reactionNews(l);n=r[S.news%r.length];}
  }else{const all=news();n=all[S.news%all.length]||all[0];}
 }
-CURNEWS=n;$('art').innerHTML=newsThumbnail(n);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');paintFanCard();$('day').textContent=dayTxt(S.day);
+CURNEWS=n;$('art').innerHTML=newsThumbnail(n,null,true);$('nt').textContent=n[1];$('np').textContent=n[2];$('fans').textContent=S.fans.toLocaleString('de-DE');paintFanCard();$('day').textContent=dayTxt(S.day);
 const cont=S.match&&S.match.r==(S.round||0);
 $('adv').textContent=!nx?'Final de temporada':S.day>=mday(nx)?(fi?'Cumplir lesión':S.susp>0?'Cumplir sanción':cont?'Continuar partido':benchMin()<0?'Simular partido':'Jugar partido'):'Avanzar';
 $('pinfo').innerHTML=`<div class="pvchips"><span class="pos">${myPos()}</span><span>${flagImg(myNat())} ${FL[myNat()][1]}</span><span class="num">#${myNum()}</span></div>`;$('jn').textContent=`Jornada ${Math.min(38,1+(S.round||0))}`;
