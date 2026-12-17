@@ -10557,6 +10557,7 @@ function newsThumbnail(item,CTX){
  else if(cat==='market')type=has('renovar','renovacion','contrato','fichaje','acuerdo','oferta','cedido')?'contract':'scout';
  else if(cat==='injury')type=has('sin ti','fuera de la convocatoria')?'cards':'medical';
  else if(cat==='preview')type='preview';
+ else if(has('eliminacion','eliminado','torneo del ko','queda fuera de la copa'))type='eliminated';
  else if(cat==='result'&&has('partido detenido'))type='preview';
  else if(cat==='result')type=(has('empate')?'graphFlat':hasTX('derrota','duro golpe','varapalo','alarmas','sin ganar','derrotas seguidas','playout','descenso','tension','cae a','tropiezo','eliminacion','sin premio')?'graphDown':has('porteria a cero','cerrojo')?'graphUp':'goalNet');
  else if(cat==='table'||cat==='club'){
@@ -10641,6 +10642,23 @@ function newsThumbnail(item,CTX){
   if(wx&&['lluvia'].includes(wx.cielo))for(let i=0;i<80;i++)R((i*37+9)%160,(i*53+i*i*3)%70+4,1,5,'#bfe4ffa8');
   if(wx&&wx.cielo==='nieve')for(let i=0;i<60;i++)R((i*41+7)%160,(i*29+i*i*5)%74+4,2,2,'#ffffffcc');
   if(wx&&wx.cielo==='niebla')for(let y=28;y<78;y+=9)R(0,y,160,3,'#ffffff30');
+ }
+ else if(type==='eliminated'){
+  sky(['#0b1322','#111d35','#1a2a47']);
+  R(0,30,160,40,'#101827');crowdRows(34,66,['#4a5366','#2b3445','#7a5a4a','#8a8f9c'],false);R(0,30,160,40,'#00000066');
+  pitch(66);R(0,66,160,24,'#00000030');
+  for(let i=0;i<80;i++)R((i*37+5)%160,(i*53+i*i*3)%64+4,1,4,'#bfe4ff80');
+  const el=cupUserOutMatch();
+  R(26,2,108,34,'#070a10');R(28,4,104,30,'#111827');R(28,4,104,3,'#e42332');
+  pix('ELIMINADO',80,8,'#ff6b6b');
+  if(el){
+   const oc=kitOfN(el.opp);
+   emblem(mine,34,12,22,22,c.c,c.c2,teamCode(mine));emblem(el.opp,104,12,22,22,oc[0],oc[1],teamCode(el.opp));
+   pix(String(el.gf),72,15,'#ffd21f',2);pix(String(el.ga),88,15,'#ffd21f',2);R(81,19,4,2,'#fff');
+  }else emblem(mine,69,14,22,22,c.c,c.c2,teamCode(mine));
+  const pool=(team(mine).players||[]).filter(p=>p&&p.look&&p.n!==pname()&&!/^POR/.test(p.pos||''));
+  if(pool[0])drawMate(pool[0],104,89,.8,{a:[0,0]});
+  drawPlayerFull({a:[0,0]},68,90,.85);
  }
  else if(type==='goalNet'){
   sky(['#0c1528','#15233d','#223653']);lights(true);
@@ -10741,6 +10759,18 @@ function newsCtx(){
  }
  const form=results.slice(-5),w=form.filter(x=>x==='V').length,d=form.filter(x=>x==='E').length,loss=form.filter(x=>x==='D').length;
  return {c,mine,nx,tb,mi,row,pos,nextOpp,homeNext,amb,form,w,d,loss,gfTot,gaTot,results};
+}
+function cupUserOutMatch(){
+ const me=CLUB[S.club],c=S&&S.coppa;if(!c||!c.rounds)return null;
+ for(const k of ['pre','r1','r2','r16','qf','sf','final']){
+  const arr=c.rounds[k]||[];
+  if(k==='sf'){
+   for(const t of arr){if(t.a!==me&&t.b!==me)continue;if(t.win===me)continue;const meA=t.a===me;return{opp:meA?t.b:t.a,gf:t.agg[meA?0:1],ga:t.agg[meA?1:0],home:false,et:!!t.et,ph:t.ph,pa:t.pa,round:k,agg:true}}
+  }else{
+   for(const m of arr){if(m.h!==me&&m.a!==me)continue;if(m.win===me)continue;return{opp:m.h===me?m.a:m.h,gf:m.h===me?m.gh:m.ga,ga:m.h===me?m.ga:m.gh,home:m.h===me,et:!!m.et,ph:m.ph,pa:m.pa,round:k,agg:false}}
+  }
+ }
+ return null;
 }
 const NEWS_TOP_CLUBS=['Real Madrid','Barcelona','Bayern Múnich','Manchester City','Liverpool','París Saint-Germain','Inter','Milan','Juventus'];
 function newsTopClub(){const pool=NEWS_TOP_CLUBS.filter(n=>n!==CLUB[S.club]);return pool[((S.day||0)+(S.season||0)*7+((S.round||0)*3))%pool.length]}
@@ -10901,7 +10931,11 @@ function news(){
  else add('crowd','crowd',`Ambiente en ${c.city}`,`La afición mantiene la ilusión. El club sigue sumando apoyos: ${fans} socios.`);
  add('crowd','crowd',`La masa social sigue creciendo: el ${club} ya suma ${fans} socios`,`La campaña de abonados sigue creciendo. La entidad quiere que el estadio sea un fortín.`);
  if(S.aficion>=60&&nx)add('preview','crowd',`La afición prepara un recibimiento especial al autobús del equipo`,`La grada quiere recibir al equipo antes del partido ante ${tn(nextOpp)}.`);
- if(S.coppa){if(S.coppa.userOut)add('result','score',`Eliminación dolorosa del ${club} en el torneo del KO`,`La Copa se escapó y deja un sabor amargo en el vestuario.`);else if((S.round||0)>0)add('result','score',`¡A la siguiente ronda! El ${club} avanza en la Copa`,`El equipo sigue vivo en la Coppa Italia y ya piensa en la siguiente eliminatoria.`)}
+ if(S.coppa){
+  const cu=cupUserOutMatch(),cd=cu&&(COPPA_ROUNDS.find(r=>r.k===cu.round)||{}).date;
+  if(cu&&(cd==null||S.day>=cd))add('result','score',`Eliminación dolorosa del ${club} en el torneo del KO`,`La Copa se escapó y deja un sabor amargo en el vestuario.`);
+  else if(!S.coppa.userOut&&(S.round||0)>0)add('result','score',`¡A la siguiente ronda! El ${club} avanza en la Copa`,`El equipo sigue vivo en la Coppa Italia y ya piensa en la siguiente eliminatoria.`);
+ }
  let euN=0;try{const eu=S.stats&&S.stats.comps&&S.stats.comps.eu;euN=(eu&&eu.teamMatches&&eu.teamMatches[mine]||[]).length}catch(e){}
  if(euN)add('result','stadium',`Noche europea para el ${club}`,`El equipo ya ha disputado ${euN} partido${euN===1?'':'s'} en Europa esta temporada.`);
  if(S.supercoppa&&(S.day||0)<S.supercoppa.date)add('preview','super',`Cuenta atrás para la Supercoppa`,`El campeón de Serie A y el campeón de Coppa Italia se verán las caras en Riad el 22 de diciembre.`);
