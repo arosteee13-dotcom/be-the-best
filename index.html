@@ -1571,11 +1571,15 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.pospk .pkg button{padding:3px 10px}
 #ovbox.pospk .pkg button b{font-size:14px;line-height:1.05}
 #ovbox.pospk .pkg button span{font-size:9px;line-height:1.1}
-#v2 .teamstad{flex-direction:column;align-items:center;gap:8px}
-#v2 .teamstadview{flex:none;width:62%;max-width:460px}
-#v2 .teamstadside{flex-direction:row;align-items:center;width:100%;gap:12px}
-#v2 .teamstadside .teamstadname{flex:0 0 38%}
-#v2 .teamstadgrid{flex:1;min-width:0}
+#v2 .stadiumci{min-height:100%;display:flex;flex-direction:column}
+#v2 .stadiumci .ci-b{flex:1;display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px 14px}
+#v2 .stadiumci .ci-b>em{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+#v2 .stadiumci .teamstad{display:contents}
+#v2 .stadiumci .teamstadinfo{grid-column:1;grid-row:2;min-height:0;display:flex;flex-direction:column}
+#v2 .stadiumci .teamstadgrid{grid-template-columns:1fr;flex:1;min-height:0;align-content:start}
+#v2 .stadiumci .teamstadname{grid-column:2;grid-row:1;text-align:center;min-width:0;margin:0;padding:0;border:0;background:none;font:italic 900 18px system-ui;letter-spacing:.5px;text-transform:uppercase;line-height:1.05;color:#fff}
+#v2 .stadiumci .teamstadview{grid-column:2;grid-row:2;width:100%;height:100%;max-width:none;aspect-ratio:auto;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;border:0}
+#v2 .stadiumci .teamstadimg{position:static;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
 </style>
 </head><body><div id="st">
 <div class="sc" id="menu"><canvas id="cv_cover" width="390" height="187"></canvas><div class="mname"><span class="sh" id="mcrest"></span><div><b id="mwho"></b><small id="mwhod"></small></div></div><div class="mside"><h1>Build your<em>legacy</em></h1><button class="mi" id="mnew"><b id="mnewt">Nueva partida</b><span id="mnewd">Tres ofertas y una carrera por delante</span></button><button class="mi" id="mload"><b>Continuar</b><span id="mloadi"></span></button><button class="mi" id="mtrain"><b>Ciudad deportiva</b><span id="mtraind">Amistosos, penaltis y faltas</span></button><button class="mi" id="medit"><b>Editor</b><span>Plantillas y equipos</span></button></div></div>
@@ -9487,10 +9491,10 @@ function teamStadium(c){
  const tname=CLUB[D.CL.indexOf(c)]||c.n,sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0)),sid=STAD_IDS[tname]||'';
  const key=tname+'|'+sid+'|'+sd.name+'|'+c.c+'|'+c.c2;let url=stadArtCache[key];
  if(!url){const rv=D.CL.find(x=>x!==c)||c,C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};url=stadArtCache[key]=MOTOR.stadiumArt(C)}
- return `<div class="teamstad"><div class="teamstadview"><img class="teamstadimg" alt="" src="${url}"></div><div class="teamstadside"><h3 class="teamstadname">${sd.name||c.stad}</h3><div class="teamstadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div></div>`}
+ return `<div class="teamstad"><div class="teamstadinfo"><div class="teamstadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div><h3 class="teamstadname">${sd.name||c.stad}</h3><div class="teamstadview"><img class="teamstadimg" alt="" src="${url}"></div></div>`}
 function stadiumInfo(c){
  if(c.s!='ENT')return '';
- return `<div class="ci"><div class="ci-b"><em>Estadio</em>${teamStadium(c)}</div></div>`}
+ return `<div class="ci stadiumci"><div class="ci-b"><em>Estadio</em>${teamStadium(c)}</div></div>`}
 const shirt=(body,trim,stripes,long)=>{const p=long?'M18 4L6 12L0 52L9 54L15 26V62H45V26L51 54L60 52L54 12L42 4Q30 11 18 4Z':'M18 4L4 11L0 25L11 29L15 22V62H45V22L49 29L60 25L56 11L42 4Q30 11 18 4Z';
 return `<svg viewBox="0 0 60 66" width="58" height="64"><clipPath id="k${body.slice(1)}"><path d="${p}"/></clipPath><path d="${p}" fill="${body}"/>${stripes?`<g clip-path="url(#k${body.slice(1)})" fill="${stripes}">${[5,17,29,41,53].map(x=>`<rect x="${x}" width="6" height="66"/>`).join('')}</g>`:''}<path d="M18 4Q30 11 42 4" fill="none" stroke="${trim}" stroke-width="2.5"/><text x="30" y="33" text-anchor="middle" font-size="7.5" font-weight="900" fill="${trim}" stroke="${body}" stroke-width="2.5" paint-order="stroke">Duferco</text><text x="30" y="40" text-anchor="middle" font-size="5.5" font-weight="900" fill="${trim}" stroke="${body}" stroke-width="2" paint-order="stroke">Energia</text></svg>`};
 const clubInfo=(c,part)=>{if(c.s!='ENT')return '';const pl=team('V. Entella').players,best=pl.slice().sort((a,b)=>b.ovr-a.ovr)[0],kid=pl.filter(p=>p.age<=21).sort((a,b)=>b.pot-a.pot)[0]||best;
