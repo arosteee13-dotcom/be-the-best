@@ -87,7 +87,7 @@ table.stbl.stfix{table-layout:fixed;width:100%}table.stbl.stfix th:nth-child(1){
 .two{grid-template-columns:1fr 1fr;gap:8px;padding-top:8px}.two>.box{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-around;min-height:0;gap:4px}
 .br{display:flex;align-items:center;gap:8px;font-size:12px}.br span{width:62px;color:#969aa6}.br u{flex:1;height:7px;background:#2a2c33;border-radius:4px;overflow:hidden}.br u i{display:block;height:100%;background:var(--ac);filter:brightness(1.3)}.br b{width:24px;text-align:right}
 #v2{padding-top:18px}#v2 .box{padding:0 12px 10px}
-#toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:#000f;border:1px solid #555;border-radius:20px;padding:8px 16px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:8}#toast.on{opacity:1}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-bottom:8px}
+#toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:#000f;border:1px solid #555;border-radius:20px;padding:8px 16px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:999}#toast.on{opacity:1}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-bottom:8px}
 .pc{display:flex;gap:8px;align-items:center;padding:7px;border:1px solid #ffffff1c;border-radius:6px;font-size:11px;text-align:left}.pc.me{background:#ffffff1c;border-color:var(--ac)}
 .opts button.th{padding:2px;line-height:0}.opts button.th canvas{width:42px;height:48px;image-rendering:pixelated}
 .av{position:relative;width:40px;height:40px;border-radius:6px;overflow:hidden;flex:none}.av svg{display:block}.av i{position:absolute;right:2px;bottom:1px;font:800 10px/1 sans-serif;color:#fff}
@@ -9803,7 +9803,7 @@ let NM='Nico Ferrara',POSN='MCO',NAC='es';
 const myPos=()=>(S&&S.pos)||'MCO',myNat=()=>(S&&S.nat)||'es',myNum=()=>(S&&S.num)||19,MYVAL='750K€';
 const POSPICK=['DFC','LD','LI','MCD','MC','MCO','MD','MI','ED','EI','DC'],SLOT={LI:1,DFC:2,LD:4,MI:5,EI:5,MCD:6,MC:6,MD:8,ED:8,DC:9,MCO:10};
 const KEY='carrera_serieb_v1';let S=null;try{S=JSON.parse((localStorage.getItem(KEY)||'null').replace(/"Verona"/g,'"Hellas Verona"'))}catch(e){}
-const save=()=>{try{if(S&&!S.fis)S.fis={load:0,inj:null};localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{if(S&&!S.fis)S.fis={load:0,inj:null};localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('No se ha podido guardar la partida');return false}};
 const IDS=[2715,2706,2770,2707,2730,2745,2760,2737,2759,2711,2742,2701,2761,2731,5324,2796,2741,43680,2722,2705];
 const TEAM_FULL={'Inter':'Inter de Milán','Milan':'AC Milan','Juventus':'Juventus FC','Napoli':'SSC Napoli','Roma':'AS Roma','Lazio':'SS Lazio','Atalanta':'Atalanta BC','Fiorentina':'ACF Fiorentina','Bologna':'Bologna FC','Torino':'Torino FC','Udinese':'Udinese Calcio','Genoa':'Genoa CFC','Cagliari':'Cagliari Calcio','Como':'Como 1907','Parma':'Parma Calcio','Lecce':'US Lecce','Sassuolo':'US Sassuolo','Monza':'AC Monza','Venezia':'Venezia FC','Frosinone':'Frosinone Calcio','Palermo':'Palermo FC','Modena':'Modena FC','Mantova':'Mantova 1911','Hellas Verona':'Hellas Verona','Pisa':'Pisa SC','Cremonese':'US Cremonese','Catanzaro':'US Catanzaro','Cesena':'Cesena FC','Sampdoria':'UC Sampdoria','Juve Stabia':'SS Juve Stabia','Benevento':'Benevento Calcio','Padova':'Calcio Padova','Carrarese':'Carrarese Calcio','Ascoli':'Ascoli Calcio','Südtirol':'FC Südtirol','Avellino':'US Avellino','Arezzo':'SS Arezzo','V. Entella':'Virtus Entella','Vicenza':'L.R. Vicenza','Empoli':'Empoli FC','Catania':'Catania FC','Potenza':'Potenza Calcio','Ravenna':'Ravenna FC','Union Brescia':'Union Brescia'};
 const fname=n=>TEAM_FULL[n]||n;
@@ -11899,7 +11899,7 @@ function paintSettings(){
  $('saveState').textContent='Guardado automático activo.';
 }
 function setSound(muted){try{localStorage.setItem('ciudadfc_sound',muted?'0':'1')}catch(e){};if(window.MOTOR&&MOTOR.mute)MOTOR.mute(!!muted);paintAjustesCard();paintSettings()}
-function manualSave(){const ts=Date.now();try{localStorage.setItem(SAVE_TS_KEY,String(ts))}catch(e){}save();paintSettings();saveStateMsg('Partida guardada correctamente.')}
+function manualSave(){const ts=Date.now();try{localStorage.setItem(SAVE_TS_KEY,String(ts))}catch(e){}const ok=save();paintSettings();saveStateMsg(ok?'Partida guardada correctamente.':'No se ha podido guardar la partida.')}
 function exportCareer(){
  if(!S)return;
  const slug=String(pname()).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'partida';
@@ -11912,7 +11912,7 @@ function askImportCareer(data){
  <div class="mpb"><div class="mpleft"><div class="mpsc"><h3>Se sustituirá tu carrera actual</h3><p style="margin:0;font-size:11px;line-height:1.45;color:#cfd4e2">Archivo: <b>${esc(data.name)}</b> · ${esc(tn(d.n))} · temporada ${esc(2026+((data.season||0)))}/${String(2027+((data.season||0))).slice(2)}.</p><p style="margin:6px 0 0;font-size:10px;color:#969aa6">Si quieres conservar tu partida actual, cancela y expórtala antes. La importación sustituirá por completo la carrera guardada.</p></div></div></div>
  <div class="mpfoot"><button id="impNo">Cancelar</button><button class="btn" id="impYes">Importar</button></div>`,c,'mprev mav');
  $('impX').onclick=$('impNo').onclick=()=>{$('ov').classList.remove('on');pendingImport=null};
- $('impYes').onclick=()=>{const obj=pendingImport;pendingImport=null;if(!obj)return;$('ov').classList.remove('on');try{localStorage.setItem(KEY,JSON.stringify(obj))}catch(e){}S=obj;load();paintAjustesCard()};
+ $('impYes').onclick=()=>{const obj=pendingImport;pendingImport=null;if(!obj)return;$('ov').classList.remove('on');const old=JSON.stringify(S);try{S=obj;load()}catch(e){console.error(e);S=JSON.parse(old);save();load();toast('Ese archivo no es una partida válida');return}save();paintAjustesCard()};
 }
 function openSettingsScreen(){paintAjustesCard();paintSettings();screen('settings')}
 
