@@ -7458,9 +7458,12 @@ function userPass(pw){
 }
 function userShoot(ch){
  if(S.fk&&S.fk.taker===U){freeKickShot(U,Math.max(0.25,ch),true);return;}
- const quick=ch<0.25;// toque rápido: no convertir el disparo en un globo blando
- const pw=quick?0.55:Math.max(0.25,ch),fin=ANe(U,'fin'),pot=ANe(U,'pow'),gl=sideOf(U.team)?GLX:GRX,gx=sideOf(U.team)?GLX-1:GRX+1;
- if(Math.hypot(gl-U.x,GYM-U.y)<16.5)ts[U.team].boxShots++;else ts[U.team].longShots++;
+ const fin=ANe(U,'fin'),pot=ANe(U,'pow'),gl=sideOf(U.team)?GLX:GRX,gx=sideOf(U.team)?GLX-1:GRX+1;
+ const distGoal=Math.hypot(gl-U.x,GYM-U.y);
+ // desde muy lejos no se permite disparar; el chute respeta la carga del botón
+ if(distGoal>32){if(typeof toast==='function')toast('Demasiado lejos para chutar');return;}
+ const pw=Math.max(0.1,ch);
+ if(distGoal<16.5)ts[U.team].boxShots++;else ts[U.team].longShots++;
  const gk=players.find(p=>p.team!==U.team&&p.gk),side=Math.abs(ia.y)>0.25?Math.sign(ia.y):0;
  // arriba o abajo = al palo de ese lado; sin apuntar, al lado contrario del portero
  const aim=side?side*(3.6+0.5*Math.min(1,Math.abs(ia.y))):((gk&&gk.y>GYM)?-1:1)*2.2;
@@ -9855,7 +9858,7 @@ const kits=`<div class="teameq">${kitCards}</div>${kitBrand}${K.ok?'':'<p class=
 return part==='kit'?`<div class="ci">${kits}</div>`:`<div class="ci">${body}</div>`};
 // zonas de la Serie B: ascenso directo, playoff, playout y descenso
 const ZONE=i=>S&&S.div==='A'?lgZA(i):lgZB(i);
-let tm;function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
+let tm;function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible|Demasiado lejos)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 function screen(id){q('.sc').forEach(e=>e.classList.toggle('on',e.id==id));fit()}
 $('toOffers').onclick=()=>{NM=$('n0').value.trim()||NM;design()};
 function open_(html,c,cls){$('ovbox').className='box'+(cls?' '+cls:'');$('ovbox').innerHTML=html;$('ovbox').style.setProperty('--ac',c.c);$('ov').classList.add('on')}
@@ -10003,8 +10006,8 @@ const teamSkill=n=>Math.max(.35,Math.min(.78,.5+(teamPPG(n)-1.35)*.18));
 const teamCode=n=>{const i=CLUB.indexOf(n);if(i>=0)return D.CL[i].s||n.slice(0,3).toUpperCase();return n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()};
 const TOUCH=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches;
 const TIPS=TOUCH
-  ?'Joystick: mover · CHUTAR: mantén para apuntar y suelta · PASE: pasar o pedir · REGATE · SPRINT · EFECTO: arrastra el círculo mientras apuntas'
-  :'WASD/flechas: mover · K/espacio: mantén para apuntar y suelta · J: pase · L: regate · Shift: sprint · Q/E: efecto · Z/X: altura';
+  ?'Joystick: mover · CHUTAR: mantén para cargar potencia y apuntar · PASE: pasar o pedir · REGATE · SPRINT · EFECTO: arrastra el círculo mientras apuntas'
+  :'WASD/flechas: mover · K/espacio: mantén para cargar potencia y apuntar · J: pase · L: regate · Shift: sprint · Q/E: efecto · Z/X: altura';
 const fix=()=>D.CL[S.club].nx[S.round||0];
 const mday=f=>f[4];
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],SEM=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
@@ -12553,7 +12556,7 @@ const tbOf=n=>D.TB.find(t=>t[0]==n);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const ink=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11>150?'#111':'#fff'};
 let M,F=null,praf=0,halfOpen=false;
-function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
+function toast(t){const s=String(t==null?'':t);if(!/^(Error|No se pudo|No se ha podido|Ese archivo|Partida guardada incompatible|Demasiado lejos)/.test(s))return;$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2400)}
 const GEN=['Rossi','Russo','Bianchi','Romano','Greco','Conti','Ricci','Marino','Bruno','Gallo','Costa','Fontana','Caruso','Ferri','Leone','Longo','Serra','Vitale','Sala','Testa','Moro','Villa'];
 const POS451=['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','MCO'];
 /* táctica por club: formación, profundidad defensiva (%) y construcción (alto = directo y vertical, normal = mixto, bajo = corto) */
