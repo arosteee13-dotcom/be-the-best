@@ -10985,6 +10985,8 @@ function newsThumbnail(item,CTX,bleed){
  const playerCv=opts=>{const lk=MPLOOK({id:'me19',n:pname(),nac:'ESP',cara:S.look}).lk,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(lk.cara,{kit:{c1:c.c,c2:c.c2,short:'#f4f4f4',sock:c.c},boots:lk.boots||'#111111',num:myNum(),numColor:c.c2===c.c?'#111111':c.c2}),opts);q.restore();return o};
  const drawPlayerClose=(opts,cx,top,s)=>{const t=playerCv(opts);g.drawImage(t,0,2,32,38,Math.round(cx-16*s),Math.round(top),Math.round(32*s),Math.round(38*s))};
  const drawPlayerFull=(opts,cx,feetY,s)=>{const t=playerCv(opts),h=62*s,w=30*s;g.drawImage(t,1,4,30,62,Math.round(cx-w/2),Math.round(feetY-h),Math.round(w),Math.round(h))};
+ const trackCv=opts=>{const lk=MPLOOK({id:'me19',n:pname(),nac:'ESP',cara:S.look}).lk,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(lk.cara,{kit:{c1:c.c,c2:ink(c.c),short:'#1b2232',sock:c.c},boots:lk.boots||'#111111',num:null,numColor:ink(c.c)}),opts);q.restore();return o};
+ const drawTrackFull=(opts,cx,feetY,s)=>{const t=trackCv(opts),h=62*s,w=30*s;g.drawImage(t,1,4,30,62,Math.round(cx-w/2),Math.round(feetY-h),Math.round(w),Math.round(h))};
  const mateCv=(p,opts)=>{const nac=(typeof NATS!=='undefined'&&NATS[p.nat])?NATS[p.nat][1]:'ITA',lk=MPLOOK({id:p.n,n:p.n,nac,cara:p.look||newLook(p.n,p.n,p.nat||'it')}).lk,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(lk.cara,{kit:{c1:c.c,c2:c.c2,short:'#f4f4f4',sock:c.c},boots:lk.boots||'#111111',num:p.num||null,numColor:c.c2===c.c?'#111111':c.c2}),opts);q.restore();return o};
  const drawMate=(p,cx,feetY,s,opts)=>{const t=mateCv(p,opts),h=62*s,w=30*s;g.drawImage(t,1,4,30,62,Math.round(cx-w/2),Math.round(feetY-h),Math.round(w),Math.round(h))};
  const coachCv=opts=>{const cc=(typeof COACH_LOOKS!=='undefined'&&COACH_LOOKS[c.coach])||MPLOOK({id:c.coach,n:c.coach,nac:'it'}).lk.cara,o=document.createElement('canvas');o.width=32;o.height=66;const q=o.getContext('2d');q.imageSmoothingEnabled=false;q.save();q.translate(0,5);PJ.draw(q,PJ.look(cc,{kit:{c1:'#1b2232',c2:c.c,short:'#1b2232',sock:'#1b2232'},num:null}),opts);q.restore();return o};
@@ -11000,7 +11002,7 @@ function newsThumbnail(item,CTX,bleed){
  else if(cat==='player')type='playerGood';
  else if(cat==='coach')type='coach';
  else if(cat==='market')type=has('renovar','renovacion','contrato','fichaje','acuerdo','oferta','cedido')?'contract':'scout';
- else if(cat==='injury')type=has('sin ti','fuera de la convocatoria')?'cards':'medical';
+ else if(cat==='injury')type=has('fuera de la convocatoria','sin convocar','no convocado')?'nocall':has('sin ti')?'cards':'medical';
  else if(cat==='preview')type='preview';
  else if(has('eliminacion','eliminado','torneo del ko','queda fuera de la copa'))type='eliminated';
  else if(cat==='result'&&has('partido detenido'))type='preview';
@@ -11336,10 +11338,17 @@ function newsThumbnail(item,CTX,bleed){
   R(62,61,16,4,'#d9a27c');R(62,61,6,4,c.c);
   R(136,52,14,28,'#f2f4f8');R(139,42,8,10,'#d9a27c');R(137,40,12,3,'#1b2232');R(141,57,2,16,'#0c0f17');R(141,64,6,2,'#0c0f17');
  }
+ else if(type==='nocall'){
+  locker(true);R(0,0,160,90,'#05070d30');
+  drawTrackFull({a:[0,0]},70,90,1.24);
+  R(102,79,22,10,'#26314a');R(106,74,14,5,'#1b2232');R(110,76,4,2,c.c);
+  R(24,2,112,11,'#0c0f17');R(24,2,112,2,c.c);pix('SIN CONVOCAR',80,6,'#ffd21f',1);
+  g.fillStyle='#ef4444';g.beginPath();g.moveTo(136,18);g.lineTo(128,30);g.lineTo(144,30);g.closePath();g.fill();
+ }
  else if(type==='cards'){
   sky(['#0c1528','#15233d','#223653']);lights(true);
   R(0,28,160,38,'#101827');crowdRows(32,64);R(0,64,160,26,'#2f7d45');R(0,64,160,1,'#62b878');
-  const red=hasTX('roja','expulsado')&&!has('amarilla'),cc=red?'#e42332':'#ffd21f';
+  const red=(hasTX('roja','expulsado')&&!has('amarilla'))||/roja/i.test(S.suspWhy||''),cc=red?'#e42332':'#ffd21f';
   R(66,48,28,42,'#1b1b22');R(66,46,28,4,'#f2f4f8');
   R(72,10,16,30,'#f2f4f8');R(74,12,12,26,cc);
   R(70,38,20,10,'#d9a27c');R(72,34,5,8,'#d9a27c');R(80,32,5,10,'#d9a27c');R(88,34,5,8,'#d9a27c');
@@ -11601,9 +11610,9 @@ function reactionNews(l){
  return items.length?items:[['coach',`El ${tn(c.n)} pasa página`,`El equipo ya está pensando en el siguiente partido.`,'club']];
 }
 function superNews(s){const extra=s.et?' tras prórroga':'',pen=s.ph!=null?` (${s.ph}-${s.pa} pen.)`:'';return ['super',[`Supercoppa Italiana: ${cupName(s.win)} campeón`,`${cupName(s.win)} levanta la Supercoppa`,`La Supercoppa es para ${cupName(s.win)}`,`${cupName(s.win)} se corona en la Supercoppa`][(S.season||0)%4],`${cupName(s.h)} ${s.gh}-${s.ga} ${cupName(s.a)}${extra}${pen}. El campeón de Serie A y el campeón de Coppa Italia se vieron las caras el 22 de diciembre a las ${s.time||'21:00'} en ${s.venue}.`,'super']}
-const NEWS_FILTERS=[['all','Todos'],['player','Tu jugador'],['team','Equipo'],['coach','Entrenador'],['market','Mercado'],['preview','Previa'],['crowd','Afición'],['injury','Parte médico']];
+const NEWS_FILTERS=[['all','Todos'],['player','Tu jugador'],['team','Equipo'],['coach','Entrenador'],['market','Mercado'],['preview','Previa'],['crowd','Afición'],['injury','Parte médico'],['squad','Convocatoria'],['sanction','Sanción']];
 const NEWS_GROUP={player:'player',result:'team',table:'team',club:'team',super:'team',coach:'coach',market:'market',preview:'preview',weather:'preview',crowd:'crowd',injury:'injury'};
-const NEWS_GROUP_LABEL={player:'Tu jugador',team:'Equipo',coach:'Entrenador',market:'Mercado',preview:'Previa',crowd:'Afición',injury:'Parte médico'};
+const NEWS_GROUP_LABEL={player:'Tu jugador',team:'Equipo',coach:'Entrenador',market:'Mercado',preview:'Previa',crowd:'Afición',injury:'Parte médico',squad:'Convocatoria',sanction:'Sanción'};
 let CURNEWS=null;
 function paintDay(){const l=S.last,nx=fix(),recent=l&&S.day-(l.day||mday(D.CL[S.club].nx[0]))<2;
 let n,special=false;
@@ -11630,7 +11639,7 @@ function openNewsPage(item){
  const c=D.CL[S.club],all=news(),main0=item||CURNEWS||all[0];if(!main0)return;
  // lista fija: el titular abierto va primero y no cambia de sitio al pulsar otro
  const list=[],seen=new Set();for(const x of [main0].concat(all)){if(!x||seen.has(x[1]))continue;seen.add(x[1]);list.push(x);if(list.length>=15)break;}
- const grp=x=>NEWS_GROUP[x[3]]||'team',groups=new Set(list.map(grp));
+ const grp=x=>{const cat=x[3],T=String(x[1]||'').toLowerCase();if(cat==='injury'&&/convocatoria|sin convocar|no convocado/.test(T))return 'squad';if(cat==='injury'&&/sanci|sancionad|sin ti/.test(T))return 'sanction';return NEWS_GROUP[cat]||'team'},groups=new Set(list.map(grp));
  const NC=newsCtx();const art=x=>`<div class="nwsPic">${newsThumbnail(x,NC)}</div><h2>${esc(x[1])}</h2><p>${esc(x[2])}</p><div class="nwsCat">${NEWS_GROUP_LABEL[grp(x)]||'Actualidad'}</div>`;
  const h=`<div class="mph"><div><small>Actualidad · ${esc(tn(c.n))} · ${esc(dayTxt(S.day))}</small><h2>Noticias</h2></div><button id="nwsx" aria-label="Cerrar">×</button></div>
  <div class="mpb"><div class="mpleft"><article class="mpsc nwsMain" id="nwsMain">${art(list[0])}</article></div>
@@ -11899,7 +11908,7 @@ function paintSettings(){
  $('saveState').textContent='Guardado automático activo.';
 }
 function setSound(muted){try{localStorage.setItem('ciudadfc_sound',muted?'0':'1')}catch(e){};if(window.MOTOR&&MOTOR.mute)MOTOR.mute(!!muted);paintAjustesCard();paintSettings()}
-function manualSave(){const ts=Date.now();try{localStorage.setItem(SAVE_TS_KEY,String(ts))}catch(e){}const ok=save();paintSettings();saveStateMsg(ok?'Partida guardada correctamente.':'No se ha podido guardar la partida.')}
+function manualSave(){const ts=Date.now();try{localStorage.setItem(SAVE_TS_KEY,String(ts))}catch(e){}const ok=save();paintSettings();saveStateMsg(ok?'Partida guardada correctamente.':'No se ha podido guardar la partida.');const b=$('saveNow');b.textContent=ok?'Guardado':'Error';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent='Guardar',2000)}
 function exportCareer(){
  if(!S)return;
  const slug=String(pname()).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase()||'partida';
@@ -12728,23 +12737,43 @@ $('resume').onclick=()=>{close();F.paused=false;F.last=0};
 if($('skip'))$('skip').onclick=()=>{close();MOTOR.mute(true);window.__onEnd=null;MOTOR.skipAll();finish()};
 $('saveexit').onclick=()=>{close();F.over=true;cancelAnimationFrame(praf);MOTOR.inMatch(false);M.friendly&&!M.sp?menu():home()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&!F.over&&!F.paused&&$('match').classList.contains('on'))pauseMenu()});
-function simAbsence(n,opt){
- opt=opt||{};const r=S.round||0,[gh,ga]=simOwn(n),res=gh>ga?'Victoria':gh<ga?'Derrota':'Empate';
+function simAbsence(n,opt,sim){
+ opt=opt||{};const r=S.round||0;let gh,ga,rep=null;
+ if(sim){gh=sim.gh;ga=sim.ga;rep=sim.report||null}else{[gh,ga]=simOwn(n)}
+ const res=gh>ga?'Victoria':gh<ga?'Derrota':'Empate';
  S.res=[...(S.res||[]),simRound(r,[n[2],n[3],gh,ga])];S.day=mday(n);
- S.last={res,rt:6,h:n[2],a:n[3],gh,ga,day:S.day,susp:!!opt.susp,noc:!!opt.noc,inj:!!opt.inj};S.round=r+1;
+ S.last={res,rt:6,h:n[2],a:n[3],gh,ga,day:S.day,susp:!!opt.susp,noc:!!opt.noc,inj:!!opt.inj,g:0,as:0,yc:0,bench:true,min:0};S.round=r+1;
  if(opt.noc)S.mister=Math.min(100,S.mister+1);else if(S.susp>0)S.susp=Math.max(0,(S.susp||0)-1);
- if(res=='Victoria')S.aficion=Math.min(100,(S.aficion||0)+2);else if(res=='Derrota')S.aficion=Math.max(0,(S.aficion||0)-2);
- try{statsSyncLeague()}catch(e){console.error(e)}
- save();return res;
+ let da=0;if(res=='Victoria'){S.aficion=Math.min(100,(S.aficion||0)+2);da=2}else if(res=='Derrota'){S.aficion=Math.max(0,(S.aficion||0)-2);da=-2}
+ try{statsSyncLeague(rep?{r,h:n[2],a:n[3],gh,ga,report:rep}:undefined)}catch(e){console.error(e)}
+ save();return {res,gh,ga,da,dm:opt.noc?1:0};
 }
-function simNoCall(){const n=fix();if(!n){toast('Temporada terminada');return}simAbsence(n,{susp:true,noc:true});home();}
+/* simula el partido con el motor real aunque no estés convocado, para enseñar el parte completo */
+function simAbsenceMatch(n,opt){
+ opt=opt||{};const p0=pmPos(),r=S.round||0;
+ M={h:n[2],a:n[3],home:n[2]===CLUB[S.club],gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6,bench:999};
+ window.__onEnd=null;cancelAnimationFrame(praf);F=null;
+ let info=null,rep=null;
+ try{
+  const cvs=document.createElement('canvas');cvs.width=375;cvs.height=180;
+  MOTOR.inMatch(false);const cfg=cfgMatch();
+  MOTOR.bind(cvs);MOTOR.setup(cfg);MOTOR.setUser(cfg.userT,userSlot(),999,0,fisStartStam());
+  MOTOR.skipAll();info=MOTOR.info();if(!info||!info.end)throw new Error('simulación incompleta');
+  rep=MOTOR.report();
+ }catch(e){console.error(e);simAbsence(n,opt);home();return;}
+ const gh=info.score[0],ga=info.score[1],out=simAbsence(n,opt,{gh,ga,report:rep});
+ M.gh=gh;M.ga=ga;M.g=0;M.as=0;M.yc=0;M.out=false;M.rt=6;
+ pmView='fin';
+ postMatch({res:out.res,rt:6,fr:0,sg:v=>(v>0?'+':'')+v,dm:out.dm,da:out.da,df:0,absence:opt.noc?'No convocado':opt.inj?'Lesionado':'Sancionado',jor:r+1,p0,p1:pmPos()});
+}
+function simNoCall(){const n=fix();if(!n){toast('Temporada terminada');return}simAbsenceMatch(n,{noc:true});}
 function suspended(noc){const c=D.CL[S.club],n=fix();if(!n){toast('Temporada terminada');return}open_(`<h1>${noc?'Sin convocar':'Sancionado'}</h1><p class="mut">${tn(n[2])} - ${tn(n[3])} · ${n[0]} · ${n[1]}</p><p>${noc?'El míster no cuenta contigo para este partido. Sigue entrenando y ganarás su confianza.':'Te pierdes este partido por '+(S.suspWhy||'sanción')+'. Sanción pendiente: '+S.susp+(S.susp>1?' partidos':' partido')+' (este incluido); '+(S.susp>1?'después te quedarán '+(S.susp-1)+'.':'después podrás volver a jugar.')+' El equipo juega sin ti.'}</p><div class="ans"><button id="cumplir">${noc?'Ver resultado':'Cumplir sanción'}</button></div>`,c);
-$('cumplir').onclick=()=>{simAbsence(n,{susp:true,noc});$('ov').classList.remove('on');home()}}
+$('cumplir').onclick=()=>{simAbsenceMatch(n,{susp:true,noc:!!noc})}}
 function injuryMatch(){
  const c=D.CL[S.club],n=fix(),inj=fisInj();if(!n||!inj){home();return}
  const dias=Math.max(1,inj.until-S.day),sanc=S.susp>0?` También cumples la sanción pendiente (${S.susp} ${S.susp===1?'partido':'partidos'}).`:'';
  open_(`<h1>Lesionado</h1><p class="mut">${tn(n[2])} - ${tn(n[3])} · ${n[0]} · ${n[1]}</p><p>Te pierdes este partido por <b>${esc(inj.n)}</b>. Quedan <b>${dias} ${dias===1?'día':'días'}</b> de baja; el alta está prevista para el ${fechaLarga(inj.until)}.${sanc}</p><p class="mut">El equipo juega sin ti. Mientras tanto, la carga física baja con los días de recuperación.</p><div class="ans"><button id="cumplir">Ver resultado</button></div>`,c);
- $('cumplir').onclick=()=>{simAbsence(n,{inj:true});$('ov').classList.remove('on');home()}
+ $('cumplir').onclick=()=>{simAbsenceMatch(n,{inj:true})}
 }
 function preMatch(){
  const c=D.CL[S.club],n=fix();
@@ -12780,7 +12809,8 @@ function pmMoment(o){
  let t='';
  if(o.p1){const d=o.p0?o.p0-o.p1:0;t=`<div class="pmmo"><span>Clasificación</span><b class="pos">${o.p0&&d?o.p0+'.º → ':''}${o.p1}.º</b><small class="${d>0?'up':d<0?'dn':''}">${d>0?'Subes '+d:d<0?'Bajas '+-d:o.p0?'Te mantienes':'Primera jornada'}</small></div>`}
  else t=`<div class="pmmo"><span>Resultado</span><b class="nm">${esc(o.res)}</b></div>`;
- return `<div class="pmmoment"><div class="pmmo"><span>Tu nota</span><b id="pmRt">${o.rt.toFixed(1)}</b></div><div class="pmmo"><span>MVP</span><b class="nm">${mv?esc(mv.name):'—'}</b>${mv?`<small>${mv.rating.toFixed(1)}</small>`:''}</div>${t}</div>`;
+ const meTile=o.absence?`<div class="pmmo"><span>Tu partido</span><b class="nm">SIN JUGAR</b><small>${esc(o.absence)}</small></div>`:`<div class="pmmo"><span>Tu nota</span><b id="pmRt">${o.rt.toFixed(1)}</b></div>`;
+ return `<div class="pmmoment">${meTile}<div class="pmmo"><span>MVP</span><b class="nm">${mv?esc(mv.name):'—'}</b>${mv?`<small>${mv.rating.toFixed(1)}</small>`:''}</div>${t}</div>`;
 }
 function postMatch(o){
  const fr=!!o.fr,c=D.CL[fr?M.club:S.club],info=MOTOR.info(),ts=info.ts,rep=MOTOR.report(),mname=pname(),
@@ -12810,7 +12840,7 @@ function postMatch(o){
   const stats=[stat('Posesión',pc,100-pc,'%'),stat('Tiros',ts[0].shots||0,ts[1].shots||0),stat('A puerta',ts[0].sot||0,ts[1].sot||0),stat('Paradas',ts[0].saves||0,ts[1].saves||0),stat('Pases',ts[0].passes||0,ts[1].passes||0),stat('Faltas',ts[0].fouls||0,ts[1].fouls||0),stat('Córners',ts[0].corners||0,ts[1].corners||0),stat('Amarillas',ts[0].yc||0,ts[1].yc||0),stat('Rojas',ts[0].rc||0,ts[1].rc||0),stat('Penaltis',ts[0].pen||0,ts[1].pen||0),stat('Saques de puerta',ts[0].gks||0,ts[1].gks||0),stat('Fueras de juego',ts[0].offs||0,ts[1].offs||0)].join('');
   body=`<div class="pmwide pmstatsbody">
    <section class="mpsc pmstatcard"><div class="pmstatshead"><h3>Estadísticas del partido</h3><span class="pmres ${win?'w':dr?'d':'l'}">${o.res}</span></div><div class="pmstatlist">${stats}</div></section>
-   <div class="pmstatsgrid"><section class="mpsc pmme"><h3>Tu partido</h3><div class="pmrt">${o.rt.toFixed(1)}</div><div class="pmst"><span>Goles <b>${M.g}</b></span><span>Asist. <b>${M.as}</b></span><span>Amarillas <b>${M.yc||0}</b></span><span>Minutos <b>${me?me.min:'—'}</b></span></div>${mv?`<p class="mut">Mejor del partido: <b>${esc(mv.name)}</b> (${mv.rating.toFixed(1)})</p>`:''}</section><section class="mpsc"><h3>${o.fr?'Amistoso':'Consecuencias'}</h3><p class="pmhead">${head}</p>${cons}</section></div>
+   <div class="pmstatsgrid"><section class="mpsc pmme"><h3>Tu partido</h3>${o.absence?`<p class="mut" style="margin:8px 0">${esc(o.absence)}. No has jugado este partido.</p>`:`<div class="pmrt">${o.rt.toFixed(1)}</div><div class="pmst"><span>Goles <b>${M.g}</b></span><span>Asist. <b>${M.as}</b></span><span>Amarillas <b>${M.yc||0}</b></span><span>Minutos <b>${me?me.min:'—'}</b></span></div>`}${mv?`<p class="mut">Mejor del partido: <b>${esc(mv.name)}</b> (${mv.rating.toFixed(1)})</p>`:''}</section><section class="mpsc"><h3>${o.fr?'Amistoso':'Consecuencias'}</h3><p class="pmhead">${head}</p>${cons}</section></div>
   </div>`;
   foot=fr?`<span><button id="pmsum">Goleadores</button><button id="pmview">Notas</button></span><span>${o.sp?'':'<button id="pmagain">Otro amistoso</button>'}<button class="btn" id="pmgo">${o.sp?'Continuar':'Menú'}</button></span>`:`<span><button id="pmsum">Goleadores</button><button id="pmview">Notas</button></span><button class="btn" id="pmgo">Continuar</button>`;
  }else{
