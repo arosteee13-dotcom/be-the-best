@@ -6537,10 +6537,16 @@ function doPass(p,q,pf){
 function clearKick(k){
  const atk=sideOf(k.team)?-1:1,trust=callTrust();let best=null,bs=-1e9;
  const longTarget=pickSetBest(k.team,'fue',q=>/^st_/.test(roleOf(q.team,q.role)))||pickSetBest(k.team,'fue',q=>/^(st_|w_|am_)/.test(roleOf(q.team,q.role)));
+ const cand=[];
  for(const q of players){
   if(q.team!==k.team||q===k||q.gk||q.subOut)continue;
   const d=Math.hypot(q.x-k.x,q.y-k.y),fwd=(q.x-k.x)*atk;if(fwd<12||d>(k.gk?64:52))continue;
-  let free=10;for(const o of players)if(o.team!==k.team)free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));
+  cand.push(q);
+ }
+ // el envío largo busca delanteros, extremos o interiores; si no hay, recurre al resto
+ const attack=cand.filter(q=>/^(st_|w_|am_)/.test(roleOf(q.team,q.role))),pool=attack.length?attack:cand;
+ for(const q of pool){
+  const d=Math.hypot(q.x-k.x,q.y-k.y);let free=10;for(const o of players)if(o.team!==k.team)free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));
   const rr=roleOf(q.team,q.role);let sc=free*4-Math.abs(d-35)+Math.random()*20;
   if(rr==='st_target')sc+=45;else if(rr==='st_poacher'||rr==='st_mobile')sc+=18;else if(/^w_/.test(rr))sc+=26;
   if(q===longTarget)sc+=40;
@@ -6552,10 +6558,32 @@ function clearKick(k){
  const T=(0.9+d/45)*60;
  kick(k,k.x+(tx-k.x)/D*d,k.y+(ty-k.y)/D*d,d/T,GRAV*T/2);ball.target=best;
 }
-// el portero sale jugando: primero busca un pase corto limpio; si todos los receptores están presionados, despeja en largo
+// presión rival sobre los defensas propios dentro o cerca del área, y líneas de pase bloqueadas
+function checkPressureNearDefenders(p){
+ const ownG=sideOf(p.team)?GRX:GLX,out={count:0,marked:0,blocked:0,pressure:false,severe:false,defs:[]};
+ for(const q of players){
+  if(q.team!==p.team||q===p||q.gk||q.subOut)continue;
+  const role=roleOf(q.team,q.role);
+  if(!/^(cb_|fb_|wb)/.test(role))continue;
+  if(Math.abs(q.x-ownG)>30||Math.abs(q.y-GYM)>25)continue;
+  let free=99,lane=99;
+  for(const o of players){
+   if(o.team===p.team||o.subOut)continue;
+   free=Math.min(free,Math.hypot(o.x-q.x,o.y-q.y));
+   const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,t=((o.x-p.x)*dx+(o.y-p.y)*dy)/(d*d);
+   if(t>0.05&&t<1)lane=Math.min(lane,segD(o.x,o.y,p.x,p.y,q.x,q.y));
+  }
+  const marked=free<6.8,blocked=lane<2.2;
+  out.defs.push({q,free,lane,marked,blocked});out.count++;if(marked)out.marked++;if(blocked)out.blocked++;
+ }
+ out.pressure=out.marked>0||out.blocked>0;
+ out.severe=out.count>0&&(out.marked>=Math.max(2,Math.ceil(out.count/2))||out.blocked>=2||(out.marked+out.blocked>=out.count));
+ return out;
+}
+// el portero sale jugando: busca un pase corto limpio; si está ahogado o el equipo es directo, despeja en largo
 function gkPlay(p,must){
- let best=null,bs=-1e9;
- const atk=sideOf(p.team)?-1:1,prof=buildProfile(p.team),trust=inp.callT>0?callTrust():0;
+ let best=null,bs=-1e9,opts=0;
+ const atk=sideOf(p.team)?-1:1,prof=buildProfile(p.team),trust=inp.callT>0?callTrust():0,pr=checkPressureNearDefenders(p);
  const minFree=3.2+(1-prof.patience)*1.6,minLane=2.0+(1-prof.patience)*1.0;
  for(const q of players){
   if(q.team!==p.team||q===p||q.gk||q.subOut)continue;
@@ -6566,9 +6594,11 @@ function gkPlay(p,must){
    const t=((o.x-p.x)*dx+(o.y-p.y)*dy)/(d*d);if(t>0.08&&t<1)lane=Math.min(lane,segD(o.x,o.y,p.x,p.y,q.x,q.y));}
   const uCall=q.isUser&&inp.callT>0&&ownHalf,needFree=uCall?minFree-0.6*trust:minFree,needLane=uCall?minLane-0.5*trust:minLane;
   if(free<needFree||lane<needLane)continue;
-  const sc=Math.min(free,10)*3+Math.min(lane,7)*4-d*0.6+Math.random()*8+(q.isUser&&inp.callT>0?(ownHalf?55+70*trust:70):0);if(sc>bs){bs=sc;best=q;}
+  const sc=Math.min(free,10)*3+Math.min(lane,7)*4-d*0.6+Math.random()*8+(q.isUser&&inp.callT>0?(ownHalf?55+70*trust:70):0);opts++;if(sc>bs){bs=sc;best=q;}
  }
- if(best){doPass(p,best,0.9);return;}
+ // Construcción: los directos buscan el balón largo más a menudo; los de toque solo si están realmente ahogados.
+ const longP=(!opts||pr.severe)?1:prof.direct?0.72:(prof.style==='corto'?0:0.32);
+ if(opts&&Math.random()>=longP&&best){doPass(p,best,0.9);return;}
  p.gkWait=0;p.gkHoldStart=null;p.gkHoldGoal=null;clearKick(p);
 }
 function steal(d,o,keep){if(!d||!o||o.gk)return;/* con el balón en las manos del portero nadie se lo puede quitar */
@@ -8777,7 +8807,7 @@ const API={
  audioInit(){try{auInit();}catch(e){}},
  resize(w){W=w;},
  PEN:pen,PENP:penp,PENK:penk,FPEN:fpen,favRole:favoriteRole,roleWeights:ROLE_WEIGHTS,FORMS:Object.keys(FORMTAB),FORMTAB,FORMPOS:Object.fromEntries(Object.keys(FORMTAB).map(k=>[k,FORMTAB[k].pos])),
- debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get subs(){return subs;},get clockT(){return clockT;},get TPM(){return TPM;},get ATKST(){return ATKST;},get RT_FEED(){return RT_FEED;},ratingAdd,ratingFeed,resetRatingFeed,addSimplePass,ratingPassComplete,ratingPassFail,finalizeRatings,isClearChance,shotOutRating,passOutRating,lostOutRating,pRating,goal,markShot,resolveBall,freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver,gkPlay,clearKick,gkAttrs,GKA,GKAN,gkClaim,kick,isOff,offX,offMargin,offSet,startOffside,aiOffTolerance,aiOffPassAllowed,userOffsideHint,offsideInterference,pickPassTarget,aiPass,userPass,userCross,userCrossContext,pickCrossTarget}
+ debug:{get S(){return S;},get players(){return players;},get ball(){return ball;},get subs(){return subs;},get clockT(){return clockT;},get TPM(){return TPM;},get ATKST(){return ATKST;},get RT_FEED(){return RT_FEED;},ratingAdd,ratingFeed,resetRatingFeed,addSimplePass,ratingPassComplete,ratingPassFail,finalizeRatings,isClearChance,shotOutRating,passOutRating,lostOutRating,pRating,goal,markShot,resolveBall,freeKickShot,callFoul,startRestart,beginSetPiece,setPieceTargets,startKick,kickoffReceiver,gkPlay,checkPressureNearDefenders,clearKick,gkAttrs,GKA,GKAN,gkClaim,kick,isOff,offX,offMargin,offSet,startOffside,aiOffTolerance,aiOffPassAllowed,userOffsideHint,offsideInterference,pickPassTarget,aiPass,userPass,userCross,userCrossContext,pickCrossTarget}
 };
 Object.assign(API,{
 bind(el){cv=el;g=cv.getContext('2d');g.imageSmoothingEnabled=false;},
