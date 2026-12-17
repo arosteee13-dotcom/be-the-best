@@ -92,7 +92,7 @@ LALIGA[1].squad=[
 /* Entrenadores 2026/27: [nombre, formación, profundidad, construcción], en el orden de LALIGA */
 [
 ["Hansi Flick", "4-2-3-1", "85 / Muy Alta", "Posesión / Presión tras pérdida"],
-["Xabi Alonso", "4-3-3 contención", "72 / Alta", "Equilibrado / Transiciones rápidas"],
+["José Mourinho", "4-2-3-1", "58 / Media", "Equilibrado / Transiciones rápidas"],
 ["Diego Simeone", "5-3-2 / 4-4-2", "48 / Media-Baja", "Contragolpe / Bloque compacto"],
 ["Manuel Pellegrini", "4-2-3-1", "62 / Media-Alta", "Posesión / Pases cortos"],
 ["Matías Almeyda", "4-2-3-1", "70 / Alta", "Presión intensa / Vertical"],

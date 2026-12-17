@@ -548,6 +548,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #ovbox.sqm .sqm-stadgrid span{display:block;font-size:8px;color:#969aa6;text-transform:uppercase;font-weight:800;letter-spacing:.5px}
 #ovbox.sqm .sqm-stadgrid b{display:block;font:italic 900 12px system-ui;color:#ffd21f}
 #ovbox.sqm .sqm-stadgrid .stars{letter-spacing:1px;color:#ffd21f}
+.presb{display:inline-flex;align-items:center;gap:3px;color:#fff}.presb i{width:8px;height:12px;background:#2a3244;display:inline-block}.presb i.on{background:var(--pc)}.presb em{font:italic 900 11px system-ui;text-transform:uppercase;font-style:normal;margin-left:6px;color:var(--pc)}
 #ovbox.mprev{width:760px;max-height:352px;padding:0;gap:0;overflow:hidden;background:#101218;border:1px solid #343b4d}
 #ovbox.adv{width:300px;max-height:280px;padding:14px 16px;gap:6px;background:#101218;border:1px solid #343b4d}
 #ovbox.adv h1{margin:0;font:900 italic 18px system-ui;letter-spacing:1px;text-transform:uppercase}
@@ -934,7 +935,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #esSheet .esstadio{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}#esSheet .esstadio.solo{grid-template-columns:1fr;max-width:560px}
 #esSheet .esstadio img{width:100%;display:block;image-rendering:pixelated}
 #esSheet .esplant h3{display:none}
-#esSheet .escard>.escard{margin-top:6px}#esSheet .esres h3{margin-bottom:5px}#esSheet .esres .escoach{padding:4px 10px;margin:0}#esSheet .esres .escoach header{margin-bottom:2px}#esSheet .esres .escoach p{padding:4px 0}#esSheet .espage:has(.esres){padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}#esSheet .esaerbox{overflow:hidden;height:clamp(150px,calc(100dvh - 150px - env(safe-area-inset-bottom)),340px);background:#141a28}#esSheet .esaerbox img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.35);transform-origin:50% 45%}
+#esSheet .escoach header small.esnat{display:flex;align-items:center;gap:5px;margin-top:2px}#esSheet .esnat img{width:16px;height:auto;display:block}#esSheet .escard>.escard{margin-top:6px}#esSheet .esres h3{margin-bottom:5px}#esSheet .esres .escoach{padding:4px 10px;margin:0}#esSheet .esres .escoach header{margin-bottom:2px}#esSheet .esres .escoach p{padding:4px 0}#esSheet .espage:has(.esres){padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}#esSheet .esaerbox{overflow:hidden;height:clamp(150px,calc(100dvh - 150px - env(safe-area-inset-bottom)),340px);background:#141a28}#esSheet .esaerbox img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.35);transform-origin:50% 45%}
 </style>
 <style id="pagebox-css">
 
@@ -9810,6 +9811,8 @@ const logo=(id,w,h,fb)=>`<span class="lg" style="width:${w}px;height:${h}px">${f
 const own=(c,w)=>`<svg width="${w}" height="${w*1.1}" viewBox="0 0 40 44"><path d="M3 4H37V24Q35 37 20 42Q5 37 3 24Z" fill="${c.c}" stroke="#fff" stroke-width="2"/><path d="M3 15H37V25H3Z" fill="${c.c2}"/><text x="20" y="23.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#111">${c.s}</text></svg>`;
 const crest=(c,w)=>logo(c.s=='ENT'?43680:c.s=='LRV'?2722:c.n==='Inter'?2697:c.n==='Napoli'?2714:c.n==='Juventus'?2687:c.n==='Roma'?2702:c.n==='Milan'?2692:c.n==='Atalanta'?2686:c.n==='Como'?2704:c.n==='Lazio'?2699:c.n==='Fiorentina'?2693:c.n==='Bologna'?2685:c.n==='Torino'?2696:c.n==='Udinese'?2695:c.n==='Sassuolo'?2793:c.n==='Cagliari'?2719:c.n==='Parma'?2690:c.n==='Monza'?2729:c.n==='Genoa'?2713:c.n==='Venezia'?2688:c.n==='Lecce'?2689:c.n==='Frosinone'?2801:2705,w,Math.round(w*1.1),own(c,w));
 const PC={Porteros:['#d99a1e','POR'],Defensas:['#c0393b','DF'],Centrocampistas:['#2e8b45','MC'],Delanteros:['#2f62c9','DC']};
+const PRES=[['Muy baja','#3fb950'],['Baja','#9be15d'],['Media','#ffd21f'],['Alta','#ff8a1f'],['Muy alta','#e5484d']];
+function presHtml(n){n=Math.max(0,Math.min(5,n|0));if(!n)return '';const[w,c]=PRES[n-1];return `<span class="presb" style="--pc:${c}">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}<em>${w}</em></span>`}
 const FL={it:['90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%','Italia'],es:['#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%','España'],br:['#009c3b,#009c3b','Brasil']};
 // cara en pixel art de cada jugador (recorte de la cabeza de su muñeco)
 const FACES={};
@@ -9835,7 +9838,7 @@ function teamStadium(c){
  const tname=CLUB[D.CL.indexOf(c)]||c.n,sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0)),sid=STAD_IDS[tname]||'';
  const key=tname+'|'+sid+'|'+sd.name+'|'+c.c+'|'+c.c2;let url=stadArtCache[key];
  if(!url){const rv=D.CL.find(x=>x!==c)||c,C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};url=stadArtCache[key]=MOTOR.stadiumArt(C)}
- return `<div class="teamstad"><div class="teamstadinfo"><div class="teamstadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div><h3 class="teamstadname">${sd.name||c.stad}</h3><div class="teamstadview"><img class="teamstadimg" alt="" src="${url}"></div></div>`}
+ return `<div class="teamstad"><div class="teamstadinfo"><div class="teamstadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${presHtml(pr)}</b></div></div></div><h3 class="teamstadname">${sd.name||c.stad}</h3><div class="teamstadview"><img class="teamstadimg" alt="" src="${url}"></div></div>`}
 function stadiumInfo(c){
  if(c.s!='ENT')return '';
  return `<div class="ci stadiumci"><div class="ci-b"><em>Estadio</em>${teamStadium(c)}</div></div>`}
@@ -9978,7 +9981,7 @@ ${ck.nat?`<div class="sqm-kv"><span>País</span><b>${esc(ck.nat)}</b></div>`:''}
  let stadURL='';
  const drawStadium=()=>{const sd=STAD_DATA[tname]||{name:c.stad,city:c.city,cap:0,pressure:2},pr=Math.max(0,Math.min(5,sd.pressure||0));
   if(!stadURL){const sid=STAD_IDS[tname]||'',rv=D.CL.find(x=>x!==c)||c;const C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};stadURL=MOTOR.stadiumArt(C)}
-  return `<div class="sqm-stad"><div class="sqm-stadview"><img class="sqm-stadimg" alt="" src="${stadURL}"></div><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
+  return `<div class="sqm-stad"><div class="sqm-stadview"><img class="sqm-stadimg" alt="" src="${stadURL}"></div><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${presHtml(pr)}</b></div></div></div>`};
  open_(`<div class="sqm-h"><div class="sqm-id"><span class="sqsh">${clubLogo}</span><div><small>Plantilla · ${divLbl}</small><h2>${tn(c.n)}</h2></div></div><button id="sqx" aria-label="Cerrar">×</button></div>
  <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button><button data-sqt="pal">Palmarés</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
  const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else if(k==='pal')box.innerHTML=palmaresHtml(c);else box.innerHTML=drawStadium();box.scrollTop=0};
@@ -11968,7 +11971,7 @@ function matchPreview(page){
  const coachOf=t=>{const x=D.CL.find(c=>c.n===t||c.n.replace('Virtus ','V. ')===t);return x?x.coach:(COACHES[t]||COACHES[t==='Virtus Entella'?'V. Entella':t]||'')};
  const teamBox=(t,r)=>{const cc=coachOf(t);return `<div class="mptm">${badge(t)}<b>${tn(t)}</b><small>${r?r.pos+'.º · '+r.pts+' pts':'Sin datos'}</small>${cc?`<small class="mpcoach">${coachAv(cc,18)}${cc}</small>`:''}</div>`};
  const st=S.tit?'Titular':'Suplente',susp=S.susp>0?`<span>Sancionado${S.susp>1?' ('+S.susp+' partidos)':''}</span>`:'';
- const stars='★'.repeat(amb.pressure)+'☆'.repeat(5-amb.pressure);
+ const stars=presHtml(amb.pressure);
  openSection_(`<div class="mph"><div><small>Jornada ${prox} · ${n[0]} · ${n[1]}</small><h2>${tn(home)}<em>vs</em>${tn(away)}</h2></div><button id="mpx" aria-label="Cerrar">×</button></div>
  <div class="mpb">
   <div class="mpleft">
@@ -12139,19 +12142,20 @@ function itClubOpen(k){
  const t=team(k),K=kitsDe(k),sd=STAD_DATA[k]||{},c={n:k,s:k.slice(0,3).toUpperCase(),c:t.c,c2:t.c2,stad:t.stad,city:t.city};
  const kits=[['Local',K.l],['Visitante',K.v],...(K.t?[['Tercera',K.t]]:[]),['Portero',K.g,true],...(K.g2?[['Portero 2',K.g2,true]]:[])];
  clubPage({name:tn(k),logo:teamLogo(k,38,42),league:(S&&S.lg&&['A','B','C'].find(d=>(S.lg[d]||[]).includes(k)))?'Serie '+['A','B','C'].find(d=>(S.lg[d]||[]).includes(k)):'Italia',
-  city:sd.city||t.city,stad:sd.name||t.stad,cap:sd.cap,pr:sd.pr,
+  city:sd.city||t.city,stad:sd.name||t.stad,cap:sd.cap,pr:sd.pressure||2,
   aerial:()=>{const d=document.createElement('div');d.innerHTML=teamStadium(c);const im=d.querySelector('img');return im?im.src:''},
   kits,brand:K.brand,coach:t.coach,
   squad:t.players.length?{n:k,kits:[K.l,K.v,K.t||K.l,K.g],squad:t.players.map(p=>[p.n,p.num,p.pos,p.ovr,p.nat||'it',0,0,0,0,MPLOOK(p).lk.cara])}:null,
   palmares:palmaresHtml({n:k})});
 }
+const NAT_COD={Alemania:'de',Argentina:'ar',Chile:'cl',Croacia:'hr','España':'es',Italia:'it','Países Bajos':'nl',Portugal:'pt','Rumanía':'ro',Serbia:'rs',Uruguay:'uy'};
 function clubPage(o){
  document.getElementById('esSheet')?.remove();
  const d=document.createElement('div');d.id='esSheet';
  const cl=o.coach&&COACH_LOOKS[o.coach];
- const info=[['Capacidad',o.cap?(+o.cap).toLocaleString('de-DE'):''],['Presión',o.pr?'★'.repeat(o.pr)+'☆'.repeat(5-o.pr):'']].filter(x=>x[1]);
- const coach=o.coach?`<div class="escard"><h3>Entrenador</h3><div class="escoach"><header>${coachAv(o.coach,42)}<div><b>${esc(o.coach)}</b>${cl&&cl.nat?`<small>${esc(cl.nat)}</small>`:''}</div></header>${o.tac?[['Formación',o.tac.form],['Profundidad',o.tac.depth],['Construcción',o.tac.build]].map(([a,b])=>`<p><span>${a}</span><b>${esc(b)}</b></p>`).join(''):''}</div></div>`:'';
- const tabs=[['Resumen',()=>`<div class="escols esres"><div class="escard"><h3>Club</h3><div class="escoach">${info.map(([a,b])=>`<p><span>${a}</span><b>${esc(String(b))}</b></p>`).join('')}</div>${coach}</div><div class="escard"><h3>Estadio${o.stad?' · '+esc(o.stad):''}</h3><div class="esaerbox"><img alt="" src="${o.aerial()}"></div></div></div>`],
+ const info=[['Capacidad',o.cap?(+o.cap).toLocaleString('de-DE'):''],['Presión',presHtml(o.pr)]].filter(x=>x[1]);
+ const coach=o.coach?`<div class="escard"><h3>Entrenador</h3><div class="escoach"><header>${coachAv(o.coach,42)}<div><b>${esc(o.coach)}</b>${cl&&cl.nat?`<small class="esnat">${flagImg(NAT_COD[cl.nat])}${esc(cl.nat)}</small>`:''}</div></header>${o.tac?[['Formación',o.tac.form],['Profundidad',o.tac.depth],['Construcción',o.tac.build]].map(([a,b])=>`<p><span>${a}</span><b>${esc(b)}</b></p>`).join(''):''}</div></div>`:'';
+ const tabs=[['Resumen',()=>`<div class="escols esres"><div class="escard"><h3>Club</h3><div class="escoach">${info.map(([a,b])=>`<p><span>${a}</span><b>${String(b).startsWith('<')?b:esc(String(b))}</b></p>`).join('')}</div>${coach}</div><div class="escard"><h3>Estadio${o.stad?' · '+esc(o.stad):''}</h3><div class="esaerbox"><img alt="" src="${o.aerial()}"></div></div></div>`],
   o.squad&&['Plantilla',()=>esSquadHtml(o.squad)],
   ['Equipaciones',()=>`${o.brand?`<p class="esbrand">Marca: ${esc(o.brand)}</p>`:''}<div class="eskits4">${o.kits.map(([n,kt,gk])=>`<figure><img alt="" src="${kitShot(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('')}</div>`],
   ['Palmarés',()=>o.palmares]].filter(Boolean);
@@ -12747,7 +12751,7 @@ function preMatch(){
  const st=(clubOf(n[2])&&clubOf(n[2]).stad)||STADS[n[2]]||amb.stadium;
  const etiqueta=/^Stadio\b|^Estadio\b/i.test(st)?st:'Estadio '+st;
  const mods=amb.mods.map(([k,v])=>`${k} ${v>0?'+':''}${Number.isInteger(v)?v:v.toFixed(1)}%`).join(' · ');
- const estrellas='★'.repeat(amb.pressure)+'☆'.repeat(5-amb.pressure);
+ const estrellas=PRES[Math.max(0,Math.min(4,amb.pressure-1))][0];
  cancelAnimationFrame(praf);F=null;
  M={h:n[2],a:n[3],home:n[2]==CLUB[S.club],gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6,bench:Math.max(0,benchMin())};
  screen('match');$('ov').classList.remove('on');$('match').classList.add('pv');$('mh').innerHTML='';$('mp').className='';$('mp').innerHTML='';

@@ -1045,7 +1045,7 @@ const COACH_LOOKS={
  'Luis César Sampedro':{s:1,h:2,st:7,b:0,bc:null,f:4,nat:'España'},
  'Javi Rey':{s:1,h:1,st:2,b:7,bc:1,f:0,nat:'España'},
  'Hansi Flick':{s:0,h:2,st:7,b:0,bc:null,f:0,nat:'Alemania'},
- 'Xabi Alonso':{s:1,h:2,st:7,b:6,bc:2,f:1,nat:'España'},
+ 'José Mourinho':{s:1,h:6,st:7,b:7,bc:6,f:1,nat:'Portugal'},
  'Diego Simeone':{s:1,h:1,st:7,b:7,bc:1,f:2,nat:'Argentina'},
  'Manuel Pellegrini':{s:1,h:3,st:7,b:0,bc:null,f:3,nat:'Chile'},
  'Matías Almeyda':{s:1,h:1,st:3,b:6,bc:1,f:4,nat:'Argentina'},
