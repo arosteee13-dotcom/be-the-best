@@ -26,7 +26,8 @@ nav.hb>#adv{opacity:1;background:#fff;color:#111;font-weight:900;text-transform:
 .cd{background:#17181c;border:1px solid #2a2b31;border-radius:10px;overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column;text-align:left;color:#fff}.cd h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;padding:5px 9px;border-bottom:2px solid var(--ac);background:#1f2026;flex:none}
 #nxm{grid-column:span 4}#news{grid-column:span 5;position:relative}#tbc{grid-column:span 3}.cd.r{grid-column:span 3}#tb{flex:1}#tbc .row{font-size:11px;gap:4px;padding:4px 3px}
 .nx{flex:1;display:flex;align-items:center;gap:8px;padding:6px 10px}.nx>div{flex:1}.nx b{display:block;font-size:30px;line-height:1.1}.nx strong{display:block;font-size:13px}.nx small{font-size:11px;color:#969aa6}
-#art{position:absolute;inset:0}.cap{position:absolute;left:0;right:0;bottom:0;background:#0d0d10e6;padding:6px 10px 7px}.cap h2{font-size:13.5px}.cap p{font-size:10.5px;color:#c9cad1;margin-top:1px}.chips{display:flex;gap:5px;margin-top:5px}.chips span{background:#2a2c33;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800}
+.palm{display:flex;flex-direction:column;gap:9px}.palmHead{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1b2232;border-left:4px solid #ffd21f}.palmHead b{font:900 italic 11px system-ui;letter-spacing:1.2px;text-transform:uppercase}.palmHead span{font:900 italic 10px system-ui;text-transform:uppercase;color:#ffd21f}.palmGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.palmCup{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 7px;background:radial-gradient(ellipse at 50% 25%,#26304a,#0c0f17 75%);border:1px solid #282f42;border-bottom:4px solid #3a4258}.palmCup svg{width:58px;height:78px;display:block;filter:drop-shadow(0 3px 3px #000a)}.palmCup em{position:absolute;right:4px;top:4px;min-width:22px;text-align:center;padding:2px 4px;background:#ffd21f;color:#0c0f17;font:900 italic 13px system-ui;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}.palmCup span{font:800 8px system-ui;letter-spacing:.4px;text-transform:uppercase;text-align:center;line-height:1.25;color:#cfd4e2;min-height:20px}.palmEmpty{display:flex;flex-direction:column;gap:4px;align-items:center;padding:30px 10px;color:#969aa6}.palmEmpty b{font:900 italic 12px system-ui;text-transform:uppercase;color:#fff}.palmEmpty small{font-size:10px}
+#art{position:absolute;inset:0}#news{display:flex;flex-direction:column}#news #art{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}#news #art img{object-fit:contain;background:#0c0f17}#news .cap{position:relative;flex:none;background:#0d0d10}.cap{position:absolute;left:0;right:0;bottom:0;background:#0d0d10e6;padding:6px 10px 7px}.cap h2{font-size:13.5px}.cap p{font-size:10.5px;color:#c9cad1;margin-top:1px}.chips{display:flex;gap:5px;margin-top:5px}.chips span{background:#2a2c33;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800}
 .ag{display:flex;gap:6px;justify-content:space-between;padding:4px 9px;font-size:11.5px;border-top:1px solid #ffffff10;white-space:nowrap}.ag span{overflow:hidden;text-overflow:ellipsis}.ag small{color:#969aa6;flex:none;width:40px}.ag span{flex:1}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:12px}.mid>b{font-size:26px}.mid small{color:#969aa6;font-size:10.5px}
 #bars2{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:4px 9px}#bars2 .br{font-size:11px}#bars2 .br span{width:44px}
@@ -9527,6 +9528,50 @@ lgBindLeagueTips('#cards');
 q('[data-sq]').forEach(b=>b.onclick=()=>openTeam(D.CL[b.dataset.sq]));
 q('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go,c=D.CL[i];open_(`<h1>¿Firmas por el ${tn(c.n)}?</h1><p class="mut">Te mudas a ${c.city}. ${c.role}. ${payK(c.pay)} por semana.</p><div class="ans"><button id="no">Pensarlo</button><button id="si" style="background:var(--ac)">Firmar</button></div>`,c);
 $('no').onclick=()=>$('ov').classList.remove('on');$('si').onclick=()=>{$('ov').classList.remove('on');pickNum(i)}});}
+/* ---- Palmarés histórico y vitrina de trofeos ---- */
+const PALM_T={a:'Serie A',coppa:'Coppa Italia',super:'Supercoppa Italiana',b:'Serie B',c:'Serie C',ucl:'Champions League',uel:'Europa League',uecl:'Conference League',rec:'Recopa de Europa',usc:'Supercopa de Europa',int:'Intercontinental',mun:'Mundial / Intercontinental',ang:'Copa Anglo-Italiana'};
+const PALM_DB=[
+['juve stabia','c3'],['juventus','a36 coppa15 super9 b1 ucl2 uel3 rec1 usc2 int2'],
+['inter(nazionale)?','a20 coppa9 super8 ucl3 uel3 mun3'],['milan','a19 coppa5 super8 b2 ucl7 rec2 usc5 mun4'],
+['genoa','a9 coppa1 b6'],['torino','a7 coppa5 b3'],['bologna','a7 coppa3 b2'],['napoli','a4 coppa6 super3 b1 uel1'],
+['roma','a3 coppa9 super2 b1 uecl1'],['lazio','a2 coppa7 super5 b1 rec1 usc1'],['fiorentina','a2 coppa6 super1 b3 rec1'],
+['cagliari','a1 b1 c1'],['atalanta','coppa1 b6 uel1'],['parma','coppa3 super1 uel2 rec1 usc1'],['venezia','coppa1 b2 c2'],
+['sassuolo','b2 c1'],['como','b3 c4'],['monza','c4'],['lecce','b2 c4'],['udinese','b2 c3'],['frosinone','b1 c2'],
+['sampdoria','a1 coppa4 super1 b1 rec1'],['verona','a1 b3'],['pro vercelli','a7'],['casale','a1'],
+['vicenza','coppa1 b3'],['vado','coppa1'],['palermo','b5 c1'],['bari','b2 c4'],['empoli','b3 c1'],['pescara','b2 c2'],
+['spal','b2 c5'],['reggiana','b1 c4'],['modena','b2 c3'],['cremonese','c3 ang1'],['salernitana','b2 c4'],['cesena','b2 c3'],
+['pisa','b2 c2'],['catanzaro','c3'],['mantova','b1 c3'],['spezia','c3'],['entella','c2'],['s(u|ue)dtirol','c1'],['carrarese','c1'],
+['brescia','b4 c2 ang1'],['catania','b1 c5'],['ravenna','c3'],['potenza','c2']
+].map(([k,v])=>[new RegExp('\\b'+k+'\\b'),v.split(' ').map(x=>{const m=x.match(/^([a-z]+)(\d+)$/);return [m[1],+m[2]]})]);
+function trophySvg(t){
+ const G='#f2c200',GD='#a97f00',GL='#fff0a0',S_='#cfd6e2',SD='#7d8798',SL='#ffffff',K='#15171d';
+ const tri=(x,y,w,h)=>`<path fill="#009246" d="M${x} ${y}h${w/3}v${h}h-${w/3}z"/><path fill="#fff" d="M${x+w/3} ${y}h${w/3}v${h}h-${w/3}z"/><path fill="#ce2b37" d="M${x+2*w/3} ${y}h${w/3}v${h}h-${w/3}z"/>`;
+ const P=(d,f,l=GD)=>`<path d="${d}" fill="${f}" stroke="${l}" stroke-width="1" stroke-linejoin="round"/>`;
+ const L=(d,c,w=2.4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+ let o='';
+ switch(t){
+ case 'a':o=P('M12 14h24l-9 32h-6z',G)+L('M17 20l5 20M24 20v20M31 20l-5 20',GD,1)+P('M10 14l1-9 6 5 7-8 7 8 6-5 1 9z',G)+tri(10,14,28,3)+P('M15 46h18v13H15z','#1f4fa8','#0c2a66')+L('M19 49l7 7M28 48l3 4','#7fa3ea',1);break;
+ case 'coppa':o=L('M15 16C2 12 3 31 17 32M33 16c13-4 12 15-2 16',G)+P('M15 7h18v5l2 6c2 12-2 19-8 23v5h-6v-5c-6-4-10-11-8-23l2-6z',G)+L('M19 17c-1 8 0 13 2 17',GL,2)+'<circle cx="24" cy="24" r="6" fill="#ce2b37"/><circle cx="24" cy="24" r="4" fill="#fff"/><circle cx="24" cy="24" r="2" fill="#009246"/>'+P('M16 46h16v6h4v8H12v-8h4z','#2a241c',K);break;
+ case 'super':o=P('M15 3h18c0 14-3 22-7 26v17h-4V29c-4-4-7-12-7-26z',G)+L('M20 8c0 7 1 12 3 16',GL,2)+P('M13 46h22v14H13z','#e6e3dc','#8c877c')+L('M16 50l8 4 8-3','#b9b3a6',1)+tri(13,56,22,4);break;
+ case 'b':o=P('M22 40C6 38 2 20 6 3c3 8 6 9 8 9-1 5 1 8 4 9 0 5 2 8 6 9z',S_,SD)+P('M26 40c16-2 20-20 16-37-3 8-6 9-8 9 1 5-1 8-4 9 0 5-2 8-6 9z',S_,SD)+P('M21 22h6v26h-6z',SL,SD)+'<circle cx="24" cy="17" r="5" fill="#cfd6e2" stroke="#7d8798"/>'+P('M13 47h22v13H13z','#22252e',K)+tri(13,52,22,3);break;
+ case 'c':o=L('M14 14C3 14 5 28 17 29M34 14c11 0 9 14-3 15',S_)+P('M13 9h22c0 16-4 25-9 28v10h-4V37c-5-3-9-12-9-28z',S_,SD)+L('M18 14c0 8 1 13 3 17',SL,2)+P('M14 47h20v13H14z',K,'#3a3f4d');break;
+ case 'ucl':o=L('M15 11C-3 -1 -2 36 19 38M33 11c18-12 19 25-4 27',S_,3.2)+P('M14 6h20v8c3 14-1 24-7 28v6h-6v-6c-6-4-10-14-7-28z',S_,SD)+L('M19 13c-2 10-1 17 2 23',SL,2.4)+P('M17 48h14v5h4v7H13v-7h4z',S_,SD);break;
+ case 'uel':o=P('M11 4h26l-4 11-2 25H17l-2-25z',S_,SD)+L('M16 34c2-8 6-6 6-14M24 36c0-10 5-8 5-18M32 32c-3-4-1-7 1-11',SD,1.6)+L('M15 11h18',SD,1.4)+P('M14 40h20v20H14z','#e0a526','#8a5f08')+L('M17 46l7 5 7-4M18 55l9-3','#ffdc7a',1);break;
+ case 'uecl':o=P('M9 3h30l-7 20-2 23H18l-2-23z',S_,SD)+L('M13 6c6 12 9 24 8 38M20 4c6 13 8 26 7 40M28 4c5 10 5 21 2 30M11 14h25M15 24h18M17 34h14',SD,1.1)+P('M13 46h22v14H13z','#2b2e35',K)+'<path fill="#00b84f" d="M13 50h22v3H13z"/>';break;
+ case 'rec':o=L('M14 13C3 8 4 25 17 27M34 13c11-5 10 12-3 14',S_)+P('M10 8h28c0 17-6 25-12 27v12h-4V35C16 33 10 25 10 8z',S_,SD)+P('M10 8h28v4H10z',G)+L('M16 17c1 7 2 10 5 13',SL,2)+P('M14 47h20v13H14z','#4a2c1a',K);break;
+ case 'usc':o=P('M14 7h20l-3 17c-1 6-3 9-5 11v12h-4V35c-2-2-4-5-5-11z',S_,SD)+L('M19 13l2 14',SL,2)+P('M16 47h16v5h3v8H13v-8h3z','#1c2f66',K);break;
+ case 'int':case 'mun':o='<circle cx="24" cy="17" r="14" fill="#f2c200" stroke="#a97f00"/>'+L('M10 17h28M24 3c-10 8-10 20 0 28M24 3c10 8 10 20 0 28',GD,1.2)+P('M20 31h8l3 16H17z',G)+P('M13 47h22v13H13z','#14532d',K);break;
+ default:o=L('M15 15C5 15 7 27 18 28M33 15c10 0 8 12-3 13',S_)+P('M14 10h20c0 15-4 22-8 25v12h-4V35c-4-3-8-10-8-25z',S_,SD)+P('M15 47h18v13H15z','#1d3f8f',K)+tri(15,51,18,3);
+ }
+ return `<svg viewBox="0 0 48 64" aria-hidden="true">${o}</svg>`;
+}
+function palmaresHtml(c){
+ const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const name=norm([c.n,tn(c.n)].join(' | ')),r=PALM_DB.find(x=>x[0].test(name));
+ if(!r)return '<div class="palmEmpty"><b>Vitrina vacía</b><small>Este club aún no tiene títulos registrados.</small></div>';
+ const tot=r[1].reduce((n,x)=>n+x[1],0);
+ return `<div class="palm"><div class="palmHead"><b>Palmarés histórico</b><span>${tot} ${tot===1?'título':'títulos'}</span></div><div class="palmGrid">${r[1].map(([t,n])=>`<div class="palmCup">${trophySvg(t)}<em>${n}</em><span>${PALM_T[t]}</span></div>`).join('')}</div></div>`;
+}
 function openTeam(c){
  const idx=D.CL.indexOf(c),tname=CLUB[idx]||c.n,tac=tacOfClub(tname),form=tac.form,sq=squadOf(tname),pl=team(tname).players,divLbl=lgDivLabel(c.div||(S&&S.div)||'B'),clubLogo=lgClubLogo(c.n,34,38);
  const ft=(MOTOR.FORMTAB[form]||MOTOR.FORMTAB['4-4-2']).f,avg=pl.length?Math.round(pl.reduce((s,p)=>s+(p.age||0),0)/pl.length):0;
@@ -9559,8 +9604,8 @@ ${ck.nat?`<div class="sqm-kv"><span>País / edad</span><b>${esc(ck.nat)} · ${ck
   if(!stadURL){const sid=STAD_IDS[tname]||'',rv=D.CL.find(x=>x!==c)||c;const C={stadium:sd.name||c.stad,stadiumId:sid,seed:(c.n.length*31+c.s.length*7)%90+3,home:{n:c.n,a:c.s,c1:c.c,c2:c.c2},away:{n:rv.n,a:rv.s,c1:rv.c,c2:rv.c2}};stadURL=MOTOR.stadiumArt(C)}
   return `<div class="sqm-stad"><div class="sqm-stadview"><img class="sqm-stadimg" alt="" src="${stadURL}"></div><div class="sqm-stadgrid"><div><span>Ciudad</span><b>${sd.city||c.city}</b></div><div><span>Capacidad</span><b>${sd.cap?Number(sd.cap).toLocaleString('de-DE'):'—'}</b></div><div><span>Presión</span><b class="stars">${'★'.repeat(pr)}${'☆'.repeat(5-pr)}</b></div></div></div>`};
  open_(`<div class="sqm-h"><div class="sqm-id"><span class="sqsh">${clubLogo}</span><div><small>Plantilla · ${divLbl}</small><h2>${tn(c.n)}</h2></div></div><button id="sqx" aria-label="Cerrar">×</button></div>
- <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
- const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else box.innerHTML=drawStadium();box.scrollTop=0};
+ <div class="sqm-b"><aside class="sqm-l">${info}</aside><section class="sqm-r"><div class="sqm-tabs" id="sqmTabs"><button class="on" data-sqt="tac">Táctica</button><button data-sqt="pla">Jugadores</button><button data-sqt="kit">Equipación</button><button data-sqt="est">Estadio</button><button data-sqt="pal">Palmarés</button></div><div class="sqm-c" id="sqmC"></div></section></div>`,c,'sqm');
+ const apply=k=>{q('#sqmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.sqt===k));const box=$('sqmC');if(k==='tac')box.innerHTML=drawTac();else if(k==='pla')box.innerHTML=squad(c);else if(k==='kit')box.innerHTML=drawKits();else if(k==='pal')box.innerHTML=palmaresHtml(c);else box.innerHTML=drawStadium();box.scrollTop=0};
  $('sqmTabs').onclick=e=>{const b=e.target.closest('button[data-sqt]');if(b)apply(b.dataset.sqt)};
  $('sqx').onclick=()=>{$('ov').classList.remove('on');if(window.__offerBack){const b=window.__offerBack;window.__offerBack=false;if(typeof b==='function')b();else openOffers()}};
  apply('tac');
@@ -11358,9 +11403,9 @@ function matchPreview(page){
 }
 let teamTab='club';
 function paintTeam(c){const box=$('sq'),nav=$('teamTabs'),v=$('v2'),hasInfo=!!clubInfo(c,'club');v.classList.toggle('no-team-nav',!hasInfo);if(!hasInfo){nav.innerHTML='';box.innerHTML=squad(c,true);return}
- const tabs=[['club','Club'],['pla','Plantilla'],['kit','Equipación'],['sta','Estadio']];
+ const tabs=[['club','Club'],['pla','Plantilla'],['kit','Equipación'],['sta','Estadio'],['pal','Palmarés']];
  nav.innerHTML=tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('');
- let body=teamTab==='pla'?squad(c,true):teamTab==='sta'?stadiumInfo(c):clubInfo(c,teamTab==='kit'?'kit':'club');
+ let body=teamTab==='pla'?squad(c,true):teamTab==='sta'?stadiumInfo(c):teamTab==='pal'?palmaresHtml(c):clubInfo(c,teamTab==='kit'?'kit':'club');
  box.innerHTML=body;
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{teamTab=b.dataset.eqt;paintTeam(c);box.scrollTop=0})}
 let compTab='league',cupRound=0,compCountry='it';
