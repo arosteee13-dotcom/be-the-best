@@ -2236,7 +2236,13 @@ function buildPit(C){
    {const fcols=[h1,h2,'#f4f4f4',mix(h1,'#ffffff',.25)];for(let yy=0;yy<standH;yy+=3)R(c,X(far)-2,yy,4,Math.min(3,standH-yy),fcols[(yy/3|0)%fcols.length]);}
    const xNear=gx+dir*standStart;
    for(let y=6;y<68+MG;y+=9)R(c,X(Math.min(xNear,far)),Y(y),Math.abs(X(far)-X(xNear)),1,'rgba(0,0,0,.18)');
-   if(standC){const xa=X(Math.min(fenceX,far)),xb=X(Math.max(fenceX,far)),sw=Math.max(24,Math.round(standC.width*0.034)),sx=Math.round(standC.width*0.62);c.drawImage(standC,sx,0,sw,82,xa,0,Math.max(1,xb-xa),standH);}
+   if(standC){
+    const xa=X(Math.min(fenceX,far)),xb=X(Math.max(fenceX,far)),w=Math.max(1,xb-xa),sw=Math.max(48,Math.round(82*standH/w)),sx=Math.round(standC.width*0.60);
+    const t=document.createElement('canvas');t.width=82;t.height=sw;const tc=t.getContext('2d');
+    tc.translate(82,0);tc.rotate(Math.PI/2);tc.drawImage(standC,sx,0,sw,82,0,0,sw,82);
+    if(gx===105)c.drawImage(t,xa,0,w,standH);
+    else{c.save();c.translate(xa+w,0);c.scale(-1,1);c.drawImage(t,0,0,w,standH);c.restore();}
+   }
    {
     R(c,X(fenceX)-1,Y(0),2,standH-Y(0),'#dbe2ec');
     for(let y=0,bi=0;y<68+MG-2.4;y+=4.2,bi++){
@@ -2244,14 +2250,6 @@ function buildPit(C){
     }
     for(let y=0;y<68+MG;y+=2.8)R(c,X(fenceX)-1,Y(y),3,2,'#919cab');
    }
-   const bd0=standStart+2*rowD,bd1=bd0+1.9;
-   const bxa=gx+dir*bd0,bxb=gx+dir*bd1,bx0=Math.min(bxa,bxb),bx1=Math.max(bxa,bxb);
-   R(c,X(bx0),Y(13),X(bx1)-X(bx0),Y(55)-Y(13),h2);
-   R(c,X(bx0),Y(13),X(bx1)-X(bx0),1,'rgba(0,0,0,.35)');R(c,X(bx0),Y(55),X(bx1)-X(bx0),1,'rgba(0,0,0,.35)');
-   R(c,X(bx0),Y(24),X(bx1)-X(bx0),1,h1);R(c,X(bx0),Y(44),X(bx1)-X(bx0),1,h1);
-   const sc=2.2,tw=code.length*4*sc,th=8*sc,tc=document.createElement('canvas');tc.width=tw+2;tc.height=th+2;const tq=tc.getContext('2d');
-   txt(tq,code,1,1,'#000',sc);txt(tq,code,0,0,h1,sc);
-   c.save();c.globalAlpha=.92;c.translate(X((bx0+bx1)/2)+th/2,Y(34)-tw/2);c.rotate(Math.PI/2-.16);c.drawImage(tc,0,0);c.restore();
   }
  }
  // valla publicitaria continua de la banda lejana: cierra el rectángulo con las vallas de los fondos
