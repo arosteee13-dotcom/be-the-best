@@ -934,7 +934,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #esSheet .esstadio{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}#esSheet .esstadio.solo{grid-template-columns:1fr;max-width:560px}
 #esSheet .esstadio img{width:100%;display:block;image-rendering:pixelated}
 #esSheet .esplant h3{display:none}
-#esSheet .escard>.escard{margin-top:12px}#esSheet .esaerbox{overflow:hidden;height:clamp(150px,calc(100dvh - 165px),340px);background:#141a28}#esSheet .esaerbox img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.35);transform-origin:50% 45%}
+#esSheet .escard>.escard{margin-top:6px}#esSheet .esres h3{margin-bottom:5px}#esSheet .esres .escoach{padding:4px 10px;margin:0}#esSheet .esres .escoach header{margin-bottom:2px}#esSheet .esres .escoach p{padding:4px 0}#esSheet .espage:has(.esres){padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}#esSheet .esaerbox{overflow:hidden;height:clamp(150px,calc(100dvh - 150px - env(safe-area-inset-bottom)),340px);background:#141a28}#esSheet .esaerbox img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.35);transform-origin:50% 45%}
 </style>
 <style id="pagebox-css">
 
@@ -12149,9 +12149,9 @@ function clubPage(o){
  document.getElementById('esSheet')?.remove();
  const d=document.createElement('div');d.id='esSheet';
  const cl=o.coach&&COACH_LOOKS[o.coach];
- const info=[['Estadio',o.stad],['Ciudad',o.city],['Capacidad',o.cap?(+o.cap).toLocaleString('de-DE'):''],['Presión',o.pr?'★'.repeat(o.pr)+'☆'.repeat(5-o.pr):'']].filter(x=>x[1]);
- const coach=o.coach?`<div class="escard"><h3>Entrenador</h3><div class="escoach"><header>${coachAv(o.coach,54)}<div><b>${esc(o.coach)}</b>${cl&&cl.nat?`<small>${esc(cl.nat)}</small>`:''}</div></header>${o.tac?[['Formación',o.tac.form],['Profundidad',o.tac.depth],['Construcción',o.tac.build]].map(([a,b])=>`<p><span>${a}</span><b>${esc(b)}</b></p>`).join(''):''}</div></div>`:'';
- const tabs=[['Resumen',()=>`<div class="escols"><div class="escard"><h3>Club</h3><div class="escoach">${info.map(([a,b])=>`<p><span>${a}</span><b>${esc(String(b))}</b></p>`).join('')}</div>${coach}</div><div class="escard"><h3>Estadio</h3><div class="esaerbox"><img alt="" src="${o.aerial()}"></div></div></div>`],
+ const info=[['Capacidad',o.cap?(+o.cap).toLocaleString('de-DE'):''],['Presión',o.pr?'★'.repeat(o.pr)+'☆'.repeat(5-o.pr):'']].filter(x=>x[1]);
+ const coach=o.coach?`<div class="escard"><h3>Entrenador</h3><div class="escoach"><header>${coachAv(o.coach,42)}<div><b>${esc(o.coach)}</b>${cl&&cl.nat?`<small>${esc(cl.nat)}</small>`:''}</div></header>${o.tac?[['Formación',o.tac.form],['Profundidad',o.tac.depth],['Construcción',o.tac.build]].map(([a,b])=>`<p><span>${a}</span><b>${esc(b)}</b></p>`).join(''):''}</div></div>`:'';
+ const tabs=[['Resumen',()=>`<div class="escols esres"><div class="escard"><h3>Club</h3><div class="escoach">${info.map(([a,b])=>`<p><span>${a}</span><b>${esc(String(b))}</b></p>`).join('')}</div>${coach}</div><div class="escard"><h3>Estadio${o.stad?' · '+esc(o.stad):''}</h3><div class="esaerbox"><img alt="" src="${o.aerial()}"></div></div></div>`],
   o.squad&&['Plantilla',()=>esSquadHtml(o.squad)],
   ['Equipaciones',()=>`${o.brand?`<p class="esbrand">Marca: ${esc(o.brand)}</p>`:''}<div class="eskits4">${o.kits.map(([n,kt,gk])=>`<figure><img alt="" src="${kitShot(kt,gk)}"><figcaption>${n}</figcaption></figure>`).join('')}</div>`],
   ['Palmarés',()=>o.palmares]].filter(Boolean);
@@ -12888,6 +12888,7 @@ function statsForeignNat(teamName,fallback){return statsForeignTeam(teamName)||f
 function statsRosterPlayer(teamName,name){
  if(teamName===CLUB[S.club]&&name===pname())return {n:name,pos:myPos(),age:fisAge(),ovr:grlOf(S.att),nat:myNat(),look:S.look||newLook('me19',pname(),'es'),num:myNum(),gk:/^POR/.test(myPos()||'')};
  try{const p=team(teamName).players.find(x=>x.n===name);if(p)return {n:p.n,pos:p.pos,age:p.age,ovr:p.ovr,nat:statsForeignNat(teamName,p.nat),look:p.look,num:p.num,gk:/^POR/.test(p.pos||'')}}catch(e){}
+ try{const sq=(LALIGA.concat(LAL2_ALL).find(x=>x.n===teamName)||{}).squad||[],q=sq.find(x=>x[0]===name);if(q)return {n:q[0],pos:q[2].split(' / ')[0],age:null,ovr:q[3],nat:q[4],num:q[1],gk:q[2].split(' / ')[0]==='POR',look:q[9]||{st:q[5],b:q[6],s:q[7],h:q[8],bc:q[6]?q[8]:null,f:0}}}catch(e){}
  return null;
 }
 function statsInfoFor(teamName,name,fallback){
