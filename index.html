@@ -11113,7 +11113,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('ov').cl
 let advancing=false;
 function advanceDays(nx){
  if(advancing)return;
- const from=S.day,matchDay=mday(nx),to=Math.min(matchDay,from+7),days=to-from;if(days<=0)return;
+ const from=S.day,matchDay=mday(nx),step=2+Math.floor(Math.random()*3),to=Math.min(matchDay,from+step),days=to-from;if(days<=0)return;
  const c=D.CL[S.club],mine=CLUB[S.club],opp=nx[2]===mine?nx[3]:nx[2];
  advancing=true;
  open_(`<h1>Avanzando...</h1><p class="advsub">${to>=matchDay?`Jornada ${1+(S.round||0)} · ${tn(opp)} · ${corta(to)}`:`Próximo partido: ${tn(opp)} · ${corta(matchDay)}`}</p><div class="advlist" id="advlist"></div><div class="advbar"><i id="advfill"></i></div>`,c,'adv');
