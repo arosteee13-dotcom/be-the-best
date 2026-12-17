@@ -25,9 +25,32 @@ const LALIGA=[
 {n:'Málaga CF',s:'MAL',id:2830,str:71,c:['#3fa0e8','#ffffff'],city:'Málaga',stad:'La Rosaleda',cap:30044,pr:4,palm:'seg4',st:{tiers:2,p:12,roof:'NS',rs:'flat',rc:'#e4e9ee',fac:'#7f9ab3',seats:['#3fa0e8','#f2f2f2']}}
 ];
 LALIGA.forEach((t,i)=>t.sid='es_'+i);
+/* Entrenadores 2026/27: [nombre, formación, profundidad, construcción], en el orden de LALIGA */
+[
+["Hansi Flick", "4-2-3-1", "85 / Muy Alta", "Posesión / Presión tras pérdida"],
+["Xabi Alonso", "4-3-3 contención", "72 / Alta", "Equilibrado / Transiciones rápidas"],
+["Diego Simeone", "5-3-2 / 4-4-2", "48 / Media-Baja", "Contragolpe / Bloque compacto"],
+["Manuel Pellegrini", "4-2-3-1", "62 / Media-Alta", "Posesión / Pases cortos"],
+["Matías Almeyda", "4-2-3-1", "70 / Alta", "Presión intensa / Vertical"],
+["Sergio Francisco", "4-3-3 contención", "74 / Alta", "Posesión / Salida elaborada"],
+["Ernesto Valverde", "4-2-3-1", "75 / Alta", "Presión alta / Transiciones rápidas"],
+["Marcelino García Toral", "4-4-2", "55 / Media", "Equilibrado / Contragolpe rápido"],
+["Eduardo Coudet", "4-2-3-1", "68 / Alta", "Presión alta / Directo por bandas"],
+["José Alberto López", "4-2-3-1", "65 / Media-Alta", "Equilibrado / Vertical"],
+["Antonio Hidalgo", "4-2-3-1", "60 / Media-Alta", "Equilibrado / Pases cortos"],
+["Alessio Lisci", "4-3-3 ofensivo", "64 / Media-Alta", "Equilibrado / Centros al área"],
+["Manolo González", "4-4-2", "46 / Media-Baja", "Directo / Contragolpe"],
+["Íñigo Pérez", "4-2-3-1", "78 / Alta", "Presión muy alta / Vertical"],
+["Carlos Corberán", "4-2-3-1", "62 / Media-Alta", "Equilibrado / Presión organizada"],
+["Claudio Giráldez", "3-4-2-1", "72 / Alta", "Posesión / Juego asociativo"],
+["Julián Calero", "4-4-2", "50 / Media", "Equilibrado / Transiciones rápidas"],
+["José Bordalás", "4-4-2", "42 / Media-Baja", "Directo / Balones largos"],
+["Eder Sarabia", "4-3-3 contención", "75 / Alta", "Posesión / Salida desde atrás"],
+["Sergio Pellicer", "4-2-3-1", "54 / Media", "Equilibrado / Bloque compacto"]
+].forEach(([n,form,depth,build],i)=>LALIGA[i].coach={n,form,depth,build});
 const LALIGA_LOGO='https://img.sofascore.com/api/v1/unique-tournament/8/image';
-function lalCal(){
- const n=LALIGA.length,a=[...Array(n).keys()],half=[];
+function lalCal(L){
+ const n=(L||LALIGA).length,a=[...Array(n).keys()],half=[];
  for(let r=0;r<n-1;r++){
   const rd=[];for(let i=0;i<n/2;i++){const x=a[i],y=a[n-1-i];rd.push((i?i+r:r)%2?[y,x]:[x,y])}
   half.push(rd);a.splice(1,0,a.pop());
@@ -35,17 +58,19 @@ function lalCal(){
  return half.concat(half.map(rd=>rd.map(([h,v])=>[v,h])));
 }
 const LALIGA_CAL=lalCal();
-function lalScore(season,r,h,a){
- let s=(season*1000003+r*7919+h*104729+a*1299709+12345)>>>0;
+function lalScore(season,r,h,a,L){
+ L=L||LALIGA;
+ let s=(season*1000003+r*7919+h*104729+a*1299709+12345+(L===LALIGA?0:777))>>>0;
  const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
  rnd();const po=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=rnd()}while(p>L);return Math.min(7,k-1)};
- const d=(LALIGA[h].str-LALIGA[a].str)/26;
+ const d=(L[h].str-L[a].str)/26;
  return[po(1.45*Math.exp(d)),po(1.1*Math.exp(-d))];
 }
-function lalTable(season,rounds){
- const t=LALIGA.map((c,i)=>({i,n:c.n,id:c.id,pj:0,w:0,d:0,l:0,gf:0,gc:0,pts:0}));
- for(let r=0;r<Math.min(rounds,38);r++)for(const[h,a]of LALIGA_CAL[r]){
-  const[x,y]=lalScore(season,r,h,a),H=t[h],A=t[a];
+function lalTable(season,rounds,L,CAL){
+ L=L||LALIGA;CAL=CAL||LALIGA_CAL;
+ const t=L.map((c,i)=>({i,n:c.n,id:c.id,pj:0,w:0,d:0,l:0,gf:0,gc:0,pts:0}));
+ for(let r=0;r<Math.min(rounds,CAL.length);r++)for(const[h,a]of CAL[r]){
+  const[x,y]=lalScore(season,r,h,a,L),H=t[h],A=t[a];
   H.pj++;A.pj++;H.gf+=x;H.gc+=y;A.gf+=y;A.gc+=x;
   if(x>y){H.w++;A.l++;H.pts+=3}else if(x<y){A.w++;H.l++;A.pts+=3}else{H.d++;A.d++;H.pts++;A.pts++}
  }
@@ -108,9 +133,10 @@ const LALIGA_STARS=[
 'Iñaki Peña,es|David Affengruber,at|Aleix Febas,es|Germán Valera,es|André Silva,pt|Rafa Mir,es',
 'Alfonso Herrero,es|Einar Galilea,es|David Larrubia,es|Joaquín Muñoz,es|Chupe,es|Adrián Niño,es'
 ];
-function lalStatsFrom(ms){
+function lalStatsFrom(ms,L,STARS){
+ L=L||LALIGA;STARS=STARS||LALIGA_STARS;
  const POS=['POR','DFC','MC','ED','DC','EI'],WG=[0,7,14,26,38,21],WA=[1,10,32,34,12,28],out={},sq={};
- LALIGA_STARS.forEach((s,i)=>{sq[LALIGA[i].n]=s.split('|').map((x,j)=>{const[name,nat]=x.split(','),r={name,nat,pos:POS[j],team:LALIGA[i].n,gk:j===0,pj:0,g:0,pg:0,ast:0,ga:0,cs:0,yc:0,rc:0,rtS:0,rtN:0,min:0};out[i+':'+j]=r;return r})});
+ STARS.forEach((s,i)=>{sq[L[i].n]=s.split('|').map((x,j)=>{const[name,nat]=x.split(','),r={name,nat,pos:POS[j],team:L[i].n,gk:j===0,pj:0,g:0,pg:0,ast:0,ga:0,cs:0,yc:0,rc:0,rtS:0,rtN:0,min:0};out[i+':'+j]=r;return r})});
  for(const m of ms){
   const rnd=esRand('st:'+m.key);
   [m.h,m.a].forEach((tm,e)=>{
@@ -136,16 +162,7 @@ function lalStatsFrom(ms){
  return out;
 }
 /* ---------- Copa del Rey y Supercopa de España ---------- */
-/* Segunda (LaLiga Hypermotion) 2026/27: participa en la Copa */
-const SEGUNDA=[
-['CD Castellón',5067,66,'#1b1b1b'],['UD Almería',2858,69,'#e30613'],['Granada CF',33779,68,'#c8102e'],['Girona FC',24264,70,'#cd2534'],
-['RCD Mallorca',2826,70,'#e20613'],['Burgos CF',2854,64,'#2b2b2b'],['SD Eibar',2839,65,'#9b1b30'],['Córdoba CF',2850,64,'#00843d'],
-['UD Las Palmas',6577,67,'#e8c400'],['Real Valladolid',2831,66,'#5c2d91'],['Real Oviedo',2851,69,'#0046ad'],['Sporting de Gijón',2852,65,'#e2001a'],
-['CD Tenerife',2822,63,'#1d4f9c'],['CE Sabadell',24335,60,'#1f5fa8'],['CD Eldense',47321,60,'#b5121b'],['FC Andorra',324871,62,'#1b3e93'],
-['CD Leganés',2845,65,'#1c4fa1'],['Albacete Balompié',2848,62,'#8d8d8d'],['Celta Fortuna',24336,58,'#6aa9da'],['Real Sociedad B',24360,58,'#0067b1'],
-['Cádiz CF',4488,64,'#d9b800'],['AD Ceuta FC',2869,58,'#333333']
-].map(([n,id,str,col])=>({n,id,str,c:[col,'#ffffff']}));
-function esTeamOf(n){return LALIGA.find(t=>t.n===n)||SEGUNDA.find(t=>t.n===n)||null}
+function esTeamOf(n){return LALIGA.find(t=>t.n===n)||LAL2_ALL.find(t=>t.n===n)||null}
 const esIs1=n=>LALIGA.some(t=>t.n===n);
 function esRand(key){
  let z=2166136261;for(let i=0;i<key.length;i++){z^=key.charCodeAt(i);z=Math.imul(z,16777619)}z>>>=0;
@@ -172,7 +189,7 @@ function esTie(key,a,b){
 }
 /* dias desde el 31 de julio */
 const ES_COPA_ROUNDS=[
- {k:'r1',short:'1ª ronda',date:89,note:'Partido único'},
+ {k:'r1',short:'Ronda previa',date:89,note:'Partido único'},
  {k:'r32',short:'Dieciseisavos',date:138,note:'Partido único'},
  {k:'r16',short:'Octavos',date:167,note:'Partido único'},
  {k:'qf',short:'Cuartos',date:187,note:'Partido único'},
@@ -180,7 +197,7 @@ const ES_COPA_ROUNDS=[
  {k:'final',short:'Final',date:267,note:'Partido único · campo neutral'}
 ];
 const ES_SUPER={semi1:159,semi2:160,final:163,venue:'King Abdullah Sports City · Yeda'};
-const ES_COMP_NAMES={liga:'LaLiga',cdr:'Copa del Rey',sce:'Supercopa de España'};
+const ES_COMP_NAMES={liga:'LaLiga',liga2:'LaLiga 2',cdr:'Copa del Rey',sce:'Supercopa de España'};
 const esCopaMemo={},esSuperMemo={};
 function esSuperTeams(season){
  if(season<=0)return{ligaC:'FC Barcelona',ligaS:'Real Madrid',copaC:'Atlético de Madrid',copaS:'Athletic Club'};
@@ -194,13 +211,13 @@ function esSuperTeams(season){
 function esCopa(season){
  if(esCopaMemo[season])return esCopaMemo[season];
  const T=esSuperTeams(season),ex=[T.ligaC,T.ligaS,T.copaC,T.copaS],R=esRand('copa'+season);
- const seg=SEGUNDA.slice().sort((x,y)=>y.str-x.str).map(t=>t.n),key=(k,i)=>`cdr${season}:${k}:${i}`;
+ const Z=lal2Of(season),low0=Z.L.concat(Z.PF).filter(t=>!t.fil).map(t=>t.n),key=(k,i)=>`cdr${season}:${k}:${i}`;
  const host=(x,y)=>esIs1(x)===esIs1(y)?(R()<.5?[x,y]:[y,x]):(esIs1(x)?[y,x]:[x,y]);
  const play=(k,pairs)=>pairs.map(([x,y],i)=>{const[h,a]=host(x,y);return esSingle(key(k,i),h,a,false)});
  const pairUp=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
  const rounds={};
- rounds.r1=play('r1',pairUp(esShuffle(seg.slice(2),R)));
- const rest=LALIGA.map(t=>t.n).filter(n=>!ex.includes(n)).concat(seg.slice(0,2),rounds.r1.map(m=>m.win));
+ rounds.r1=play('r1',pairUp(esShuffle(low0,R)));
+ const rest=LALIGA.map(t=>t.n).filter(n=>!ex.includes(n)).concat(rounds.r1.map(m=>m.win));
  const low=esShuffle(rest.filter(n=>!esIs1(n)),R),high=esShuffle(rest.filter(esIs1),R),pairs=ex.map(n=>[n,low.shift()]);
  while(low.length&&high.length)pairs.push([high.shift(),low.shift()]);
  pairs.push(...pairUp(high.concat(low)));
@@ -221,6 +238,9 @@ function esPlayedMatches(season,id,round,day){
  const out=[];
  if(id==='liga'){
   for(let k=0;k<Math.min(round,38);k++)for(const[h,a]of LALIGA_CAL[k]){const[gh,ga]=lalScore(season,k,h,a);out.push({h:LALIGA[h].n,a:LALIGA[a].n,gh,ga,key:`l${season}:${k}:${h}:${a}`})}
+ }else if(id==='liga2'){
+  const L2=lal2Of(season).L;
+  for(let k=0;k<lal2Played(round);k++)for(const[h,a]of LALIGA2_CAL[k]){const[gh,ga]=lalScore(season,k,h,a,L2);out.push({h:L2[h].n,a:L2[a].n,gh,ga,key:`m${season}:${k}:${h}:${a}`})}
  }else if(id==='cdr'){
   const c=esCopa(season);
   for(const R of ES_COPA_ROUNDS){
@@ -233,3 +253,102 @@ function esPlayedMatches(season,id,round,day){
  }
  return out;
 }
+
+/* ---------- LaLiga 2 (2026/27) ---------- */
+const LALIGA2_LOGO='https://img.sofascore.com/api/v1/unique-tournament/54/image';
+const LALIGA2=(function(){
+ const k=(c1,c2,sh,so,x)=>Object.assign({c1,c2,short:sh||c1,sock:so||c1},x||{});
+ const g=(c1,c2)=>k(c1,c2,c1,c1,{long:1});
+ const p=(d,a,b,sh,so,x)=>k(a,b,sh,so,Object.assign({d,ma:a,m2:a,cu:b},x||{}));
+ const st=(a,b,sh,so,x)=>p(2,a,b,sh,so,x);
+ const W='#f4f4f4',N='#111114',M='#101c42',R_='#d8232a',G='#d9b44a',B='#1451c4',Y='#f5d21f',V='#1f9d4a',O='#ff7a14',L_='#a6e22e',GR='#7a1230',P_='#5b2a86';
+ const e=(c)=>k(c[0],c[1],null,null,c[2]?{esc:c[2]}:null);
+ const roof='#f1f3f5';
+ const T=(n,s,id,str,c,city,stad,cap,pr,palm,st_,kits,x)=>Object.assign({n,s,id,str,c,city,stad,cap,pr,palm,st:st_,kits,marca:'',d2:1},x||{});
+ const Q=(tiers,rf,seats,fac,x)=>Object.assign({tiers,p:12,roof:rf,rs:'flat',rc:roof,fac,seats},x||{});
+ return [
+ T('CD Castellón','CAS',5067,66,['#1b1b1b',W],'Castellón','Estadio Municipal de Castalia',15500,3,'seg2 pf2 sf7',Q(2,'NSWE',[W,N],'#c7c9cc'),[st(W,N,N,W),e([O,N]),e([M,W]),g(V,W)]),
+ T('UD Almería','ALM',2858,69,['#e30613',W],'Almería','UD Almería Stadium',18331,3,'seg2 pf1 sf2',Q(2,'NS',[R_,W],'#b9bec6',{rs:'wave',rc2:'#d5dae1'}),[st(R_,W,R_,W),e([M,R_]),e([N,R_]),g(Y,N)]),
+ T('Granada CF','GRA',33779,68,['#c8102e',W],'Granada','Nuevo Los Cármenes',19336,3,'seg4 pf3 sf3',Q(2,'NSWE',[R_,W],'#c0b9b0'),[p(4,R_,W,M,R_),e(['#0f2a5c',W]),e([V,W]),g(O,N)]),
+ T('Girona FC','GIR',24264,70,['#cd2534',W],'Girona','Estadi Municipal de Montilivi',14624,3,'pf1 sf5',Q(1,'N',[R_,W],'#a9adb4',{open:1}),[st(R_,W,R_,W),e([Y,M]),e([N,'#f07ab5']),g(L_,N)]),
+ T('RCD Mallorca','MLL',2826,70,['#e20613','#111114'],'Palma','Estadi Mallorca Son Moix',23142,4,'cdr1 sce1 seg2 pf2 sf6',Q(2,'NSWE',[R_,N],'#8f2a2e'),[k(R_,N,N,N),e([W,R_]),e([N,G]),g('#6ec6f0',N)]),
+ T('Burgos CF','BUR',2854,64,['#2b2b2b',W],'Burgos','Estadio Municipal de El Plantío',12194,2,'pf2 sf8',Q(1,'NSW',[W,N],'#9da2aa'),[k(W,N,N,W),e([N,W]),e(['#8a1a4f',W]),g(Y,N)]),
+ T('SD Eibar','EIB',2839,65,['#9b1b30',M],'Eibar','Estadio Municipal de Ipurua',8164,3,'seg1 pf3 sf7',Q(1,'NSWE',[M,GR],'#7d6a72',{env:'tall'}),[st(M,GR,M,M),e([W,GR,M]),e([V,N]),g(O,N)]),
+ T('Córdoba CF','COR',2850,64,['#00843d',W],'Córdoba','Estadio Nuevo Arcángel',21822,3,'pf2 sf1',Q(2,'NSW',[V,W],'#b4bdb6',{open:1}),[st('#0b9b4a',W,W,'#0b9b4a'),e([N,V]),e([R_,W]),g(Y,N)]),
+ T('UD Las Palmas','LPA',6577,67,['#e8c400',B],'Las Palmas','Estadio de Gran Canaria',32400,4,'seg4 pf2',Q(2,'NSWE',[Y,B],'#aebbd0',{p:4}),[k(Y,B,B,Y),e([M,Y]),e([W,B]),g(V,W)]),
+ T('Real Valladolid','VLL',2831,66,['#5c2d91',W],'Valladolid','Estadio José Zorrilla',27618,4,'seg3 sf4 cli1',Q(2,'NSWE',[P_,W],'#b5adbf',{p:4}),[st(P_,W,P_,W),e(['#35195a',W]),e([N,'#9a63d8']),g(O,N)]),
+ T('Real Oviedo','OVI',2851,69,['#0046ad',W],'Oviedo','Estadio Carlos Tartiere',30500,4,'seg5 pf1 sf4',Q(2,'NSWE',[B,'#2b6fe0'],'#8fa1bd'),[k(B,W,W,B),e([W,B]),e([N,G]),g(V,W)]),
+ T('Sporting de Gijón','SPO',2852,65,['#e2001a',W],'Gijón','El Molinón-Enrique Castro Quini',29029,4,'seg5',Q(2,'NSWE',[R_,W],'#b9433f'),[st(R_,W,B,B),e([M,W]),e([W,N]),g(Y,N)]),
+ T('CD Tenerife','TEN',2822,63,['#1d4f9c',W],'Santa Cruz de Tenerife','Heliodoro Rodríguez López',22824,3,'seg1 pf2 sf1',Q(2,'NS',[B,W],'#a9b7cc',{rs:'wave',rc2:'#d5dde9'}),[k(W,B,B,W),e([B,W]),e(['#f07ab5',N]),g(V,W)]),
+ T('CE Sabadell','SAB',24335,60,['#1f5fa8',W],'Sabadell','Estadi de la Nova Creu Alta',11981,2,'seg2 pf2 sf4',Q(1,'N',[B,W],'#a6a39c',{open:1}),[p(6,B,W,W,B),e([N,G]),e([R_,W]),g(Y,N)]),
+ T('CD Eldense','ELD',47321,60,['#b5121b',M],'Elda','Nuevo Pepico Amat',4036,1,'pf1 sf12',Q(1,'N',[M,GR],'#8d8791',{open:1,low:'SWE'}),[st(M,GR,M,M),e([W,GR,M]),e([Y,N]),g(V,W)]),
+ T('FC Andorra','AND',324871,62,['#1b3e93',Y],'Andorra','Estadi Nacional / Nou Estadi Encamp',5300,1,'pf1 sf1',Q(1,'N',[B,Y,R_],'#8e959c',{open:1,low:'SWE',env:'mount'}),[k(B,Y,B,B,{d:14,ma:R_,m2:R_,cu:Y}),k(W,B,W,W,{d:12,ma:Y,m2:R_,cu:B}),e([N,Y]),g(L_,N)]),
+ T('CD Leganés','LEG',2845,65,['#1c4fa1',W],'Leganés','Estadio Municipal de Butarque',12454,3,'seg1 pf1 sf1',Q(1,'N',[B,W],'#8fa3c2',{open:1}),[st(B,W,B,W),e(['#3f7d2c',W]),e([P_,N]),g(O,N)]),
+ T('Albacete Balompié','ALB',2848,62,['#8d8d8d',W],'Albacete','Estadio Carlos Belmonte',17524,3,'seg2 pf2 sf8',Q(2,'N',[W,N],'#b9bdc2',{p:6,open:1}),[k(W,N,W,W,{esc:R_}),e([N,W]),e([R_,W]),g(B,W)]),
+ T('RC Celta Fortuna','CFO',24336,58,['#6aa9da',W],'Vigo','Estadio Municipal de Barreiro',4500,1,'pf1 sf4',Q(1,'N',['#8ac3ee','#6aa9da'],'#8aa0b0',{open:1,low:'SWE'}),[k('#8ac3ee',W),e(['#0e1a3d','#8ac3ee']),e([W,'#8ac3ee']),g('#f07ab5',N)],{fil:1}),
+ T('Real Sociedad B','RSB',24360,58,['#0067b1',W],'San Sebastián','Zubieta (Campo José Luis Orbegozo)',2500,1,'pf1 sf6',Q(1,'N',[B,W],'#7fa06e',{open:1,low:'SWE',env:'hills'}),[st(B,W,W,B),e([N,'#8ac3ee']),e([GR,W]),g(O,N)],{fil:1}),
+ T('Cádiz CF','CAD',4488,64,['#d9b800',B],'Cádiz','Estadio Nuevo Mirandilla',20724,4,'seg1 pf4 sf2',Q(2,'NSWE',[Y,B],'#b7ab62'),[k(Y,B,B,Y),e([M,Y]),e([N,Y]),g(V,W)]),
+ T('AD Ceuta FC','CEU',2869,58,['#333333',W],'Ceuta','Estadio Municipal Alfonso Murube',6500,2,'pf1 sf2',Q(1,'N',[W,N],'#a9a8a2',{open:1,low:'SWE'}),[k(W,N,W,W),e([N,W]),e([R_,W]),g(Y,N)])
+ ];
+})();
+/* Primera Federación: suben a LaLiga 2 por los cuatro descendidos de cada temporada */
+const ES_PF=(function(){
+ const k=(c1,c2,sh,so,x)=>Object.assign({c1,c2,short:sh||c1,sock:so||c1},x||{}),g=(c1,c2)=>k(c1,c2,c1,c1,{long:1});
+ const W='#f4f4f4',N='#111114',M='#101c42',R_='#d8232a',G='#d9b44a',B='#1451c4',GA='#8d1230';
+ const T=(n,s,id,str,c,city,stad,cap,pr,palm,q,kits)=>({n,s,id,str,c,city,stad,cap,pr,palm,st:Object.assign({p:12,rs:'flat',rc:'#f1f3f5'},q),kits,marca:'',d2:1});
+ return [
+ T('Real Murcia CF','MUR',4487,57,[R_,W],'Murcia','Estadio Enrique Roca de Murcia',31179,3,'seg8 pf3 sf6',{tiers:2,roof:'NSWE',seats:[R_,W],fac:'#b9555a'},[k(R_,W),k(W,R_),k(N,G),g('#1f9d4a',W)]),
+ T('Hércules CF','HER',2877,56,[B,W],'Alicante','Estadio José Rico Pérez',29500,3,'seg3 pf2 sf5',{tiers:2,low:'SWE',roof:'N',open:1,seats:[B,W],fac:'#9fb0cc'},[k(B,W,N,B,{d:2,ma:B,m2:B,cu:W}),k(N,B,null,null,{esc:W}),k(R_,'#f5d21f'),g('#ff7a14',N)]),
+ T('Gimnàstic de Tarragona','NAS',2840,56,[GA,W],'Tarragona','Nou Estadi Costa Daurada',14591,2,'pf1 sf7',{tiers:1,low:'SWE',roof:'N',open:1,seats:[GA,W],fac:'#a08a8e'},[k(GA,W,W,GA),k(W,GA),k(N,G),g('#f5d21f',N)]),
+ T('FC Cartagena','CAR',24329,55,['#1b1b1b',W],'Cartagena','Estadio Municipal Cartagonova',15105,2,'pf4 sf2',{tiers:1,roof:'NSWE',seats:[W,N],fac:'#c7c9cc'},[k(W,N,N,W,{d:2,ma:W,m2:W,cu:N}),k(R_,W),k(M,G),g('#1f9d4a',W)])
+ ];
+})();
+const LAL2_ALL=LALIGA2.concat(ES_PF);
+LAL2_ALL.forEach((t,i)=>t.sid='es_'+(LALIGA.length+i));
+const LALIGA2_CAL=lalCal(LALIGA2);
+/* Entrenadores 2026/27, en el orden de LAL2_ALL */
+[
+["Johan Plat", "3-4-2-1", "82 / Muy Alta", "Posesión / Presión agresiva"],
+["Rubi", "4-2-3-1", "66 / Media-Alta", "Posesión / Juego ofensivo"],
+["Pacheta", "4-2-3-1", "68 / Alta", "Equilibrado / Centros y presión alta"],
+["Míchel Sánchez", "4-2-3-1", "76 / Alta", "Posesión / Salida elaborada"],
+["Jagoba Arrasate", "4-2-3-1", "62 / Media-Alta", "Equilibrado / Vertical"],
+["Luis Miguel Ramis", "4-4-2", "48 / Media-Baja", "Equilibrado / Bloque sólido"],
+["Beñat San José", "4-2-3-1", "65 / Media-Alta", "Posesión / Presión tras pérdida"],
+["Iván Ania", "4-2-3-1", "72 / Alta", "Posesión / Juego asociativo"],
+["Luis García", "4-3-3 contención", "74 / Alta", "Posesión / Pases cortos"],
+["Guillermo Almada", "4-2-3-1", "75 / Alta", "Presión muy alta / Vertical"],
+["Veljko Paunović", "4-2-3-1", "60 / Media-Alta", "Equilibrado / Transiciones rápidas"],
+["Asier Garitano", "4-4-2", "46 / Media-Baja", "Directo / Orden defensivo"],
+["Álvaro Cervera", "4-4-2", "42 / Media-Baja", "Contragolpe / Balones largos"],
+["Ferran Costa", "4-2-3-1", "62 / Media-Alta", "Equilibrado / Presión organizada"],
+["José Luis Oltra", "4-2-3-1", "55 / Media", "Equilibrado / Juego por bandas"],
+["Ibai Gómez", "4-3-3 contención", "74 / Alta", "Posesión / Salida desde atrás"],
+["Paco López", "4-4-2", "58 / Media", "Equilibrado / Transiciones rápidas"],
+["Alberto González", "4-2-3-1", "56 / Media", "Equilibrado / Pases cortos"],
+["Fredi Álvarez", "3-4-2-1", "70 / Alta", "Posesión / Cantera asociativa"],
+["Ion Ansotegi", "4-3-3 contención", "72 / Alta", "Posesión / Presión tras pérdida"],
+["Gaizka Garitano", "4-4-2", "48 / Media-Baja", "Directo / Centros laterales"],
+["José Juan Romero", "4-2-3-1", "68 / Alta", "Posesión / Juego valiente"],
+["Joseba Etxeberria", "4-2-3-1", "65 / Media-Alta", "Equilibrado / Vertical"],
+["Rubén Torrecilla", "4-2-3-1", "60 / Media-Alta", "Equilibrado / Juego directo"],
+["Luis César Sampedro", "4-2-3-1", "56 / Media", "Equilibrado / Pases cortos"],
+["Javi Rey", "4-2-3-1", "58 / Media", "Equilibrado / Bloque compacto"]
+].forEach(([n,form,depth,build],i)=>LAL2_ALL[i].coach={n,form,depth,build});
+/* Plantel de cada temporada: bajan los cuatro últimos y suben los cuatro de Primera Federación */
+const lal2Memo=[{L:LALIGA2,PF:ES_PF}];
+function lal2Of(season){
+ for(let s=lal2Memo.length;s<=season;s++){
+  const p=lal2Memo[s-1],down=lalTable(s-1,42,p.L,LALIGA2_CAL).slice(-4).map(r=>p.L[r.i]);
+  lal2Memo.push({L:p.L.filter(t=>!down.includes(t)).concat(p.PF),PF:down});
+ }
+ return lal2Memo[Math.max(0,season)];
+}
+/* La liga tiene 42 jornadas: avanza en proporción a las 38 del calendario del jugador */
+function lal2Played(round){return Math.min(42,Math.round((round||0)*42/38))}
+const LALIGA2_STARS=(function(){
+ const F='Álex,Dani,Sergio,Pablo,Javi,David,Iker,Marcos,Rubén,Adrián,Hugo,Mario,Raúl,Diego,Iván,Álvaro,Carlos,Jorge,Víctor,Unai,Nico,Óscar,Borja,Samuel'.split(','),
+  A='García,López,Martínez,Sánchez,Pérez,Gómez,Ruiz,Díaz,Moreno,Álvarez,Romero,Navarro,Torres,Gil,Serrano,Blanco,Molina,Ortega,Delgado,Castro,Ortiz,Rubio,Marín,Sanz,Iglesias,Medina,Garrido,Cortés,Vidal,Lozano'.split(',');
+ const R=esRand('laliga2-nombres'),used=new Set();
+ return LAL2_ALL.map(()=>Array.from({length:6},()=>{let n;do{n=F[R()*F.length|0]+' '+A[R()*A.length|0]}while(used.has(n));used.add(n);return n+',es'}).join('|'));
+})();
