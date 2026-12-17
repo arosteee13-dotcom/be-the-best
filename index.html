@@ -2727,6 +2727,7 @@ function buildAerialEntella(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta principal (con el nombre) y fondo opuesto
  R(x,cx-72,cy-53,144,15,'#eef2f5');
  R(x,cx-72,cy-52,144,12,mix(hc,'#000000',.28));
@@ -2870,6 +2871,7 @@ function buildAerialVicenza(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta principal blanca con VICENZA y fondo rojo con 1902
  R(x,cx-72,cy-53,144,15,'#f5f6f8');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#e2e5e9');
@@ -3011,6 +3013,7 @@ function buildAerialEmpoli(C){
   R(x,a,fy+10,15,1,L);R(x,a,fy+46,15,1,L);R(x,gx+d*15,fy+10,1,37,L);
   R(x,a,fy+18,5,1,L);R(x,a,fy+38,5,1,L);R(x,gx+d*5,fy+18,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca con EMPOLI y fondo azul con 1920
  R(x,cx-72,cy-53,144,15,'#f4f6f8');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#d8e0e8');
@@ -3141,6 +3144,7 @@ function buildAerialCatanzaro(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta clara con CATANZARO y fondo abierto rojo con 1929
  R(x,cx-72,cy-53,144,15,'#d5d9df');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#eef1f4');
@@ -3277,6 +3281,7 @@ function buildAerialPadova(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca con 1910 y fondo gris con PADOVA
  R(x,cx-72,cy-53,144,15,'#f5f6f8');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#e4e8ec');
@@ -3405,6 +3410,7 @@ function buildAerialJuveStabia(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // rótulos de la entidad
  R(x,cx-50,cy-57,100,15,'#1d4fa0');
  R(x,cx-50,cy-57,100,1,'#f2c200');R(x,cx-50,cy-43,100,1,'#f2c200');
@@ -3531,6 +3537,7 @@ function buildAerialArezzo(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // tribuna principal granate con AREZZO
  R(x,cx-72,cy-58,144,18,mar);
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-56,7,14,'#9b2b49');
@@ -3663,6 +3670,7 @@ function buildAerialCremonese(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubiertas blancas con CREMONESE y 1903
  R(x,cx-72,cy-53,144,15,'#f5f6f8');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#e1e6eb');
@@ -3800,6 +3808,7 @@ function buildAerialVerona(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // rótulo superior
  R(x,cx-55,cy-59,110,11,'#1d4fa0');
  R(x,cx-55,cy-59,110,1,'#f2c200');R(x,cx-55,cy-49,110,1,'#f2c200');
@@ -3923,6 +3932,7 @@ function buildAerialCesena(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca con CESENA y fachada naranja con MANUZZI
  R(x,cx-72,cy-53,144,15,'#f5f6f8');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-52,7,12,'#e1e6eb');
@@ -4063,7 +4073,7 @@ function buildAerialSampdoria(C){
   }
  };
  drawFans(cx-102,cy-59,204,17);drawFans(cx-102,cy+42,204,17);
- drawFans(cx-102,cy-42,33,84);drawFans(cx+69,cy-42,33,84);
+ drawFans(cx-102,cy-47,33,94);drawFans(cx+69,cy-47,33,94);
  for(let X=cx-84;X<cx+86;X+=42){R(x,X,cy-59,2,17,'#171b22');R(x,X,cy+42,2,17,'#171b22');}
  for(let Y=cy-24;Y<cy+28;Y+=24){R(x,cx-102,Y,33,2,'#171b22');R(x,cx+69,Y,33,2,'#171b22');}
  const roofPanel=(x0,y0,w,h)=>{
@@ -4072,7 +4082,7 @@ function buildAerialSampdoria(C){
   else{for(let i=0;i<h-2;i+=17){line(x,x0+1,y0+i,x0+w-2,y0+i+8,'#c2ccd7');line(x,x0+w-2,y0+i+8,x0+1,y0+i+16,'#c2ccd7');}}
  };
  roofPanel(cx-115,cy-72,230,13);roofPanel(cx-115,cy+59,230,13);
- roofPanel(cx-115,cy-59,13,118);roofPanel(cx+102,cy-59,13,118);
+ roofPanel(cx-115,cy-64,13,128);roofPanel(cx+102,cy-64,13,128);
  const tower=(tx,ty)=>{
   R(x,tx+2,ty+3,15,15,'rgba(0,0,0,.25)');
   R(x,tx,ty,16,16,'#eef2f6');R(x,tx,ty,16,1,'#ffffff');R(x,tx+15,ty,1,16,'#b9c4d0');R(x,tx,ty+15,16,1,'#7c8794');
@@ -4090,6 +4100,7 @@ function buildAerialSampdoria(C){
   R(x,a,fy+21,20,1,L);R(x,a,fy+fh-22,20,1,L);R(x,gx+d*20,fy+21,1,fh-42,L);
   R(x,a,fy+30,7,1,L);R(x,a,fy+fh-31,7,1,L);R(x,gx+d*7,fy+30,1,fh-60,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  txt(x,home,Math.round(cx-tw(home,2)/2),cy-70,'#26324a',2,'#ffffff');
  if(derby)txt(x,away,Math.round(cx-tw(away,2)/2),cy+62,'#26324a',2,'#ffffff');
  else txt(x,'STADIO LUIGI FERRARIS',Math.round(cx-tw('STADIO LUIGI FERRARIS',1)/2),cy+65,'#26324a',1,'#ffffff');
@@ -4260,6 +4271,7 @@ function buildAerialSanSiro(C){
   const a=Math.min(gx,gx+d*18),b=Math.max(gx,gx+d*18);
   R(x,a,fy+17,18,1,L);R(x,a,fy+fh-18,18,1,L);R(x,gx+d*18,fy+17,1,fh-34,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca con cerchas rojas
  const roof='#eef0ed';
  R(x,cx-132,cy-76,264,25,roof);R(x,cx-132,cy+51,264,25,roof);
@@ -4444,6 +4456,7 @@ function buildAerialOlimpico(C){
   const a=Math.min(gx,gx+d*18),b=Math.max(gx,gx+d*18);
   R(x,a,fy+18,18,1,L);R(x,a,fy+fh-19,18,1,L);R(x,gx+d*18,fy+18,1,fh-36,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  ering(x,cx,cy,113,67,'#f7f9fa');
  // pista auxiliar del Foro Italico
  {
@@ -4581,6 +4594,7 @@ function buildAerialBenevento(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // rótulos
  R(x,cx-48,cy-56,96,14,'#c8102e');
  R(x,cx-48,cy-56,96,1,'#f2c200');R(x,cx-48,cy-43,96,1,'#f2c200');
@@ -4706,6 +4720,7 @@ function buildAerialPisa(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // rótulos
  R(x,cx-48,cy-56,96,14,'#14264f');
  R(x,cx-48,cy-56,96,1,'#ffffff');R(x,cx-48,cy-43,96,1,'#111114');
@@ -4827,6 +4842,7 @@ function buildAerialSuedtirol(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // tribuna cubierta gris con FC SUDTIROL
  R(x,cx-72,cy-53,144,15,'#8f979f');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#a8b0b7');
@@ -4958,6 +4974,7 @@ function buildAerialCarrarese(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca principal
  R(x,cx-74,cy-56,148,16,'#f7f9fb');
  for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e8ee');
@@ -5096,6 +5113,7 @@ function buildAerialAvellino(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // rótulo superior
  R(x,cx-48,cy-59,96,12,'#0b7a45');
  R(x,cx-48,cy-59,96,1,'#ffffff');R(x,cx-48,cy-48,96,1,'#f2f2f2');
@@ -5220,6 +5238,7 @@ function buildAerialAscoli(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca principal
  R(x,cx-74,cy-56,148,16,'#f7f8f9');
  for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e5ea');
@@ -5347,6 +5366,7 @@ function buildAerialMantova(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca y gris principal
  R(x,cx-72,cy-53,144,15,'#eef2f5');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#d6dde5');
@@ -5474,6 +5494,7 @@ function buildAerialModena(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta amarilla principal
  R(x,cx-72,cy-53,144,15,'#f2c200');
  for(let X=cx-70;X<cx+70;X+=18)R(x,X,cy-51,7,10,'#d9ab00');
@@ -5607,6 +5628,7 @@ function buildAerialPalermo(C){
   R(x,a,fy+12,16,1,L);R(x,a,fy+52,16,1,L);R(x,gx+d*16,fy+12,1,41,L);
   R(x,a,fy+22,6,1,L);R(x,a,fy+42,6,1,L);R(x,gx+d*6,fy+22,1,21,L);
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
  // cubierta blanca principal con borde azul
  R(x,cx-74,cy-56,148,16,'#f7f9fb');
  for(let X=cx-72;X<cx+72;X+=16)R(x,X,cy-54,7,12,'#e1e8ee');
@@ -5650,7 +5672,18 @@ function stadAerialCity(x,r,night,base){
   ell(x,tx-1,ty-1,2,1.5,'#6f9d5f');
  }
 }
-function stadAerialPitch(x,cx,cy,fw,fh){
+function stadAerialLedRing(C,x,fx,fy,fw,fh){
+ const h1=(C&&C.home&&C.home.c1)||'#24489c',h2=(C&&C.home&&C.home.c2)||'#f4f4f4',a1=(C&&C.away&&C.away.c1)||'#c8102e';
+ const pal=[h1,'#f4f4f4',a1,'#1d7a46','#141b26',h2],wall='#e9eef5',dark='#121925';
+ R(x,fx-1,fy-1,fw+2,1,wall);R(x,fx-1,fy+fh,fw+2,1,wall);R(x,fx-1,fy-1,1,fh+2,wall);R(x,fx+fw,fy-1,1,fh+2,wall);
+ R(x,fx-3,fy-3,fw+6,1,dark);R(x,fx-3,fy+fh+2,fw+6,1,dark);R(x,fx-3,fy-3,1,fh+6,dark);R(x,fx+fw+2,fy-3,1,fh+6,dark);
+ const nt=Math.max(4,Math.round(fw/8)),st=fw/nt;
+ for(let i=0;i<nt;i++){const xx=Math.round(fx+i*st),ww=Math.max(1,Math.round(st)-1);R(x,xx,fy-2,ww,1,pal[i%pal.length]);R(x,xx,fy+fh+1,ww,1,pal[(i+2)%pal.length]);}
+ const ns=Math.max(4,Math.round(fh/8)),ss=fh/ns;
+ for(let i=0;i<ns;i++){const yy=Math.round(fy+i*ss),hh=Math.max(1,Math.round(ss)-1);R(x,fx-2,yy,1,hh,pal[(i+1)%pal.length]);R(x,fx+fw+1,yy,1,hh,pal[(i+3)%pal.length]);}
+ R(x,fx-3,fy-3,3,3,wall);R(x,fx+fw,fy-3,3,3,wall);R(x,fx-3,fy+fh,3,3,wall);R(x,fx+fw,fy+fh,3,3,wall);
+}
+function stadAerialPitch(x,cx,cy,fw,fh,C){
  const fx=Math.round(cx-fw/2),fy=Math.round(cy-fh/2),L='#edf5ea';
  R(x,fx-5,fy-4,fw+10,fh+8,'#2a6d33');
  R(x,fx,fy,fw,fh,'#2f8c3f');
@@ -5671,6 +5704,7 @@ function stadAerialPitch(x,cx,cy,fw,fh){
   R(x,d>0?gx+gd-1:gx-gd,fy+(fh-gb)/2,1,gb,L);
   R(x,d>0?fx+fw:fx-3,cy-Math.round(gb/2),3,gb,'#dcdcdc');
  }
+ stadAerialLedRing(C,x,fx,fy,fw,fh);
 }
 function stadAerialLabel(x,cx,y,text,c1,c2,sc){
  sc=sc||2;const w=Math.max(54,tw(text,sc)),pad=8,tot=w+pad*2,sx=Math.round(cx-tot/2),h=sc*5+2;
@@ -5809,6 +5843,9 @@ function stadAerialRect(C,x,o){
   fill(X(-78),Y(42),156*S,22*S);
   fill(X(-108),Y(-42),30*S,84*S);
   fill(X(78),Y(-42),30*S,84*S);
+  const padCol=mix(base,'#000000',.42),padHi=mix(base,'#ffffff',.16);
+  const pad=(px,py)=>{R(x,px,py,30*S,22*S,padCol);R(x,px,py,30*S,Math.max(1,2*S),padHi);R(x,px,py,Math.max(1,2*S),22*S,padHi);line(x,px+4*S,py+18*S,px+26*S,py+4*S,'rgba(235,240,247,.18)');};
+  pad(X(-108),Y(-64));pad(X(78),Y(-64));pad(X(-108),Y(42));pad(X(78),Y(42));
  }else if(o.lowEnds){
   fill(X(-108),Y(-64),216*S,22*S);
   fill(X(-108),Y(42),216*S,22*S);
@@ -5835,11 +5872,11 @@ function stadAerialRect(C,x,o){
  };
  if(mode!=='none'){
   if(o.cornerGap){
-   if(mode==='full'||mode==='top'||mode==='three')band(X(-78),Y(-64),156*S,14*S,false);
-   if(mode==='full'||mode==='three')band(X(-78),Y(50),156*S,14*S,false);
+   if(mode==='full'||mode==='top'||mode==='three')band(X(-108),Y(-64),216*S,14*S,false);
+   if(mode==='full'||mode==='three')band(X(-108),Y(50),216*S,14*S,false);
    if(mode==='full'||mode==='sides'||mode==='three'){
-    band(X(-108),Y(-42),14*S,84*S,true);
-    band(X(94),Y(-42),14*S,84*S,true);
+    band(X(-108),Y(-64),14*S,128*S,true);
+    band(X(94),Y(-64),14*S,128*S,true);
    }
   }else{
    if(mode==='full'||mode==='top'||mode==='three')band(X(-112),Y(-68),224*S,18*S,false);
@@ -5854,6 +5891,17 @@ function stadAerialRect(C,x,o){
    R(x,X(-100),Y(-64),200*S,1*S,'#ffffff');
    for(let xx=X(-84);xx<X(84);xx+=18*S)line(x,xx,Y(-64),xx,Y(-51),edge);
   }
+ }
+ if(o.cornerGap){
+  for(const [dx,dy] of [[-86,-46],[86,-46],[-86,46],[86,46]]){
+   const px=X(dx),py=Y(dy);
+   ell(x,px+2*S,py+2*S,7*S,5*S,'rgba(0,0,0,.28)');
+   ell(x,px,py,7*S,5*S,'#c9d1dc');ell(x,px,py,5*S,3.5*S,'#eef2f6');ell(x,px,py,2*S,1.5*S,'#8d97a5');
+  }
+  const wallC='#8d97a5',wallHi='#d9e0e8';
+  R(x,X(-110),Y(-66),220*S,2*S,wallC);R(x,X(-110),Y(64),220*S,2*S,wallC);
+  R(x,X(-110),Y(-66),2*S,132*S,wallC);R(x,X(108),Y(-66),2*S,132*S,wallC);
+  R(x,X(-110),Y(-66),220*S,Math.max(1,S),wallHi);R(x,X(-110),Y(-66),Math.max(1,S),132*S,wallHi);
  }
  if(o.masts){
   for(const s of [-1,1]){
@@ -5882,7 +5930,7 @@ function stadAerialRect(C,x,o){
   for(const d of [3,6,9])ering(x,cx,cy,trx-d*S,try_-d*.65*S,tc);
  }
  const fw=(o.pitchW||104)*S,fh=(o.pitchH||64)*S;
- stadAerialPitch(x,cx,cy,fw,fh);
+ stadAerialPitch(x,cx,cy,fw,fh,C);
  if(o.lights!==false)for(const [dx,dy] of [[-96,-58],[96,-58],[-96,58],[96,58]]){
   R(x,X(dx),Y(dy),3*S,3*S,'#edf1f4');if(night)ell(x,X(dx),Y(dy),7*S,7*S,'rgba(255,246,190,.16)');
  }
@@ -5945,7 +5993,7 @@ function stadAerialOval(C,x,o){
   R(x,cx-13,cy+ry-15,26,22,'#b9b5aa');R(x,cx-15,cy+ry-17,30,5,'#89867d');
   for(let k=-9;k<10;k+=7)R(x,cx+k,cy+ry-11,6,6,'#928e85');
  }
- stadAerialPitch(x,cx,cy,(o.pitchW||104),(o.pitchH||64));
+ stadAerialPitch(x,cx,cy,(o.pitchW||104),(o.pitchH||64),C);
  if(o.lights!==false)for(const [dx,dy] of [[-rx*.82,-ry*.66],[rx*.82,-ry*.66],[-rx*.82,ry*.66],[rx*.82,ry*.66]]){
   const px=Math.round(cx+dx),py=Math.round(cy+dy);R(x,px,py,3,3,'#edf1f4');if(night)ell(x,px,py,7,7,'rgba(255,246,190,.16)');
  }
@@ -6028,7 +6076,7 @@ function buildAerialStirpe(C){
  }
  R(x,422,96,11,11,'#4f7fc0');txt(x,'P',425,97,'#ffffff',1,'#274d88');
  /* graderíos amarillos y azules; el techo se dibuja después */
- stadAerialRect(C,x,{cx,cy,scale:sc,roofMode:'none',cornerGap:true,seats:['#17408b','#f2c200','#f4f4f4','#0d2b63'],label:'STIRPE',labelSc:2,labelC1:'#17408b',labelC2:'#f2c200',labelY:264,lights:false,base:'#c7c4b8',stand:'#8d95a3'});
+ stadAerialRect(C,x,{cx,cy,scale:sc,roofMode:'none',seats:['#17408b','#f2c200','#f4f4f4','#0d2b63'],label:'STIRPE',labelSc:2,labelC1:'#17408b',labelC2:'#f2c200',labelY:264,lights:false,base:'#c7c4b8',stand:'#8d95a3'});
  /* cubierta blanca en tres lados: tribuna principal ancha, fondo y lateral estrechos, un fondo abierto */
  {
   const x0=Math.round(cx-82*sc),w=Math.round(164*sc),y0=Math.round(cy-68*sc),h=Math.round(20*sc);
