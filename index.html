@@ -9883,10 +9883,20 @@ function lgObjResult(plan){
 const COACH_N='Marco Luca Paolo Stefano Andrea Fabio Davide Matteo Simone Daniele Roberto Giorgio Claudio Enrico Massimo Nicola'.split(' '),COACH_S='Bianchi Ferri Conti Riva Gallo Moretti Longo Costa Fontana Greco Villa Barone Serra Monti Leone Pace'.split(' ');
 const lgCoach=n=>{const h=cupHash('coach|'+n);return COACH_N[h%16]+' '+COACH_S[(h>>>4)%16]};
 const OBJ_COACH=['Marco Bianchi','Luca Ferri','Paolo Conti','Stefano Riva','Andrea Gallo','Fabio Moretti','Davide Longo'];
+/* Un club solo se interesa por una posición que su formación usa. Los laterales y los hombres de banda
+   se agrupan entre sí (un 4-4-2 también necesita extremos), pero MCO, MC, MCD, DC o POR no se mezclan. */
+const LG_POSGRP={MI:'EXT',MD:'EXT',EI:'EXT',ED:'EXT',LD:'LAT',LI:'LAT',CAI:'LAT',CAD:'LAT'};
+const lgPosTag=p=>LG_POSGRP[p]||p;
+function lgClubNeedsPos(n,pos){
+ const form=(tacOfClub(n)||{}).form||'4-5-1';
+ const slots=FORMPOS[form]||FORMPOS['4-5-1']||[];
+ const tag=lgPosTag(pos);
+ return slots.some(s=>lgPosTag(s)===tag);
+}
 function lgOffers(plan){
  const me=CLUB[S.club],inC=plan.C2.includes(me)||lgCY()<=2027+plan.season||lgSelling(),R=cupRng(cupHash('offers-'+plan.season+me)),score=((S.mister||0)+(S.aficion||0))/2;
  const pick=(arr,used)=>{const a=arr.filter(n=>n!==me&&!used.includes(n));return a.length?a[Math.floor(R()*a.length)]:null};
- const lowA=plan.A2.slice().sort((a,b)=>lgStr(a)-lgStr(b)).slice(0,8),topB=plan.B2.slice().sort((a,b)=>lgStr(b)-lgStr(a)).slice(0,8),used=[],out=[];
+ const lowA=plan.A2.slice().sort((a,b)=>lgStr(a)-lgStr(b)).filter(n=>lgClubNeedsPos(n,myPos())).slice(0,8),topB=plan.B2.slice().sort((a,b)=>lgStr(b)-lgStr(a)).filter(n=>lgClubNeedsPos(n,myPos())).slice(0,8),used=[],out=[];
  const add=(n)=>{if(n&&!used.includes(n)){used.push(n);out.push(n)}};
  if(inC){if(score>=55)add(pick(lowA,used));add(pick(topB,used));add(pick(topB,used));add(pick(topB,used))}
  else if(score>=55){add(pick(lowA,used));add(pick(topB,used))}
@@ -10025,7 +10035,10 @@ function lgOfferFee(n,plan,myval){return lgFeeAmount(n,lgDivOf(n,plan),plan.seas
 function lgOfferFromName(n,plan,myval){const d=lgDivOf(n,plan);return{n,d,pay:lgPayFor(n,d),until:'jun '+(2029+plan.season),fee:lgOfferFee(n,plan,myval),myval,s:plan.season}}
 function lgBuildMarketOffers(plan,ctx){
  const myval=lgPlayerValue();let names=lgOffers(plan);
- if(!names.length&&!ctx.stayAllowed){names=plan.B2.filter(n=>n!==ctx.me).slice(0,3)}
+ if(!names.length&&!ctx.stayAllowed){
+  const fit=plan.B2.filter(n=>n!==ctx.me&&lgClubNeedsPos(n,myPos()));
+  names=(fit.length?fit:plan.B2.filter(n=>n!==ctx.me)).slice(0,3);
+ }
  const arr=names.map(n=>lgOfferFromName(n,plan,myval));
  if(ctx.exp)arr.forEach(o=>o.fee=0);
  arr.sort((a,b)=>(b.d==='A')-(a.d==='A')||b.fee-a.fee||lgSem(b.pay)-lgSem(a.pay));
@@ -10255,9 +10268,9 @@ const lgDenied=()=>!!(S.renew&&S.renew.s===((S.season)||0)&&S.renew.denied&&!S.r
 const lgSelling=()=>lgDenied()&&S.renew.choice==='sell';
 function lgMakeOffer(k,m,force){
  const R=cupRng(cupHash('off-'+k+'-'+m+CLUB[S.club])),sc=lgScore(),ch=lgSelling()?.9:sc>=60?.8:sc>=45?.45:.15;if(!force&&R()>ch)return;
- const me=CLUB[S.club],pool=[];
- if(S.div==='A'){lgTeams('A').forEach(n=>{if(n!==me)pool.push(n)});if(lgSelling())lgTeams('B').slice().sort((a,b)=>lgStr(b)-lgStr(a)).slice(0,5).forEach(n=>pool.push(n))}
- else{lgTeams('B').slice().sort((a,b)=>lgStr(b)-lgStr(a)).slice(0,8).forEach(n=>{if(n!==me)pool.push(n)});if(sc>=60)lgTeams('A').slice().sort((a,b)=>lgStr(a)-lgStr(b)).slice(0,6).forEach(n=>pool.push(n))}
+ const me=CLUB[S.club],pool=[],need=n=>n!==me&&lgClubNeedsPos(n,myPos());
+ if(S.div==='A'){lgTeams('A').forEach(n=>{if(need(n))pool.push(n)});if(lgSelling())lgTeams('B').slice().sort((a,b)=>lgStr(b)-lgStr(a)).filter(need).slice(0,5).forEach(n=>pool.push(n))}
+ else{lgTeams('B').slice().sort((a,b)=>lgStr(b)-lgStr(a)).filter(need).slice(0,8).forEach(n=>pool.push(n));if(sc>=60)lgTeams('A').slice().sort((a,b)=>lgStr(a)-lgStr(b)).filter(need).slice(0,6).forEach(n=>pool.push(n))}
  const used=(S.offers||[]).map(o=>o.n),c=pool.filter(n=>!used.includes(n));if(!c.length)return;
  const n=c[Math.floor(R()*c.length)],d=lgTeams('A').includes(n)?'A':'B';
  const myval=lgPlayerValue();(S.offers=S.offers||[]).push({n,d,pay:lgPayFor(n,d),until:'jun '+(2029+k),fee:lgFeeAmount(n,d,k,myval),myval,s:k});toast('Nueva oferta: '+n);
@@ -10320,7 +10333,7 @@ function openOffers(page){
 }
 function lgWinterOpen(){return !!(S&&S.done&&S.win&&S.win.k===((S.season)||0)&&!S.win.done&&!S.loan&&!S.pre&&(S.round||0)>=21&&(S.round||0)<=23)}
 function lgBuildWinterOffers(){
- const k=S.season||0,me=CLUB[S.club],pool=cupShuffle(cupRng(cupHash('winter-'+k+'-'+me)),(lgTeams(S.div)||[]).filter(n=>n!==me));
+ const k=S.season||0,me=CLUB[S.club],pool=cupShuffle(cupRng(cupHash('winter-'+k+'-'+me)),(lgTeams(S.div)||[]).filter(n=>n!==me&&lgClubNeedsPos(n,myPos())));
  const want=Math.min(3,pool.length),score=lgRenewMood(),loanCount=lgFinalYear()?0:(score>=65?1:score>=50?2:3),my=lgPlayerValue();
  return pool.slice(0,want).map((n,i)=>{
   const kind=i<loanCount?'loan':'perm',d=S.div,until=kind==='loan'?'jun '+(2027+k):'jun '+(2029+k);
@@ -11044,7 +11057,7 @@ function matchPreview(page){
 }
 let teamTab='club';
 function paintTeam(c){const box=$('sq'),nav=$('teamTabs'),v=$('v2'),hasInfo=!!clubInfo(c,'club');v.classList.toggle('no-team-nav',!hasInfo);if(!hasInfo){nav.innerHTML='';box.innerHTML=squad(c,true);return}
- const tabs=[['club','Club'],['kit','Equipación'],['sta','Estadio'],['pla','Plantilla']];
+ const tabs=[['club','Club'],['pla','Plantilla'],['kit','Equipación'],['sta','Estadio']];
  nav.innerHTML=tabs.map(([k,t])=>`<button data-eqt="${k}"${teamTab===k?' class="on"':''}>${t}</button>`).join('');
  let body=teamTab==='pla'?squad(c,true):teamTab==='sta'?stadiumInfo(c):clubInfo(c,teamTab==='kit'?'kit':'club');
  box.innerHTML=body;
