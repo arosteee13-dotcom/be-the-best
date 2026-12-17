@@ -936,7 +936,7 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 #esSheet .esstadio img{width:100%;display:block;image-rendering:pixelated}
 #esSheet .esplant h3{display:none}
 #esSheet .escoach header small.esnat{display:flex;align-items:center;gap:5px;margin-top:2px}#esSheet .esnat img{width:16px;height:auto;display:block}#esSheet .escard>.escard{margin-top:6px}#esSheet .esres h3{margin-bottom:5px}#esSheet .esres .escoach{padding:4px 10px;margin:0}#esSheet .esres .escoach header{margin-bottom:2px}#esSheet .esres .escoach p{padding:4px 0}#esSheet .espage:has(.esres){padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}#esSheet .esaerbox{overflow:hidden;height:clamp(150px,calc(100dvh - 150px - env(safe-area-inset-bottom)),340px);background:#141a28}#esSheet .esaerbox img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.35);transform-origin:50% 45%}
-</style>
+.frs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.frs .mpsc{min-width:0}.frs .mpsc:last-child{grid-column:1/-1}.frpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:4px 0;padding:7px 9px;border:0;border-left:3px solid #ffd21f;background:#1b2232;color:#fff;text-align:left;cursor:pointer}.frpick:hover{background:#262e45}.frpick span{font:800 8px system-ui;letter-spacing:.5px;text-transform:uppercase;color:#9aa3b8}.frpick b{font:900 italic 13px system-ui;line-height:1.1;text-transform:uppercase}.frpick small{font-size:9px;color:#cfd4e2}.frseg{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 6px}.frseg button{flex:1 1 auto;min-width:58px;height:28px;border:0;background:#1b2232;color:#9aa3b8;font:800 8px system-ui;text-transform:uppercase;letter-spacing:.3px;cursor:pointer;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}.frseg button.on{background:#ffd21f;color:#14100a}</style>
 <style id="pagebox-css">
 
 #offers .of footer button,.pagebox .ans button{border:0;border-radius:0;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:1px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s,filter .15s}
@@ -6671,7 +6671,7 @@ function renderAerial(C){
  const pc=C.attPct!=null?C.attPct:Math.round(att*100);
  R(g,0,142,W,38,'rgba(6,9,24,.88)');R(g,0,142,W,1,'#f2c230');
  ctr(C.stadium,146,'#ffd400',1,'#000');
- ctr(C.name+' - '+T.toUpperCase()+' - '+Wt.toUpperCase()+' - AFORO '+fm+' ('+pc+'%)',155,'#cfd8ea',1);
+ ctr(C.name+' - '+T.toUpperCase()+' - '+(C.wxLabel||Wt.toUpperCase())+' - AFORO '+fm+' ('+pc+'%)',155,'#cfd8ea',1);
  ctr(C.home.n+' VS '+C.away.n,163,'#ffffff',1);
  ctr([C.home.coach,C.away.coach].map(n=>n&&n!=='MISTER'?n:'-').join(' / '),171,'#ffd400',1);
 }
@@ -12519,9 +12519,11 @@ function sinGanar(team,n=4){
  return last.length>=n&&!last.some(Boolean);
 }
 // asistencia y ambiente de un partido: 60% base, modificadores y límites 35-100%
-function matchAmbience(home,away,round,weather,atHome){
- const info=STAD_DATA[home]||{name:(clubOf(home)&&clubOf(home).stad)||STADS[home]||home,cap:12000,pressure:1};
- const cap=(DB[home]&&DB[home].cap!=null)?DB[home].cap:info.cap,isLeague=round!=null,userHome=atHome===undefined?home===CLUB[S.club]:!!atHome;
+const lalTeamFor=n=>{try{return LALIGA.concat(LAL2_ALL).find(x=>x.n===n)||null}catch(e){return null}};
+function matchAmbience(home,away,round,weather,atHome,venue){
+ const v=venue||home,LL=lalTeamFor(v);
+ const info=STAD_DATA[v]||{name:(clubOf(v)&&clubOf(v).stad)||STADS[v]||(team(v)&&team(v).stad)||v,cap:(LL&&LL.cap)||12000,pressure:(LL&&LL.pr)||1};
+ const cap=(DB[v]&&DB[v].cap!=null)?DB[v].cap:info.cap,isLeague=round!=null,userHome=atHome===undefined?home===CLUB[S.club]:!!atHome;
  let raw=60;const mods=[],add=(k,v)=>{if(!v)return;raw+=v;mods.push([k,v]);};
  const derby=esDerbiRegional(home,away);if(derby)add('Derbi regional',30);
  let decisive=false;
@@ -12606,7 +12608,9 @@ const TEAM_TAC={'Inter':{form:'5-3-2',depth:90,build:'normal',label:'Equilibrado
 function tacOfClub(name){const t=TEAM_TAC[name];if(!t)return{form:'4-5-1',men:0,pres:1};const style=t.build==='alto'?'directo':t.build==='bajo'?'corto':'mixto';return{form:t.form,men:0,pres:t.pres!=null?t.pres:1,depth:t.depth,line:t.line||(t.depth<40?'baja':t.depth>70?'alta':'normal'),style,styleLabel:t.label||(style==='mixto'?'Equilibrado':style),width:t.width||'normal',tempo:t.tempo||'normal'}}
 const FORMPOS={'4-4-2':['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC'],'4-3-3':['POR','LI','DFC','DFC','LD','MC','MCD','MC','EI','DC','ED'],'4-3-3C':['POR','LI','DFC','DFC','LD','MC','MCD','MC','EI','DC','ED'],'4-5-1':POS451,'3-5-2':['POR','CAI','DFC','DFC','CAD','MC','MC','MCD','DFC','DC','DC'],'5-3-2':['POR','CAI','DFC','DFC','CAD','MC','MC','MCD','DFC','DC','DC'],'5-2-3':['POR','CAI','DFC','DFC','DFC','CAD','MC','MC','EI','DC','ED'],'5-3-2T':['POR','CAI','DFC','DFC','DFC','CAD','MC','MCD','MC','DC','DC'],'3-4-2-1W':['POR','DFC','DFC','DFC','CAI','MC','MCD','CAD','MCO','MCO','DC'],'4-2-3-1':['POR','LI','DFC','DFC','LD','MCD','MCD','EI','MCO','ED','DC'],'4-2-3-1A':['POR','LI','DFC','DFC','LD','MCD','MCD','EI','MCO','ED','DC'],'4-4-1-1':['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','MCO'],'4-3-3L':['POR','LI','DFC','DFC','LD','MC','MC','MC','EI','DC','ED'],'4-3-2-1':['POR','LI','DFC','DFC','LD','MC','MCD','MC','MCO','MCO','DC'],'4-3-2-1C':['POR','LI','DFC','DFC','LD','MC','MCD','MC','MCO','MCO','DC'],'3-4-2-1':['POR','CAI','DFC','DFC','CAD','MC','MC','DFC','MCO','MCO','DC'],'4-3-1-2':['POR','LI','DFC','DFC','LD','MC','MCD','MC','MCO','DC','DC']};
 function slotIn(form){const P=FORMPOS[form]||POS451,m=myPos();let i=P.indexOf(m);if(i<0){const c=cat(m);for(let j=P.length-1;j>0;j--)if(cat(P[j])===c){i=j;break}}return i>=0?i:(SLOT[m]??10)}
-const userSlot=()=>slotIn(tacOfClub(CLUB[M.friendly?M.club:S.club]).form);
+const userTeamName=()=>M.friendly&&M.uteam?M.uteam:CLUB[M.friendly?M.club:S.club];
+const userTeamClub=()=>{if(M.friendly&&M.uteam){const t=team(M.uteam);return {n:M.uteam,c:t.c||'#3a6ea5',c2:t.c2||'#ffffff'};}return D.CL[M.friendly?M.club:S.club];};
+const userSlot=()=>slotIn(tacOfClub(userTeamName()).form);
 function squadOf(name,me){ensureAtt();return applyEvo([squadOf0(name,me)])[0]}
 function squadOf0(name,me){
 const tb=tbOf(name),base=(tb&&tb[6])||65,R=()=>Math.random(),pool=team(name).players.slice().sort((a,b)=>b.ovr-a.ovr);
@@ -12643,25 +12647,28 @@ function kitPick(back){const c=D.CL[S.club],n=fix(),nm=[n[2],n[3]],key=n[2]+'|'+
  const bx=id=>$('ovbox').querySelector('#'+id);bx('x').onclick=done;bx('kx').onclick=done;$('ov').onclick=e=>{if(e.target===$('ov'))done()};
  bx('kr').onclick=()=>{$('ov').onclick=null;ropa(()=>kitPick(back))}}
 function cfgMatch(){
-const my=CLUB[M.friendly?M.club:S.club],rd=M.friendly?M.rd:S.round||0,userT=M.home?0:1,nm=[M.h,M.a];
+const my=userTeamName(),rd=M.friendly?M.rd:S.round||0,userT=M.home?0:1,nm=[M.h,M.a];
 const sq=nm.map(n=>squadOf(n,n==my));
 const k=nm.map(kitOfN);let a=k[1];
 const dist=(x,y)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=h(x),B=h(y);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])};
 if(dist(k[0][0],a[0])<110)a=[a[1],a[0]];
 if(dist(k[0][0],a[0])<110)a=[dist(k[0][0],'#f4f4f4')>150?'#f4f4f4':'#16161c',k[1][0]];
 const up=s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z0-9 &.'-]/g,'');
-const side=(n,c)=>({n:up(tn(n)),a:up(n.replace('V. ','')).slice(0,3),c1:c[0],c2:c[1],coach:up(team(n).coach)||'MISTER',kit:null,gk:null});
-const stad=(clubOf(M.h)&&clubOf(M.h).stad)||STADS[M.h]||M.h;
-const tmh=DB[M.h]||{},sid=tmh.sid!=null?tmh.sid:(STAD_IDS[M.h]||'');
-const info=Object.assign({},STAD_DATA[M.h]||{name:stad,cap:12000,pressure:1});if(tmh.cap!=null)info.cap=tmh.cap;
+const side=(n,c)=>{const ll=lalTeamFor(n);return {n:up(tn(n)),a:up(ll&&ll.s?ll.s:n.replace('V. ','')).slice(0,3),c1:c[0],c2:c[1],coach:up(team(n).coach)||'MISTER',kit:null,gk:null}};
+const venue=M.friendly&&M.venue?M.venue:M.h,LL=lalTeamFor(venue);
+const stad=(STAD_DATA[venue]&&STAD_DATA[venue].name)||(clubOf(venue)&&clubOf(venue).stad)||STADS[venue]||(team(venue)&&team(venue).stad)||venue;
+const tmh=DB[venue]||{},sid=tmh.sid!=null?tmh.sid:(STAD_IDS[venue]||(LL&&LL.sid)||'');
+const info=Object.assign({},STAD_DATA[venue]||{name:stad,cap:(LL&&LL.cap)||12000,pressure:(LL&&LL.pr)||1});if(tmh.cap!=null)info.cap=tmh.cap;
 const fx=M.friendly?null:fix(),wx=fx?climaDe(fx[2],fx[4],fx[1]):null,hr=fx?parseInt(fx[1]):0;
-const amb=matchAmbience(M.h,M.a,M.friendly?null:(S.round||0),wx,!!M.home);
-const C={name:M.sp?'SPAREGGIO':M.friendly?'AMISTOSO':lgName().toUpperCase(),champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli'||sid==='catanzaro'||sid==='padova'||sid==='juvestabia'||sid==='arezzo'||sid==='cremonese'||sid==='verona'||sid==='cesena'||sid==='sampdoria'||sid==='sansiro'||sid==='olimpico'||sid==='benevento'||sid==='pisa'||sid==='suedtirol'||sid==='carrarese'||sid==='avellino'||sid==='ascoli'||sid==='mantova'||sid==='modena'||sid==='palermo'||sid==='allianz'||sid==='maradona'||sid==='franchi'||sid==='dallara'||sid==='viadelmare'||sid==='torino'||sid==='bluenergy'||sid==='newbalance'||sid==='tardini'||sid==='mapei'||sid==='brianteo'||sid==='unipol'||sid==='stirpe'||sid==='sinigaglia'||sid==='penzo'||sid==='massimino'||sid==='rigamonti'||sid==='benelli'||sid==='viviani')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
+const fw=M.friendly&&M.weatherSel?{cielo:M.weatherSel,temp:M.tempSel==null?18:M.tempSel}:null;
+const w=fx?wx:fw,timeSel=M.friendly&&M.timeSel?M.timeSel:null;
+const amb=matchAmbience(M.h,M.a,M.friendly?null:(S.round||0),w,!!M.home,M.friendly?M.venue:null);
+const C={name:M.sp?'SPAREGGIO':M.friendly?'AMISTOSO':lgName().toUpperCase(),wxLabel:M.friendly&&M.weatherSel?M.weatherSel.toUpperCase():'',champ:false,stadium:up(stad),stadiumId:sid,aerialY:(sid==='entella'||sid==='vicenza'||sid==='empoli'||sid==='catanzaro'||sid==='padova'||sid==='juvestabia'||sid==='arezzo'||sid==='cremonese'||sid==='verona'||sid==='cesena'||sid==='sampdoria'||sid==='sansiro'||sid==='olimpico'||sid==='benevento'||sid==='pisa'||sid==='suedtirol'||sid==='carrarese'||sid==='avellino'||sid==='ascoli'||sid==='mantova'||sid==='modena'||sid==='palermo'||sid==='allianz'||sid==='maradona'||sid==='franchi'||sid==='dallara'||sid==='viadelmare'||sid==='torino'||sid==='bluenergy'||sid==='newbalance'||sid==='tardini'||sid==='mapei'||sid==='brianteo'||sid==='unipol'||sid==='stirpe'||sid==='sinigaglia'||sid==='penzo'||sid==='massimino'||sid==='rigamonti'||sid==='benelli'||sid==='viviani')?-44:-70,cap:info.cap,pressure:amb.pressure,attCount:amb.count,attPct:amb.pct,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,seed:(M.h.length*31+M.a.length*7)%90+3,home:side(M.h,k[0]),away:side(M.a,a),ads:['BANCO UNO','TEA TIME','AERO AIR','PIZZA UNO','RADIO 24','COLA-X']};
 const ksk=M.h+'|'+M.a+'|'+(M.friendly?'f'+M.rd:S.round||0),ks=M.ks||(KSEL.key===ksk?KSEL.s:[null,null]);M.ks=ks.slice();
 const KR=kitResolve(nm,ks);
 [C.home,C.away].forEach((T,i)=>{const kt=KR.kt[i];T.c1=kt.c1;T.c2=kt.c2;if(KR.KO[i].ok){T.kit=kt;T.gk=KIT3[nm[i]].gk}});
 const tac={form:'4-5-1',men:0,pres:1};
- return{userT,C,temp:wx?wx.temp:18,fog:!!wx&&wx.cielo==='niebla',wxh:wx?`${icoClima(wx.cielo)}${wx.temp}°C`:'',time:fx?(hr>=20?'noche':hr>=17?'tarde':'dia'):rd%3==2?'noche':rd%2?'tarde':'dia',weather:wx?(wx.cielo==='niebla'?'nublado':wx.cielo):['despejado','despejado','nublado','lluvia'][rd%4],att:amb.occ,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,tac:nm.map(tacOfClub),auto:[true,true],xi:sq.map(s=>s.xi.map(conCara)),bench:sq.map(s=>s.bench.map(conCara)),squad:sq.map(s=>s.xi.concat(s.bench).map(q=>({id:q.id,n:q.n,num:q.num,gk:q.pos=='POR'})).map((q,i)=>Object.assign(q,{lk:conCara(s.xi.concat(s.bench)[i]).lk})))}}
+ return{userT,C,temp:w?w.temp:18,fog:!!w&&w.cielo==='niebla',wxh:w?`${icoClima(w.cielo)}${w.temp}°C`:'',time:fx?(hr>=20?'noche':hr>=17?'tarde':'dia'):(timeSel||(rd%3==2?'noche':rd%2?'tarde':'dia')),weather:w?(w.cielo==='niebla'?'nublado':w.cielo):['despejado','despejado','nublado','lluvia'][rd%4],att:amb.occ,hostile:amb.hostile,homeBoost:amb.homeBoost,chargeMul:amb.hostile?1.18:1,tac:nm.map(tacOfClub),auto:[true,true],xi:sq.map(s=>s.xi.map(conCara)),bench:sq.map(s=>s.bench.map(conCara)),squad:sq.map(s=>s.xi.concat(s.bench).map(q=>({id:q.id,n:q.n,num:q.num,gk:q.pos=='POR'})).map((q,i)=>Object.assign(q,{lk:conCara(s.xi.concat(s.bench)[i]).lk})))}}
 const mine=()=>M.home?M.gh:M.ga,their=()=>M.home?M.ga:M.gh;
 function sync(){const i=MOTOR.info(),me=MOTOR.me();M.gh=i.score[0];M.ga=i.score[1];M.g=me.g;M.as=me.a;M.yc=me.yc;M.out=me.out;
 M.rt=clamp(me.rating==null?6:me.rating,1,10);return i}
@@ -12689,7 +12696,7 @@ function startMatch(saved,fr){try{return startMatch_(saved,fr)}catch(e){console.
  if(saved&&saved.sv){try{const c=Object.assign({},saved);delete c.sv;toast('Partida guardada incompatible: se reinicia el partido ('+msg+')');return startMatch_(c,fr)}catch(e2){console.error(e2);toast('Error al iniciar el partido: '+String(e2&&e2.message||e2).slice(0,90))}}
  else toast('Error al iniciar el partido: '+msg);try{home()}catch(x){}}}
 function startMatch_(saved,fr){const n=fr?null:fix();
-M=fr?{...fr,friendly:true,h:CLUB[fr.club],a:fr.rival,home:true,gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6}:saved&&saved.h?{...saved}:{h:n[2],a:n[3],home:n[2]==CLUB[S.club],gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6};
+M=fr?{...fr,friendly:true,h:fr.uteam||CLUB[fr.club],a:fr.rival,home:true,gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6}:saved&&saved.h?{...saved}:{h:n[2],a:n[3],home:n[2]==CLUB[S.club],gh:0,ga:0,g:0,as:0,yc:0,out:false,rt:6};
 screen('match');$('match').classList.remove('pv');board();
 $('pitch').innerHTML=`<canvas id="mc" width="375" height="180"></canvas><div id="sb"></div><div id="pad"><div id="joyzone"></div><div id="joy"><i></i></div><button id="sprint" data-k="sprint">SPRINT</button><button id="passb" data-k="pass">PASE</button><button id="kick" data-k="shoot">CHUTAR</button><button id="drib" data-k="drib">REGATE</button><div id="mbars"><span><u id="stm"></u></span><span><u id="pwr"></u></span></div></div>`;
 $('mp').className='';$('mp').innerHTML='';
@@ -12733,7 +12740,7 @@ const HELD=new Set();
 function dropKeys(){for(const k of HELD)if(k!=='pass')MOTOR.press(k,false);HELD.clear()}
 for(const [ev,v] of [['keydown',true],['keyup',false]])addEventListener(ev,e=>{const k=KEYMAP[e.code];if(!k||e.metaKey||e.ctrlKey||!F||F.over||!$('match').classList.contains('on'))return;e.preventDefault();if(v&&e.repeat)return;if(v)HELD.add(k);else HELD.delete(k);MOTOR.press(k,v)},true);
 addEventListener('blur',()=>{if(F&&!F.over)dropKeys()});
-function pauseMenu(title){if(!F||F.over||halfOpen)return;F.paused=true;keep();MOTOR.mute(true);const c=D.CL[M.friendly?M.club:S.club];
+function pauseMenu(title){if(!F||F.over||halfOpen)return;F.paused=true;keep();MOTOR.mute(true);const c=userTeamClub();
 open_(`<div class="pz"><h1>${title||'Pausa'}</h1><p class="mut">El partido está detenido.</p><div class="ans bts"><button id="resume">Reanudar</button>${M.drill?'':'<button id="skip">Simular resto</button>'}<button id="saveexit">${M.drill?'Salir':M.friendly?'Salir del entrenamiento':'Guardar y salir'}</button></div>${MTIPS}</div>`,c);
 const close=()=>{$('ov').classList.remove('on');MOTOR.mute(false)};
 $('resume').onclick=()=>{close();F.paused=false;F.last=0};
@@ -12816,9 +12823,9 @@ function pmMoment(o){
  return `<div class="pmmoment">${meTile}<div class="pmmo"><span>MVP</span><b class="nm">${mv?esc(mv.name):'—'}</b>${mv?`<small>${mv.rating.toFixed(1)}</small>`:''}</div>${t}</div>`;
 }
 function postMatch(o){
- const fr=!!o.fr,c=D.CL[fr?M.club:S.club],info=MOTOR.info(),ts=info.ts,rep=MOTOR.report(),mname=pname(),
+ const fr=!!o.fr,c=userTeamClub(),info=MOTOR.info(),ts=info.ts,rep=MOTOR.report(),mname=pname(),
   me=rep.me||rep.players.find(q=>q.id==='me19'||q.name===mname),
-  idOf=t=>IDS[D.TB.findIndex(x=>x[0]==t)],fb='<svg width="26" height="28" viewBox="0 0 16 16"><path d="M2 2h12v6q-1 5-6 7-5-2-6-7z" fill="#555"/></svg>',lg=t=>logo(idOf(t),26,28,fb),
+  lg=t=>teamLogo(t,26,28),
   shortName=n=>{const a=String(n||'').trim().split(/\s+/);return a.length>1?a[0][0]+'. '+a[a.length-1]:n;},
   win=o.res==='Victoria',dr=o.res==='Empate',gh=M.gh,ga=M.ga,diff=Math.abs(gh-ga),
   hcol=(team(M.h)||{}).c||'#3fbf6f',acol=(team(M.a)||{}).c||'#ef4444',
@@ -12858,7 +12865,7 @@ function postMatch(o){
  {const e=$('pmRt');if(e&&!o._an){o._an=1;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);e.textContent=(o.rt*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}
  $('pmview').onclick=()=>{pmView=pmView==='fin'?'stats':pmView==='stats'?'notes':'stats';postMatch(o)};
  if($('pmsum'))$('pmsum').onclick=()=>{pmView='fin';postMatch(o)};
- if(fr&&$('pmagain'))$('pmagain').onclick=()=>{pmView='fin';$('ov').classList.remove('on');training()};
+ if(fr&&$('pmagain'))$('pmagain').onclick=()=>{pmView='fin';$('ov').classList.remove('on');training();friendlySetup()};
  if($('pmgo'))$('pmgo').onclick=()=>{pmView='fin';$('ov').classList.remove('on');o.sp?lgSpNext():fr?menu():home()};
 }
 function halfStats(){
@@ -12866,7 +12873,7 @@ function halfStats(){
   me=rep.me||rep.players.find(q=>q.id==='me19'||q.name===mname),
   poss=(ts[0].poss||0)+(ts[1].poss||0),pc=poss?Math.round((ts[0].poss||0)/poss*100):50,
   row=(a,l,b,u='')=>`<div class="mhalf-row"><b>${a}${u}</b><span>${l}</span><b>${b}${u}</b></div>`,
-  c=D.CL[M.friendly?M.club:S.club];
+  c=userTeamClub();
  open_(`<div class="mhalf-head"><small>Descanso · Primera parte</small><h2>${esc(tn(M.h))} <em>${info.score[0]}-${info.score[1]}</em> ${esc(tn(M.a))}</h2></div>
  <div class="mhalf-body"><div class="mhalf-title">Estadísticas de la 1.ª parte</div><div class="mhalf-stats">${row(pc+'%','Posesión',(100-pc)+'%')}${row(ts[0].shots||0,'Tiros',ts[1].shots||0)}${row(ts[0].sot||0,'Tiros a puerta',ts[1].sot||0)}${row(ts[0].passOk||0,'Pases completados',ts[1].passOk||0)}${row(ts[0].fouls||0,'Faltas',ts[1].fouls||0)}</div><div class="mhalf-me"><div><small>Tu nota</small><span>${me?esc(me.name):'Sin minutos'}</span></div><b>${me?me.rating.toFixed(1):'—'}</b></div></div>
  <div class="mhalf-foot"><button id="hcontinue">Empezar 2.ª parte</button></div>`,c,'mprev mhalf');
@@ -13247,12 +13254,112 @@ $('mnewt').textContent='Nueva partida';$('mload').disabled=!hasSave();menuOn();
  $('mwho').textContent=fullName();$('mwhod').textContent='Dorsal '+menuNum()+' · '+lgName();$('mcrest').innerHTML=crest(c,30);$('tcrest').innerHTML=crest(c,30);
 $('mloadi').textContent=hasSave()?fullName()+' · '+fname(c.n)+' · jornada '+((S.round||0)+1):'No hay partida guardada';screen('menu');menuArt(club)}
 function load(){if(!hasSave())return;migrate();color();S.done?home():pres();if(S.done&&S.match&&S.match.r==(S.round||0))startMatch(S.match)}
+const FR_SETUP={home:null,away:null,venue:null,time:'dia',weather:'despejado',ks:[null,null],rd:null};
+const FR_TIMES=[['dia','Día'],['tarde','Tarde'],['noche','Noche']];
+const FR_WEATHERS=[['despejado','Despejado'],['nublado','Nublado'],['lluvia','Lluvia'],['nieve','Nieve'],['niebla','Niebla']];
+const frNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function frTeams(){
+ let a=[];try{a=allTeams()}catch(e){a=Object.keys(KITS)}
+ const pref=new Set([...CLUB,...D.TB.map(x=>x[0]),...Object.keys(KITS)]);
+ try{LALIGA.concat(LAL2_ALL).forEach(x=>pref.add(x.n))}catch(e){}
+ const map=new Map();
+ for(const t of a){const k=tn(t),old=map.get(k);if(!old||(!pref.has(old)&&pref.has(t)))map.set(k,t)}
+ return [...map.values()].sort((x,y)=>tn(x).localeCompare(tn(y)));
+}
+function frStadiumName(t){const sd=STAD_DATA[t]||{},tm=team(t)||{};return sd.name||tm.stad||STADS[t]||('Estadio de '+tn(t))}
+function frStadiums(){
+ const seen=new Set(),out=[];
+ for(const t of frTeams()){const name=frStadiumName(t);if(!name||seen.has(name))continue;seen.add(name);out.push({team:t,name})}
+ return out.sort((a,b)=>a.name.localeCompare(b.name));
+}
+function frEnsure(){
+ const h=CLUB[hasSave()?S.club:0]||'V. Entella';
+ if(!FR_SETUP.home)FR_SETUP.home=h;
+ if(!FR_SETUP.away||FR_SETUP.away===FR_SETUP.home||tn(FR_SETUP.away)===tn(FR_SETUP.home)){const all=frTeams().filter(t=>tn(t)!==tn(FR_SETUP.home));FR_SETUP.away=all[Math.floor(Math.random()*all.length)]||'Vicenza'}
+ if(!FR_SETUP.venue)FR_SETUP.venue=FR_SETUP.home;
+ if(FR_SETUP.rd==null)FR_SETUP.rd=Math.random()*12|0;
+ if(!Array.isArray(FR_SETUP.ks))FR_SETUP.ks=[null,null];
+}
+function frPick(title,items,current,onPick){
+ const body=`<input id="pkq" type="search" placeholder="Buscar" autocomplete="off"><div id="frPickList" class="scroll pkg pkn pkl">${items.map(it=>`<button type="button" data-v="${esc(it.v)}" data-s="${esc(frNorm(it.label+' '+(it.sub||'')))}"${it.v===current?' class="on"':''}>${it.logo||''}<span>${esc(it.label)}${it.sub?`<small>${esc(it.sub)}</small>`:''}</span></button>`).join('')}</div>`;
+ pickOpen(title,body);
+ $('x').onclick=()=>friendlySetup();
+ $('ov').onclick=e=>{if(e.target===$('ov'))friendlySetup()};
+ $('pkq').oninput=e=>{const q=frNorm(e.target.value.trim());$('frPickList').querySelectorAll('button').forEach(b=>{b.hidden=!b.dataset.s.includes(q)})};
+ $('frPickList').querySelectorAll('button').forEach(b=>b.onclick=()=>{onPick(b.dataset.v);friendlySetup()});
+}
+function frPickTeam(which){
+ frEnsure();
+ const other=tn(which==='home'?FR_SETUP.away:FR_SETUP.home);
+ const items=frTeams().filter(t=>tn(t)!==other).map(t=>({v:t,label:tn(t),sub:'',logo:teamLogo(t,18,20)}));
+ frPick(which==='home'?'Tu equipo':'Rival',items,FR_SETUP[which],v=>{
+  const old=FR_SETUP.home;FR_SETUP[which]=v;
+  if(which==='home'&&FR_SETUP.venue===old)FR_SETUP.venue=v;
+  const KO=kitsDe(v),i=which==='home'?0:1;
+  if(FR_SETUP.ks[i]&&!KO[FR_SETUP.ks[i]])FR_SETUP.ks[i]=null;
+ });
+}
+function frPickVenue(){
+ frEnsure();
+ const items=frStadiums().map(it=>({v:it.team,label:it.name,sub:tn(it.team),logo:teamLogo(it.team,18,20)}));
+ frPick('Campo',items,FR_SETUP.venue,v=>{FR_SETUP.venue=v});
+}
+function frKitRow(i,title){
+ const teamName=i===0?FR_SETUP.home:FR_SETUP.away,nm=[FR_SETUP.home,FR_SETUP.away],R=kitResolve(nm,FR_SETUP.ks);
+ const KO=R.KO[i],opts=['l','v'].concat(KO.t?['t']:[]),sel=R.s[i],lbl={l:'Local',v:'Visitante',t:'Tercera'};
+ return `<div class="kc"><h3>${title} · ${esc(tn(teamName))}</h3><div class="kd">${opts.map(o=>`<button type="button" data-fk="${i}" data-k="${o}"${sel===o?' class="on"':''}><canvas width="32" height="66" data-kit="${i}|${o}"></canvas><b>${lbl[o]}</b></button>`).join('')}</div><small>${FR_SETUP.ks[i]?'Elegida por ti (toca otra vez para automática)':'Automática: la que más contrasta'}</small></div>`;
+}
+function paintFrKits(){
+ const box=$('frKits');if(!box)return;
+ const R=kitResolve([FR_SETUP.home,FR_SETUP.away],FR_SETUP.ks);
+ box.querySelectorAll('canvas[data-kit]').forEach(cv=>{
+  const p=cv.dataset.kit.split('|'),i=+p[0],o=p[1],kt=(R.KO[i]&&R.KO[i][o])||R.KO[i].l;
+  const lk=i===0&&S&&S.look?ropaPartido(S.look):{s:1,h:4,st:0,b:0,f:0},num=i===0&&S?myNum():10,g=cv.getContext('2d');
+  g.clearRect(0,0,32,66);g.imageSmoothingEnabled=false;g.save();g.translate(0,5);
+  PJ.draw(g,PJ.look(lk,{kit:kt,boots:'#111111',num,numColor:ink(kt.c1)}),{a:[0,0]});g.restore();
+ });
+}
+function renderFrKits(){
+ const box=$('frKits');if(!box)return;
+ box.innerHTML=frKitRow(0,'Tu equipo')+frKitRow(1,'Rival');
+ paintFrKits();
+ box.querySelectorAll('button[data-fk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fk,k=b.dataset.k;FR_SETUP.ks[i]=FR_SETUP.ks[i]===k?null:k;renderFrKits()});
+}
+function frStart(){
+ frEnsure();
+ if(!S||!hasSave()){toast('Error: empieza una partida para jugar amistosos');return;}
+ const home=FR_SETUP.home,away=FR_SETUP.away,venue=FR_SETUP.venue||home,t=FR_SETUP.time,w=FR_SETUP.weather;
+ const temp={despejado:t==='dia'?21:t==='tarde'?18:14,nublado:t==='dia'?17:t==='tarde'?15:13,lluvia:t==='dia'?13:t==='tarde'?12:11,nieve:t==='dia'?1:t==='tarde'?0:-1,niebla:t==='dia'?9:t==='tarde'?8:7}[w];
+ $('ov').onclick=null;$('ov').classList.remove('on');
+ startMatch(null,{club:S.club,uteam:home,rival:away,venue,timeSel:t,weatherSel:w,tempSel:temp,ks:FR_SETUP.ks.slice(),rd:FR_SETUP.rd,bench:0});
+}
+function friendlySetup(){
+ frEnsure();
+ const home=FR_SETUP.home,away=FR_SETUP.away,venue=FR_SETUP.venue||home,c=team(home)||D.CL[0]||{c:'#1f86c9'};
+ const html=`<div class="mph"><div><small>Ciudad deportiva</small><h2>Partido amistoso</h2></div><button id="frx" aria-label="Cerrar">×</button></div>
+ <div class="mpb"><div class="frs">
+  <section class="mpsc"><h3>Equipos</h3><button class="frpick" id="frHome"><span>Tu equipo</span><b>${esc(tn(home))}</b></button><button class="frpick" id="frAway"><span>Rival</span><b>${esc(tn(away))}</b></button></section>
+  <section class="mpsc"><h3>Campo y ambiente</h3><button class="frpick" id="frVenue"><span>Estadio</span><b>${esc(frStadiumName(venue))}</b><small>${esc(tn(venue))}</small></button><h3>Hora</h3><div class="frseg" id="frTime">${FR_TIMES.map(([k,n])=>`<button type="button" data-v="${k}"${FR_SETUP.time===k?' class="on"':''}>${n}</button>`).join('')}</div><h3>Clima</h3><div class="frseg" id="frWeather">${FR_WEATHERS.map(([k,n])=>`<button type="button" data-v="${k}"${FR_SETUP.weather===k?' class="on"':''}>${n}</button>`).join('')}</div></section>
+  <section class="mpsc"><h3>Equipación</h3><div class="kcs" id="frKits"></div></section>
+ </div></div>
+ <div class="mpfoot"><button id="frCancel">Cancelar</button><button class="btn" id="frGo">Jugar amistoso</button></div>`;
+ open_(html,c,'mprev mav wide');
+ renderFrKits();
+ const close=()=>{$('ov').onclick=null;$('ov').classList.remove('on')};
+ $('frx').onclick=close;$('frCancel').onclick=close;
+ $('ov').onclick=e=>{if(e.target===$('ov'))close()};
+ $('frHome').onclick=()=>frPickTeam('home');$('frAway').onclick=()=>frPickTeam('away');$('frVenue').onclick=()=>frPickVenue();
+ $('frTime').querySelectorAll('button').forEach(b=>b.onclick=()=>{FR_SETUP.time=b.dataset.v;$('frTime').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===FR_SETUP.time))});
+ $('frWeather').querySelectorAll('button').forEach(b=>b.onclick=()=>{FR_SETUP.weather=b.dataset.v;$('frWeather').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===FR_SETUP.weather))});
+ $('frGo').onclick=()=>frStart();
+}
+
 function training(){$('ov').classList.remove('on');$('mp').innerHTML='';const club=hasSave()?S.club:0,c=D.CL[club];paint(c.c);screen('train');$('tcrest').innerHTML=crest(c,30);
 const all=Object.keys(KITS),rival=all[Math.random()*all.length|0];
 $('tsub').textContent=tn(c.n)+' · no cambia nada de tu carrera';
 const go=drill=>{startMatch(null,{club,rival,rd:drill?0:Math.random()*12|0,drill})};
-$('tfr').onclick=()=>go();$('tpen').onclick=()=>go('pen');$('tfk').onclick=()=>go('fk');
-$('tfrd').textContent='3 minutos contra '+tn(rival);
+$('tfr').onclick=()=>friendlySetup();$('tpen').onclick=()=>go('pen');$('tfk').onclick=()=>go('fk');
+$('tfrd').textContent='Elige equipos, campo y clima';
 menuArt(club)}
 let armNew=0;$('mnew').onclick=()=>{if(hasSave()&&!armNew){armNew=1;$('mnewt').textContent='Toca otra vez: pisa tu partida';return}screen('call')};
 $('mload').onclick=load;$('mtrain').onclick=training;$('tback').onclick=menu;$('callback').onclick=menu;
