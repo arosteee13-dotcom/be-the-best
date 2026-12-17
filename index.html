@@ -1561,6 +1561,14 @@ nav.hb{position:relative;border-radius:0}nav.hb::before{content:'';position:abso
 .pagebox.statsN .pltext b small{font-style:normal;font-weight:800;font-size:7.5px;color:#ffd21f}
 .pagebox.statsN .pltext small{display:flex;align-items:center;gap:4px;font-size:8px;color:#969aa6;font-weight:700;text-transform:uppercase;white-space:nowrap}
 .pagebox.statsN .pltext .bnd{height:9px;width:auto;vertical-align:middle}
+#design .mtop h1{font-size:15px;letter-spacing:1px}
+#design .mtop>div:first-child{max-width:130px}
+#design .mtop #dnac b{width:86px}
+#design .mtop button.dsel{padding:0 6px}
+#ovbox.pospk h3{margin:4px 0 3px}
+#ovbox.pospk .pkg button{padding:3px 10px}
+#ovbox.pospk .pkg button b{font-size:14px;line-height:1.05}
+#ovbox.pospk .pkg button span{font-size:9px;line-height:1.1}
 </style>
 </head><body><div id="st">
 <div class="sc" id="menu"><canvas id="cv_cover" width="390" height="187"></canvas><div class="mname"><span class="sh" id="mcrest"></span><div><b id="mwho"></b><small id="mwhod"></small></div></div><div class="mside"><h1>Build your<em>legacy</em></h1><button class="mi" id="mnew"><b id="mnewt">Nueva partida</b><span id="mnewd">Tres ofertas y una carrera por delante</span></button><button class="mi" id="mload"><b>Continuar</b><span id="mloadi"></span></button><button class="mi" id="mtrain"><b>Ciudad deportiva</b><span id="mtraind">Amistosos, penaltis y faltas</span></button><button class="mi" id="medit"><b>Editor</b><span>Plantillas y equipos</span></button></div></div>
@@ -12015,8 +12023,8 @@ function avatar(box,look,kit,num,change,soloRopa){
 const POSNOM={DFC:'Central',LD:'Lateral derecho',LI:'Lateral izquierdo',MCD:'Pivote',MC:'Centrocampista',MCO:'Mediapunta',MD:'Interior derecho',MI:'Interior izquierdo',ED:'Extremo derecho',EI:'Extremo izquierdo',DC:'Delantero centro'},
  POSGRP=[['Defensa',['LI','DFC','LD']],['Centro del campo',['MI','MCD','MC','MCO','MD']],['Ataque',['EI','DC','ED']]];
 function dsel(){$('dstat').innerHTML=`<i>Atributos</i><b>GRL ${grlOf(finalAtt())}</b><s></s>`;$('dposn').innerHTML=`<i>Posición</i><b>${POSN}</b><s></s>`;$('dnac').innerHTML=`<i>País</i>${flagImg(NAC)}<b>${FL[NAC][1]}</b><s></s>`;$('dnac').title=FL[NAC][1]}
-function pickOpen(title,body){$('ovbox').style.removeProperty('--ac');$('ovbox').innerHTML=`<div class="pk"><div class="pkh"><h1>${title}</h1><button id="x" aria-label="Cerrar">×</button></div>${body}</div>`;$('ov').classList.add('on');$('x').onclick=()=>$('ov').classList.remove('on')}
-function pickPos(){pickOpen('Elige posición',POSGRP.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==POSN?' class="on"':''}><b>${v}</b><span>${POSNOM[v]}</span></button>`).join('')}</div>`).join(''));
+function pickOpen(title,body,cls){const box=$('ovbox');box.className='box'+(cls?' '+cls:'');box.style.removeProperty('--ac');box.innerHTML=`<div class="pk"><div class="pkh"><h1>${title}</h1><button id="x" aria-label="Cerrar">×</button></div>${body}</div>`;$('ov').classList.add('on');$('x').onclick=()=>$('ov').classList.remove('on')}
+function pickPos(){pickOpen('Elige posición',POSGRP.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==POSN?' class="on"':''}><b>${v}</b><span>${POSNOM[v]}</span></button>`).join('')}</div>`).join(''),'pospk');
  q('#ovbox [data-v]').forEach(b=>b.onclick=()=>{POSN=b.dataset.v;ADD={};dsel();$('ov').classList.remove('on')})}
 function pickAtt(){const A=finalAtt(),B=baseAtt(ARQ,POSN);
  pickOpen('Atributos',`<h3>Arquetipo</h3><div class="pkg">${Object.keys(ARQS).map(a=>`<button data-a="${a}"${a==ARQ?' class="on"':''}><b>${ARQS[a][0]}</b></button>`).join('')}</div><h3>Puntos libres: <b>${ptsLeft()}</b> · GRL ${grlOf(A)}</h3>${ATTRS.map(([n,k])=>`<div class="br" data-n="${n}" style="grid-template-columns:62px 1fr 28px 26px 26px"><span>${n}</span><u><i style="width:${A[k]}%"></i></u><b>${A[k]}</b><button data-k="${k}" data-d="-1"${ADD[k]?'':' disabled'}>-</button><button data-k="${k}" data-d="1"${ptsLeft()>0?'':' disabled'}>+</button></div>`).join('')}`);
@@ -12031,7 +12039,7 @@ function pickLeagueCountry(cur,pick){
  const list=q('#ovbox .pkn button');list.forEach(b=>b.onclick=()=>{$('ov').classList.remove('on');pick(b.dataset.v)});
  $('pkq').oninput=e=>{const t=plain(e.target.value.trim());list.forEach(b=>b.hidden=!b.dataset.s.includes(t));$('ovbox').querySelector('.pkn').scrollTop=0};
 }
-function pickNat(){const plain=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),keys=Object.keys(FL).sort((a,b)=>FL[a][1].localeCompare(FL[b][1]));
+function pickNat(){const plain=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),keys=Object.keys(FL).filter(k=>k!=='eu'&&FL[k][1]!=='EU').sort((a,b)=>FL[a][1].localeCompare(FL[b][1]));
  pickOpen('Elige país',`<input id="pkq" type="search" placeholder="Buscar país" autocomplete="off"><div class="scroll pkg pkn">${keys.map(k=>`<button data-v="${k}" data-s="${plain(FL[k][1])}"${k==NAC?' class="on"':''}>${flagImg(k)}<span>${FL[k][1]}</span></button>`).join('')}</div>`);
  const list=q('#ovbox .pkn button');list.forEach(b=>b.onclick=()=>{NAC=b.dataset.v;dsel();$('ov').classList.remove('on')});
  $('pkq').oninput=e=>{const t=plain(e.target.value.trim());list.forEach(b=>b.hidden=!b.dataset.s.includes(t));$('ovbox').querySelector('.pkn').scrollTop=0};
@@ -12074,7 +12082,7 @@ function pickField(l,title,val,opts,on){
    pickOpen('Elige país',`<input id="pkq" type="search" placeholder="Buscar país" autocomplete="off"><div class="scroll pkg pkn">${opts.slice().sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<button data-v="${k}" data-s="${plain(n)}"${k==val?' class="on"':''}>${flagImg(k)}<span>${n}</span></button>`).join('')}</div>`);
    $('pkq').oninput=e=>{const t=plain(e.target.value.trim());q('#ovbox .pkn button').forEach(x=>x.hidden=!x.dataset.s.includes(t))}}
   else{const G=[['Portería',['POR']],['Defensa',['DFC','LD','LI']],['Centro del campo',['MCD','MC','MCO','MD','MI']],['Ataque',['ED','EI','DC']]];
-   pickOpen('Elige posición',G.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==val?' class="on"':''}><b>${v}</b><span>${v=='POR'?'Portero':POSNOM[v]}</span></button>`).join('')}</div>`).join(''))}
+   pickOpen('Elige posición',G.map(([g,l])=>`<h3>${g}</h3><div class="pkg">${l.map(v=>`<button data-v="${v}"${v==val?' class="on"':''}><b>${v}</b><span>${v=='POR'?'Portero':POSNOM[v]}</span></button>`).join('')}</div>`).join(''),'pospk')}
   q('#ovbox [data-v]').forEach(x=>x.onclick=()=>choose(x.dataset.v))}}
 function field(wrap,label,val,type,opts,on,max){
  const l=document.createElement('label');l.textContent=label;let i;
